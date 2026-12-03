@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document ID | RIB-CON-001 |
-| Source | "Cocoon — A Reshaped Concept", Claude Docs, revision of 2026-12-02 (Cocoon was the product's name until 2026-12-03) |
+| Source | "Ribosome — A Reshaped Concept", Claude Docs, revision of 2026-12-02 (titled "Cocoon — A Reshaped Concept" until the product was renamed on 2026-12-03) |
 | Status | Frozen as the input to RIB-SRS-004. Later changes go through RIB-LCM-011 §6 |
 
 Ribosome is a governed hive of agents, one per host. Each serves the role of whoever the host belongs
