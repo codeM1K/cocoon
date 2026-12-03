@@ -16,7 +16,7 @@ first, then the requirements, then the architecture.
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/docs-map-dark.svg">
   <img src="diagrams/docs-map-light.svg" alt="Documentation map: concept, OpsCon, StRS, SRS and the documents derived from it" width="100%">
-</picture><br><sub>Interactive version: <a href="diagrams/docs-map.html">docs-map.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/docs-map.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 Every diagram in the set is made with Archify; the [diagram index](diagrams/README.md) lists them
 with their sources.

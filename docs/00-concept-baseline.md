@@ -56,7 +56,7 @@ What it is not:
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/concept-loop-dark.svg">
   <img src="diagrams/concept-loop-light.svg" alt="The enterprise loop: cocoons report facts to the baseline, gap analysis against the target, missions back to cocoons" width="100%">
-</picture><br><sub>Interactive version: <a href="diagrams/concept-loop.html">concept-loop.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/concept-loop.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 | ArchiMate layer | Supplied by | What is captured |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ What it is not:
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/concept-architecture-dark.svg">
   <img src="diagrams/concept-architecture-light.svg" alt="Governance plane (Embryo, Genome, Repository, Trust ledger, Halt) and the hive of server, endpoint and compute cocoons" width="100%">
-</picture><br><sub>Interactive version: <a href="diagrams/concept-architecture.html">concept-architecture.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/concept-architecture.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 Losing the governance plane stops change, not work: cocoons keep their current rights until their
 Genome expires, then drop to rung 1.
@@ -80,7 +80,7 @@ Genome expires, then drop to rung 1.
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/concept-cocoon-dark.svg">
   <img src="diagrams/concept-cocoon-light.svg" alt="Inside a cocoon: untrusted content to the reader, typed facts to the planner, requests to the action gateway" width="100%">
-</picture><br><sub>Interactive version: <a href="diagrams/concept-cocoon.html">concept-cocoon.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/concept-cocoon.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 ## 6 Sight tiers
 
@@ -105,7 +105,7 @@ Genome expires, then drop to rung 1.
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/concept-trust-dark.svg">
   <img src="diagrams/concept-trust-light.svg" alt="Trust and graduation: Injected, Incubating, Emerged, Graduate, Dormant and Apoptosis" width="100%">
-</picture><br><sub>Interactive version: <a href="diagrams/concept-trust.html">concept-trust.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/concept-trust.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 Eligibility for promotion in an action class over a rolling window:
 `eligible = (n ≥ n_min) ∧ (a ≥ θa) ∧ (f = 0) ∧ (B ≤ θB)` where n is volume, a acceptance or success

@@ -1,48 +1,190 @@
 {
-  "schema_version": 1,
-  "diagram_type": "architecture",
-  "meta": {
-    "title": "Context view (VP-1)",
-    "locale": "en",
-    "output": "docs/diagrams/context.html",
-    "quality_profile": "showcase",
-    "repository": {
-      "url": "https://github.com/codeM1K/cocoon.git",
-      "provider": "github",
-      "link_mode": "web",
-      "revision": "d2331bd4026b7bb8ce0890727c8f9906fa64a683"
-    }
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Context view (VP-1)",
+  "locale": "en",
+  "output": "docs/diagrams/context.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/codeM1K/cocoon.git",
+   "provider": "github",
+   "link_mode": "web",
+   "revision": "31c21905c70cc89a3541e035337a6c6f67d4d290"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "keyholders",
+   "type": "external",
+   "label": "Key holders",
+   "icon": "person"
   },
-  "layout": { "mode": "auto" },
-  "components": [
-    { "id": "keyholders", "type": "external", "label": "Key holders", "icon": "person" },
-    { "id": "operator", "type": "external", "label": "Operator", "icon": "person" },
-    { "id": "architect", "type": "external", "label": "Architect", "icon": "person" },
-    { "id": "gov", "type": "backend", "label": "Governance plane",
-      "sources": [ { "path": "src/cocoon/governance/server.py", "line": 43, "end_line": 348, "label": "GovernancePlane" } ] },
-    { "id": "cocoon", "type": "backend", "label": "Cocoon", "sublabel": "one per host",
-      "sources": [ { "path": "src/cocoon/agent/runtime.py", "line": 106, "end_line": 501, "label": "Cocoon" } ] },
-    { "id": "peer", "type": "backend", "label": "Peer cocoon",
-      "sources": [ { "path": "src/cocoon/hive/node.py", "line": 53, "end_line": 363, "label": "HiveNode" } ] },
-    { "id": "computehost", "type": "backend", "label": "Compute host",
-      "sources": [ { "path": "src/cocoon/hive/inference.py", "line": 65, "end_line": 123, "label": "InferenceService" } ] },
-    { "id": "principal", "type": "external", "label": "Principal", "icon": "person" },
-    { "id": "localmodel", "type": "external", "label": "Local model runtime" },
-    { "id": "largemodel", "type": "external", "label": "Large model runtime" },
-    { "id": "soc", "type": "external", "label": "Security operations" },
-    { "id": "ea", "type": "external", "label": "EA tool", "sublabel": "e.g. Archi" }
-  ],
-  "connections": [
-    { "id": "kh-gov", "from": "keyholders", "to": "gov", "label": "offline signatures", "variant": "security" },
-    { "id": "op-gov", "from": "operator", "to": "gov", "label": "bearer token" },
-    { "id": "arch-gov", "from": "architect", "to": "gov", "label": "target model" },
-    { "id": "cocoon-gov", "from": "cocoon", "to": "gov", "label": "IF-3 governance API", "variant": "security" },
-    { "id": "cocoon-peer", "from": "cocoon", "to": "peer", "label": "IF-2 hive" },
-    { "id": "cocoon-compute", "from": "cocoon", "to": "computehost", "label": "IF-2 encrypted inference", "variant": "emphasis" },
-    { "id": "principal-mirror", "from": "principal", "to": "cocoon", "label": "IF-4 Mirror" },
-    { "id": "cocoon-model", "from": "cocoon", "to": "localmodel", "label": "IF-6" },
-    { "id": "compute-model", "from": "computehost", "to": "largemodel", "label": "IF-6" },
-    { "id": "cocoon-soc", "from": "cocoon", "to": "soc", "label": "declaration, audit export" },
-    { "id": "gov-ea", "from": "gov", "to": "ea", "label": "IF-5 ArchiMate XML" }
-  ]
+  {
+   "id": "operator",
+   "type": "external",
+   "label": "Operator",
+   "icon": "person"
+  },
+  {
+   "id": "architect",
+   "type": "external",
+   "label": "Architect",
+   "icon": "person"
+  },
+  {
+   "id": "gov",
+   "type": "backend",
+   "label": "Governance plane",
+   "sources": [
+    {
+     "path": "src/cocoon/governance/server.py",
+     "line": 43,
+     "end_line": 348,
+     "label": "GovernancePlane"
+    }
+   ]
+  },
+  {
+   "id": "cocoon",
+   "type": "backend",
+   "label": "Cocoon",
+   "sublabel": "one per host",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/runtime.py",
+     "line": 106,
+     "end_line": 501,
+     "label": "Cocoon"
+    }
+   ]
+  },
+  {
+   "id": "peer",
+   "type": "backend",
+   "label": "Peer cocoon",
+   "sources": [
+    {
+     "path": "src/cocoon/hive/node.py",
+     "line": 53,
+     "end_line": 363,
+     "label": "HiveNode"
+    }
+   ]
+  },
+  {
+   "id": "computehost",
+   "type": "backend",
+   "label": "Compute host",
+   "sources": [
+    {
+     "path": "src/cocoon/hive/inference.py",
+     "line": 65,
+     "end_line": 123,
+     "label": "InferenceService"
+    }
+   ]
+  },
+  {
+   "id": "principal",
+   "type": "external",
+   "label": "Principal",
+   "icon": "person"
+  },
+  {
+   "id": "localmodel",
+   "type": "external",
+   "label": "Local model runtime"
+  },
+  {
+   "id": "largemodel",
+   "type": "external",
+   "label": "Large model runtime"
+  },
+  {
+   "id": "soc",
+   "type": "external",
+   "label": "Security operations"
+  },
+  {
+   "id": "ea",
+   "type": "external",
+   "label": "EA tool",
+   "sublabel": "e.g. Archi"
+  }
+ ],
+ "connections": [
+  {
+   "id": "kh-gov",
+   "from": "keyholders",
+   "to": "gov",
+   "label": "offline signatures",
+   "variant": "security"
+  },
+  {
+   "id": "op-gov",
+   "from": "operator",
+   "to": "gov",
+   "label": "bearer token"
+  },
+  {
+   "id": "arch-gov",
+   "from": "architect",
+   "to": "gov",
+   "label": "target model"
+  },
+  {
+   "id": "cocoon-gov",
+   "from": "cocoon",
+   "to": "gov",
+   "label": "IF-3 governance API",
+   "variant": "security"
+  },
+  {
+   "id": "cocoon-peer",
+   "from": "cocoon",
+   "to": "peer",
+   "label": "IF-2 hive"
+  },
+  {
+   "id": "cocoon-compute",
+   "from": "cocoon",
+   "to": "computehost",
+   "label": "IF-2 encrypted inference",
+   "variant": "emphasis"
+  },
+  {
+   "id": "principal-mirror",
+   "from": "principal",
+   "to": "cocoon",
+   "label": "IF-4 Mirror"
+  },
+  {
+   "id": "cocoon-model",
+   "from": "cocoon",
+   "to": "localmodel",
+   "label": "IF-6"
+  },
+  {
+   "id": "compute-model",
+   "from": "computehost",
+   "to": "largemodel",
+   "label": "IF-6"
+  },
+  {
+   "id": "cocoon-soc",
+   "from": "cocoon",
+   "to": "soc",
+   "label": "declaration, audit export"
+  },
+  {
+   "id": "gov-ea",
+   "from": "gov",
+   "to": "ea",
+   "label": "IF-5 ArchiMate XML"
+  }
+ ]
 }

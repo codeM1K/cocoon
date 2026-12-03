@@ -48,7 +48,7 @@ Most "AI agents" are given authority on day one and asked to behave. Cocoon turn
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/how-it-works-dark.svg">
   <img src="docs/diagrams/how-it-works-light.svg" alt="How a cocoon works on one host: sources, sensors and reader in an untrusted zone, then planner, action gateway and handlers; Mirror, authority state, governance plane and compute cocoon" width="100%">
-</picture><br><sub>Interactive version: <a href="docs/diagrams/how-it-works.html">how-it-works.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/how-it-works.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 * **Reader / planner split** ([ADR-0004](docs/adr/0004-reader-planner-split.md)). Untrusted content is a
   type of its own; the planner and the gateway reject it outright. Model output is TAINTED and
@@ -78,7 +78,7 @@ Irreversible classes never reach rung 4.
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/lifecycle-dark.svg">
   <img src="docs/diagrams/lifecycle-light.svg" alt="Cocoon stages: INJECTED, INCUBATING, EMERGED, GRADUATE, with DORMANT, APOPTOSIS and Wiped" width="100%">
-</picture><br><sub>Interactive version: <a href="docs/diagrams/lifecycle.html">lifecycle.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/lifecycle.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 ## 🔬 Verified, not just specified
 
@@ -126,7 +126,7 @@ cocoon demo --dir demo-run --ollama http://<ollama-host>:11434 --model gemma4:31
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/deployment-dark.svg">
   <img src="docs/diagrams/deployment-light.svg" alt="Deployment: key holders offline, governance host over pinned HTTPS, server, endpoint and compute host on the hive" width="100%">
-</picture><br><sub>Interactive version: <a href="docs/diagrams/deployment.html">deployment.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/deployment.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 ```sh
 # governance host (development set-up; production keeps Genome and halt keys with key holders)

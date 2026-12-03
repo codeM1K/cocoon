@@ -20,7 +20,7 @@ adverts, inference and halts between them.
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/pilot-topology-dark.svg">
   <img src="diagrams/pilot-topology-light.svg" alt="Multi-host pilot: governance plane and server cocoon on the VM, compute cocoon and Ollama on the shared model server" width="100%">
-</picture><br><sub>Interactive version: <a href="diagrams/pilot-topology.html">pilot-topology.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/pilot-topology.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 | Item | Value |
 | --- | --- |

@@ -1,78 +1,331 @@
 {
-  "schema_version": 1,
-  "diagram_type": "architecture",
-  "meta": {
-    "title": "How a cocoon works on one host",
-    "locale": "en",
-    "output": "docs/diagrams/how-it-works.html",
-    "quality_profile": "showcase",
-    "repository": {
-      "url": "https://github.com/codeM1K/cocoon.git",
-      "provider": "github",
-      "link_mode": "web",
-      "revision": "d2331bd4026b7bb8ce0890727c8f9906fa64a683"
-    }
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "How a cocoon works on one host",
+  "locale": "en",
+  "output": "docs/diagrams/how-it-works.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/codeM1K/cocoon.git",
+   "provider": "github",
+   "link_mode": "web",
+   "revision": "31c21905c70cc89a3541e035337a6c6f67d4d290"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "sources",
+   "type": "external",
+   "label": "Host sources",
+   "sublabel": "git · logs · mail · system"
   },
-  "layout": { "mode": "auto" },
-  "components": [
-    { "id": "sources", "type": "external", "label": "Host sources", "sublabel": "git · logs · mail · system" },
-    { "id": "sensors", "type": "backend", "label": "Sensors", "sublabel": "read at the granted tier",
-      "sources": [
-        { "path": "src/cocoon/agent/sensors.py", "line": 218, "end_line": 294, "label": "GitSensor" },
-        { "path": "src/cocoon/agent/sensors.py", "line": 300, "end_line": 347, "label": "LogSensor" },
-        { "path": "src/cocoon/agent/sight.py", "line": 142, "end_line": 164, "label": "effective sources" } ] },
-    { "id": "reader", "type": "security", "label": "Reader", "sublabel": "the only part that sees content",
-      "sources": [
-        { "path": "src/cocoon/agent/reader.py", "line": 129, "end_line": 161, "label": "Reader.read" },
-        { "path": "src/cocoon/agent/reader.py", "line": 163, "end_line": 184, "label": "model summary" } ] },
-    { "id": "planner", "type": "backend", "label": "Planner", "sublabel": "sees facts, never text",
-      "sources": [
-        { "path": "src/cocoon/agent/planner.py", "line": 55, "end_line": 67, "label": "opaque references" },
-        { "path": "src/cocoon/agent/planner.py", "line": 156, "end_line": 253, "label": "Planner.plan" } ] },
-    { "id": "gateway", "type": "security", "label": "Action gateway", "sublabel": "halt · rung · provenance · approval",
-      "sources": [
-        { "path": "src/cocoon/agent/gateway.py", "line": 96, "end_line": 122, "label": "checks" },
-        { "path": "src/cocoon/agent/gateway.py", "line": 126, "end_line": 172, "label": "submit" },
-        { "path": "src/cocoon/agent/gateway.py", "line": 202, "end_line": 229, "label": "approve" } ] },
-    { "id": "handlers", "type": "backend", "label": "Action handlers", "sublabel": "e.g. logs.compress_old",
-      "sources": [
-        { "path": "src/cocoon/agent/actions.py", "line": 238, "end_line": 357, "label": "compress and undo" },
-        { "path": "src/cocoon/agent/actions.py", "line": 135, "end_line": 235, "label": "link-safe directory" } ] },
-    { "id": "authority", "type": "security", "label": "Authority state", "sublabel": "Genome · grants · halts",
-      "sources": [
-        { "path": "src/cocoon/agent/state.py", "line": 134, "end_line": 163, "label": "halt and resume" },
-        { "path": "src/cocoon/agent/runtime.py", "line": 246, "end_line": 277, "label": "sync" } ] },
-    { "id": "mirror", "type": "frontend", "label": "Mirror", "sublabel": "127.0.0.1 only",
-      "sources": [
-        { "path": "src/cocoon/agent/mirror.py", "line": 57, "end_line": 69, "label": "MirrorServer" } ] },
-    { "id": "principal", "type": "external", "label": "Principal", "sublabel": "the host's owner", "icon": "person" },
-    { "id": "governance", "type": "backend", "label": "Governance plane", "sublabel": "Genome · CA · ledger · halts",
-      "sources": [
-        { "path": "src/cocoon/governance/server.py", "line": 43, "end_line": 348, "label": "GovernancePlane" },
-        { "path": "src/cocoon/governance/server.py", "line": 427, "end_line": 438, "label": "HTTPS API" } ] },
-    { "id": "compute", "type": "backend", "label": "Compute cocoon", "sublabel": "model on its own loopback",
-      "sources": [
-        { "path": "src/cocoon/hive/inference.py", "line": 86, "end_line": 123, "label": "serve inference" },
-        { "path": "src/cocoon/hive/node.py", "line": 261, "end_line": 281, "label": "broker request" } ] }
-  ],
-  "boundaries": [
-    { "kind": "region", "label": "One host, one cocoon", "wraps": ["sensors", "reader", "planner", "gateway", "handlers", "authority", "mirror"] },
-    { "kind": "security-group", "label": "Untrusted zone: reads, never acts", "wraps": ["sensors", "reader"] }
-  ],
-  "connections": [
-    { "id": "read-sources", "from": "sources", "to": "sensors", "label": "granted sight" },
-    { "id": "untrusted-text", "from": "sensors", "to": "reader", "label": "untrusted text" },
-    { "id": "facts", "from": "reader", "to": "planner", "label": "facts + opaque refs", "variant": "emphasis" },
-    { "id": "requests", "from": "planner", "to": "gateway", "label": "action requests", "variant": "emphasis" },
-    { "id": "execute", "from": "gateway", "to": "handlers", "label": "execute, keep undo", "variant": "emphasis" },
-    { "id": "authority-to-gateway", "from": "authority", "to": "gateway", "label": "rungs · halt" },
-    { "id": "governance-sync", "from": "governance", "to": "authority", "label": "pulled over TLS", "variant": "security" },
-    { "id": "principal-signs-in", "from": "principal", "to": "mirror", "label": "signs in" },
-    { "id": "mirror-to-gateway", "from": "mirror", "to": "gateway", "label": "approve · undo", "variant": "security" },
-    { "id": "inference", "from": "reader", "to": "compute", "label": "encrypted inference", "variant": "dashed" }
-  ],
-  "cards": [
-    { "dot": "rose", "title": "What cannot happen", "items": ["Text a sensor read never reaches the planner or the gateway", "A model that obeys planted text still causes no action (INJ-7)", "Model output is TAINTED and never becomes an action parameter"] },
-    { "dot": "emerald", "title": "Who holds authority", "items": ["Rungs come from the governance plane's signed ledger", "Approvals and sight grants are signed by the principal", "Lowering sight, pausing and halting need no signature"] }
-  ]
+  {
+   "id": "sensors",
+   "type": "backend",
+   "label": "Sensors",
+   "sublabel": "read at the granted tier",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/sensors.py",
+     "line": 218,
+     "end_line": 294,
+     "label": "GitSensor"
+    },
+    {
+     "path": "src/cocoon/agent/sensors.py",
+     "line": 300,
+     "end_line": 347,
+     "label": "LogSensor"
+    },
+    {
+     "path": "src/cocoon/agent/sight.py",
+     "line": 142,
+     "end_line": 164,
+     "label": "effective sources"
+    }
+   ]
+  },
+  {
+   "id": "reader",
+   "type": "security",
+   "label": "Reader",
+   "sublabel": "the only part that sees content",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/reader.py",
+     "line": 129,
+     "end_line": 161,
+     "label": "Reader.read"
+    },
+    {
+     "path": "src/cocoon/agent/reader.py",
+     "line": 163,
+     "end_line": 184,
+     "label": "model summary"
+    }
+   ]
+  },
+  {
+   "id": "planner",
+   "type": "backend",
+   "label": "Planner",
+   "sublabel": "sees facts, never text",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/planner.py",
+     "line": 55,
+     "end_line": 67,
+     "label": "opaque references"
+    },
+    {
+     "path": "src/cocoon/agent/planner.py",
+     "line": 156,
+     "end_line": 253,
+     "label": "Planner.plan"
+    }
+   ]
+  },
+  {
+   "id": "gateway",
+   "type": "security",
+   "label": "Action gateway",
+   "sublabel": "halt · rung · provenance · approval",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/gateway.py",
+     "line": 96,
+     "end_line": 122,
+     "label": "checks"
+    },
+    {
+     "path": "src/cocoon/agent/gateway.py",
+     "line": 126,
+     "end_line": 172,
+     "label": "submit"
+    },
+    {
+     "path": "src/cocoon/agent/gateway.py",
+     "line": 202,
+     "end_line": 229,
+     "label": "approve"
+    }
+   ]
+  },
+  {
+   "id": "handlers",
+   "type": "backend",
+   "label": "Action handlers",
+   "sublabel": "e.g. logs.compress_old",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/actions.py",
+     "line": 238,
+     "end_line": 357,
+     "label": "compress and undo"
+    },
+    {
+     "path": "src/cocoon/agent/actions.py",
+     "line": 135,
+     "end_line": 235,
+     "label": "link-safe directory"
+    }
+   ]
+  },
+  {
+   "id": "authority",
+   "type": "security",
+   "label": "Authority state",
+   "sublabel": "Genome · grants · halts",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/state.py",
+     "line": 134,
+     "end_line": 163,
+     "label": "halt and resume"
+    },
+    {
+     "path": "src/cocoon/agent/runtime.py",
+     "line": 246,
+     "end_line": 277,
+     "label": "sync"
+    }
+   ]
+  },
+  {
+   "id": "mirror",
+   "type": "frontend",
+   "label": "Mirror",
+   "sublabel": "127.0.0.1 only",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/mirror.py",
+     "line": 57,
+     "end_line": 69,
+     "label": "MirrorServer"
+    }
+   ]
+  },
+  {
+   "id": "principal",
+   "type": "external",
+   "label": "Principal",
+   "sublabel": "the host's owner",
+   "icon": "person"
+  },
+  {
+   "id": "governance",
+   "type": "backend",
+   "label": "Governance plane",
+   "sublabel": "Genome · CA · ledger · halts",
+   "sources": [
+    {
+     "path": "src/cocoon/governance/server.py",
+     "line": 43,
+     "end_line": 348,
+     "label": "GovernancePlane"
+    },
+    {
+     "path": "src/cocoon/governance/server.py",
+     "line": 427,
+     "end_line": 438,
+     "label": "HTTPS API"
+    }
+   ]
+  },
+  {
+   "id": "compute",
+   "type": "backend",
+   "label": "Compute cocoon",
+   "sublabel": "model on its own loopback",
+   "sources": [
+    {
+     "path": "src/cocoon/hive/inference.py",
+     "line": 86,
+     "end_line": 123,
+     "label": "serve inference"
+    },
+    {
+     "path": "src/cocoon/hive/node.py",
+     "line": 261,
+     "end_line": 281,
+     "label": "broker request"
+    }
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "One host, one cocoon",
+   "wraps": [
+    "sensors",
+    "reader",
+    "planner",
+    "gateway",
+    "handlers",
+    "authority",
+    "mirror"
+   ]
+  },
+  {
+   "kind": "security-group",
+   "label": "Untrusted zone: reads, never acts",
+   "wraps": [
+    "sensors",
+    "reader"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "read-sources",
+   "from": "sources",
+   "to": "sensors",
+   "label": "granted sight"
+  },
+  {
+   "id": "untrusted-text",
+   "from": "sensors",
+   "to": "reader",
+   "label": "untrusted text"
+  },
+  {
+   "id": "facts",
+   "from": "reader",
+   "to": "planner",
+   "label": "facts + opaque refs",
+   "variant": "emphasis"
+  },
+  {
+   "id": "requests",
+   "from": "planner",
+   "to": "gateway",
+   "label": "action requests",
+   "variant": "emphasis"
+  },
+  {
+   "id": "execute",
+   "from": "gateway",
+   "to": "handlers",
+   "label": "execute, keep undo",
+   "variant": "emphasis"
+  },
+  {
+   "id": "authority-to-gateway",
+   "from": "authority",
+   "to": "gateway",
+   "label": "rungs · halt"
+  },
+  {
+   "id": "governance-sync",
+   "from": "governance",
+   "to": "authority",
+   "label": "pulled over TLS",
+   "variant": "security"
+  },
+  {
+   "id": "principal-signs-in",
+   "from": "principal",
+   "to": "mirror",
+   "label": "signs in"
+  },
+  {
+   "id": "mirror-to-gateway",
+   "from": "mirror",
+   "to": "gateway",
+   "label": "approve · undo",
+   "variant": "security"
+  },
+  {
+   "id": "inference",
+   "from": "reader",
+   "to": "compute",
+   "label": "encrypted inference",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "rose",
+   "title": "What cannot happen",
+   "items": [
+    "Text a sensor read never reaches the planner or the gateway",
+    "A model that obeys planted text still causes no action (INJ-7)",
+    "Model output is TAINTED and never becomes an action parameter"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Who holds authority",
+   "items": [
+    "Rungs come from the governance plane's signed ledger",
+    "Approvals and sight grants are signed by the principal",
+    "Lowering sight, pausing and halting need no signature"
+   ]
+  }
+ ]
 }

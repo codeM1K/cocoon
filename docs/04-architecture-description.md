@@ -45,7 +45,7 @@ against the trust anchor, never against the peer that delivered it.
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/context-dark.svg">
   <img src="diagrams/context-light.svg" alt="Context view: key holders, operator, architect, principal, security operations and EA tool around the governance plane and cocoons" width="100%">
-</picture><br><sub>Interactive version: <a href="diagrams/context.html">context.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/context.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 ## 5 Views
 
@@ -54,7 +54,7 @@ against the trust anchor, never against the peer that delivered it.
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/functional-dark.svg">
   <img src="diagrams/functional-light.svg" alt="Functional view: cocoon.governance, cocoon.agent and cocoon.hive modules and their dependencies" width="100%">
-</picture><br><sub>Interactive version: <a href="diagrams/functional.html">functional.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/functional.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 **Component-to-module correspondence** (correspondence rule CR-1: every component maps to exactly
 one module; every module listed here is covered by at least one test file).
@@ -115,7 +115,7 @@ Values carry a provenance level (COC-SRS-004 §2.2). The rules that matter:
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/deployment-dark.svg">
   <img src="diagrams/deployment-light.svg" alt="Deployment: key holders offline, governance host over pinned HTTPS, server, endpoint and compute host on the hive" width="100%">
-</picture><br><sub>Interactive version: <a href="diagrams/deployment.html">deployment.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/deployment.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 Host protection: the cocoon process applies an OS memory limit (POSIX `RLIMIT_AS`; Windows Job Object
 `JOB_OBJECT_LIMIT_PROCESS_MEMORY`) and below-normal priority at start, and skips sensor cycles while
@@ -181,7 +181,7 @@ return r
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/lifecycle-dark.svg">
   <img src="diagrams/lifecycle-light.svg" alt="Cocoon stages: INJECTED, INCUBATING, EMERGED, GRADUATE, with DORMANT, APOPTOSIS and Wiped" width="100%">
-</picture><br><sub>Interactive version: <a href="diagrams/lifecycle.html">lifecycle.html</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
+</picture><br><sub>Interactive version: <a href="https://codem1k.github.io/cocoon/docs/diagrams/lifecycle.html">open it in your browser</a> · made with <a href="https://github.com/tt-a1i/archify">Archify</a></sub></p>
 
 Stage function (TRU-5), evaluated in this order: halted → `APOPTOSIS`; paused → `DORMANT`; no valid
 sight grant → `INJECTED`; maximum effective rung 4 → `GRADUATE`; 1–3 → `EMERGED`; else `INCUBATING`.
