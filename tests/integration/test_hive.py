@@ -398,8 +398,8 @@ def test_peers_learn_of_a_halt_and_a_resume_without_waiting_for_the_refresh(
         for n in nodes.values():
             n.start()
         nodes["gpu1"].peers = [nodes["ep1"].address]
-        nodes["gpu1"].advertise()
-        assert nodes["ep1"].compute_hosts("S2", "m")
+        nodes["gpu1"].advertise()  # handled asynchronously by the peer, as in the hive fixture
+        assert wait_until(lambda: bool(nodes["ep1"].compute_hosts("S2", "m")))
         halt = sign_halt(make_halt(HaltScope(all=False, ribosome_ids=[gpu.ribosome_id]), False,
                                    "compute host only", world.clock()), world.keys.halt)
         assert gpu.accept_object(halt)
