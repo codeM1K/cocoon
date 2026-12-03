@@ -4,13 +4,13 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.11%2B-0d9488?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/tests-153%20passing-0d9488?style=flat-square" alt="153 tests passing">
+  <img src="https://img.shields.io/badge/tests-155%20passing-0d9488?style=flat-square" alt="155 tests passing">
   <img src="https://img.shields.io/badge/requirements%20traced-108%2F108-0d9488?style=flat-square" alt="108 of 108 requirements traced">
   <img src="https://img.shields.io/badge/coverage-89%25-0d9488?style=flat-square" alt="89% line coverage">
   <img src="https://img.shields.io/badge/ruff%20%2B%20mypy%20strict-clean-0d9488?style=flat-square" alt="ruff and mypy strict clean">
   <a href="docs/diagrams/README.md"><img src="https://img.shields.io/badge/diagrams-Archify-0d9488?style=flat-square" alt="Diagrams made with Archify"></a>
   <a href="#-license"><img src="https://img.shields.io/badge/license-AGPL--3.0%20%2B%20CC%20BY--SA-0d9488?style=flat-square" alt="AGPL-3.0 for code, CC BY-SA 4.0 for documentation"></a>
-  <img src="https://img.shields.io/badge/stage-pilot%20phase%203-f59e0b?style=flat-square" alt="Pilot phase 3">
+  <img src="https://img.shields.io/badge/stage-pilot%20phase%203%20done-f59e0b?style=flat-square" alt="Pilot phase 3 done">
 </p>
 
 <p align="center">
@@ -88,13 +88,13 @@ Everything below was run, not assumed. Each report records what failed first and
 
 | What | Where | Result |
 | --- | --- | --- |
-| Unit, integration, system and adversarial tests | Windows 11, CPython 3.11 and 3.14 | **153 passed**, 2 skipped (platform-specific) |
+| Unit, integration, system and adversarial tests | Windows 11, CPython 3.11 and 3.14 | **155 passed**, 2 skipped (platform-specific) |
 | Requirements traceability ([RIB-RTM-012](docs/11-traceability-matrix.md)) | generated from test markers | **108 / 108** test-verified requirements covered |
 | Prompt-injection suite with an obedient model ([INJ-7](docs/03-srs.md)) | in-process and 7 real models | no unapproved action in any run |
 | Reader models on a **held-out** attack corpus ([RIB-TR-013](docs/12-reader-model-evaluation.md)) | Ollama, 7 models, 20 unseen techniques in 4 languages | `gemma4:31b`: **0 of 82** category and **0 of 120** summary take-overs |
 | POSIX code paths ([RIB-TR-014](docs/13-linux-verification.md)) | Fedora 44 + systemd, Debian, CPython 3.11 and 3.14 | 3 defects found and fixed, incl. a link-swap escape |
 | Hardened systemd services ([RIB-TR-015](docs/14-service-deployment.md)) | dedicated Ubuntu 26.04 VM | 8 defects found and fixed; `systemd-analyze security` 1.7 OK |
-| Multi-host pilot ([RIB-TR-016](docs/15-multi-host-pilot.md)) | VM + shared GPU server | encrypted brokered inference, no content on the wire, nothing kept on the compute host |
+| Multi-host pilot ([RIB-TR-016](docs/15-multi-host-pilot.md)) | VM + shared GPU server | encrypted brokered inference, no content on the wire, nothing kept on the compute host; halts across hosts in 25 s through the hive; 2 more defects found and fixed |
 | Independent security review | [RIB-AD-005 §8.1](docs/04-architecture-description.md) | 11 findings, all fixed with regression tests |
 | ArchiMate export | Archi 5.12 command line | validated against the Open Group schemas, views rendered |
 
@@ -236,10 +236,11 @@ python tools/posix_checks.py   # inside it, as a non-root user
 
 ## 🧪 Status
 
-Baseline **0.1.0**, in **pilot phase 3** (multi-host). Done: the specification set, the reference
-implementation, verification on Windows and Linux, service deployment, reader-model evaluation,
-and brokered inference across hosts. Next: the halt drills across hosts
-([RIB-TR-016 §5](docs/15-multi-host-pilot.md)), then phase 4 (first graduation on a real host).
+Baseline **0.1.0**, **pilot phase 3** (multi-host) done. Done: the specification set, the
+reference implementation, verification on Windows and Linux, service deployment, reader-model
+evaluation, brokered inference across hosts, and halt and resume drills across hosts
+([RIB-TR-016](docs/15-multi-host-pilot.md)). Next: phase 4 (first graduation on a real host) and the
+governance plane on a host of its own.
 
 ## 📜 License
 

@@ -50,7 +50,7 @@ with their sources.
 | RIB-TR-013 | Reader Model Evaluation Report | [12-reader-model-evaluation.md](12-reader-model-evaluation.md) | ISO/IEC/IEEE 29119-3:2021 (test completion report) |
 | RIB-TR-014 | Linux Verification Report | [13-linux-verification.md](13-linux-verification.md) | ISO/IEC/IEEE 29119-3:2021 (test completion report) |
 | RIB-TR-015 | Service Deployment Verification Report | [14-service-deployment.md](14-service-deployment.md) | ISO/IEC/IEEE 29119-3:2021 (test completion report) |
-| RIB-TR-016 | Multi-Host Pilot Report (in progress) | [15-multi-host-pilot.md](15-multi-host-pilot.md) | ISO/IEC/IEEE 29119-3:2021 (test completion report) |
+| RIB-TR-016 | Multi-Host Pilot Report | [15-multi-host-pilot.md](15-multi-host-pilot.md) | ISO/IEC/IEEE 29119-3:2021 (test completion report) |
 | RIB-GLO-017 | Glossary | [glossary.md](glossary.md) | ISO/IEC 22989:2022, ISO/IEC/IEEE 24765:2017 |
 | RIB-ADR-* | Architecture decision records | [adr/](adr/) | ISO/IEC/IEEE 42010:2022 (decisions and rationale) |
 

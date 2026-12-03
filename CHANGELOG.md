@@ -4,6 +4,18 @@ How Ribosome went from a concept to a pilot spread over two hosts. Each mileston
 that records what was tested, what failed first, and how it was fixed. Baseline **0.1.0**
 throughout; dates are when the work landed.
 
+## 2026-12-03 — Halts across hosts ([RIB-TR-016](docs/15-multi-host-pilot.md) complete)
+
+- **Halt and resume drills** between the VM and the shared GPU server, on the renamed build:
+  a halt of every ribosome reached both hosts in 25 s, the second through the hive; a halt
+  naming one host in 17.8 to 45 s; resumes signed with two Genome keys; both audit chains
+  intact. Phase 3's criterion (a halt stops every action within 60 s) is met.
+- **Fixed:** a resumed compute host was offered to peers again only at its next periodic
+  advert, so content read meanwhile went unsummarised (TR-M4): hosts now advertise as soon as
+  what they offer changes. A halt or resume was forwarded only by the hosts it named, so it
+  could not reach a host through its peers (TR-M5): every host now forwards each order once,
+  and HIV-5 says so.
+
 ## 2026-12-03 — Renamed from Cocoon to Ribosome
 
 - The product, its repository and every document now use the name **Ribosome**: the Python
@@ -32,7 +44,7 @@ throughout; dates are when the work landed.
   verified against a pinned commit. Index and regeneration steps in
   [docs/diagrams](docs/diagrams/README.md).
 
-## 2026-12-03 — Pilot phase 3: across hosts ([RIB-TR-016](docs/15-multi-host-pilot.md), in progress)
+## 2026-12-03 — Pilot phase 3: across hosts ([RIB-TR-016](docs/15-multi-host-pilot.md))
 
 - **Governance over TLS.** `ribosome gov tls-cert` issues a certificate for the plane's addresses;
   `gov serve --tls-cert/--tls-key` serves HTTPS only; ribosomes and operators pin the certificate
