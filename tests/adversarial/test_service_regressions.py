@@ -63,7 +63,13 @@ def test_a_repository_cannot_make_the_git_sensor_run_its_commands(world: World) 
 @pytest.mark.req("LC-4", "AUD-1")
 def test_an_unreadable_source_is_reported_once_and_its_recovery_too(
         world: World, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    # TR-V3: a git source the cocoon's user could not read yielded nothing, silently
+    # TR-V3: a git source the cocoon's user could not read yielded nothing, silently.
+    # Git's ownership check must not be lifted by the machine's own configuration (CI runners
+    # trust every repository with safe.directory = *), so the test isolates it.
+    empty = world.tmp / "gitconfig-empty"
+    empty.write_text("", encoding="utf-8")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(empty))
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
     plain = world.tmp / "not-a-repo"
     plain.mkdir()
     owned = world.tmp / "owned"
