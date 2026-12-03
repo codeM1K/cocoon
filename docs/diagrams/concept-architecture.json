@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Governance plane and hive (concept)",
+    "locale": "en",
+    "output": "docs/diagrams/concept-architecture.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "embryo", "type": "security", "label": "Embryo", "sublabel": "enrols hosts, seeds cocoons" },
+    { "id": "genome", "type": "security", "label": "Genome", "sublabel": "signs policy releases" },
+    { "id": "repository", "type": "database", "label": "Repository", "sublabel": "baseline, target, gaps" },
+    { "id": "ledger", "type": "database", "label": "Trust ledger", "sublabel": "rungs per class, incidents" },
+    { "id": "halt", "type": "security", "label": "Halt", "sublabel": "signs the stop" },
+    { "id": "servers", "type": "backend", "label": "Server cocoons" },
+    { "id": "endpoints", "type": "backend", "label": "Endpoint cocoons" },
+    { "id": "compute", "type": "backend", "label": "Compute hosts" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Governance plane: central, small, held by people", "wraps": ["embryo", "genome", "repository", "ledger", "halt"] },
+    { "kind": "region", "label": "Hive: peer to peer, carries work, never authority", "wraps": ["servers", "endpoints", "compute"] }
+  ],
+  "connections": [
+    { "id": "certificates", "from": "embryo", "to": "endpoints", "label": "certificates, Seeds", "variant": "security" },
+    { "id": "policy", "from": "genome", "to": "servers", "label": "signed Genome", "variant": "security" },
+    { "id": "stop", "from": "halt", "to": "servers", "label": "signed halt", "variant": "security" },
+    { "id": "facts", "from": "servers", "to": "repository", "label": "typed facts" },
+    { "id": "records", "from": "endpoints", "to": "ledger", "label": "action records" },
+    { "id": "peers", "from": "servers", "to": "endpoints", "label": "peer to peer" },
+    { "id": "inference", "from": "endpoints", "to": "compute", "label": "inference" }
+  ]
+}

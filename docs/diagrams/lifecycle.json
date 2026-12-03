@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Cocoon stages (LC-1)",
+    "locale": "en",
+    "output": "docs/diagrams/lifecycle.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/codeM1K/cocoon.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "d2331bd4026b7bb8ce0890727c8f9906fa64a683"
+    }
+  },
+  "mainPath": ["injected", "incubating", "emerged", "graduate"],
+  "states": [
+    { "id": "injected", "type": "start", "label": "INJECTED", "sublabel": "enrolled, no sight", "step": "01",
+      "sources": [
+        { "path": "src/cocoon/agent/runtime.py", "line": 110, "end_line": 151, "label": "enrolment" },
+        { "path": "src/cocoon/agent/state.py", "line": 324, "end_line": 325, "label": "no sight grant" } ] },
+    { "id": "incubating", "type": "active", "label": "INCUBATING", "sublabel": "observes, every rung 0", "step": "02",
+      "sources": [
+        { "path": "src/cocoon/agent/sight.py", "line": 90, "end_line": 101, "label": "signed sight grant" },
+        { "path": "src/cocoon/agent/state.py", "line": 326, "end_line": 331, "label": "stage from rungs" } ] },
+    { "id": "emerged", "type": "active", "label": "EMERGED", "sublabel": "highest rung 1 to 3", "step": "03",
+      "sources": [
+        { "path": "src/cocoon/agent/state.py", "line": 329, "end_line": 330, "label": "rung 1 or more" },
+        { "path": "src/cocoon/governance/ledger.py", "line": 167, "end_line": 186, "label": "promotion" } ] },
+    { "id": "graduate", "type": "success", "label": "GRADUATE", "sublabel": "a class at rung 4", "step": "04",
+      "sources": [
+        { "path": "src/cocoon/agent/state.py", "line": 327, "end_line": 328, "label": "rung 4" },
+        { "path": "src/cocoon/governance/ledger.py", "line": 130, "end_line": 156, "label": "eligibility" } ] },
+    { "id": "dormant", "type": "waiting", "label": "DORMANT", "sublabel": "paused by the principal",
+      "sources": [
+        { "path": "src/cocoon/agent/state.py", "line": 322, "end_line": 323, "label": "paused" },
+        { "path": "src/cocoon/agent/state.py", "line": 181, "end_line": 183, "label": "set_paused" } ] },
+    { "id": "apoptosis", "type": "failure", "label": "APOPTOSIS", "sublabel": "halted, acts on nothing",
+      "sources": [
+        { "path": "src/cocoon/agent/state.py", "line": 320, "end_line": 321, "label": "halted" },
+        { "path": "src/cocoon/agent/state.py", "line": 134, "end_line": 163, "label": "halt and resume" } ] },
+    { "id": "wiped", "type": "neutral", "label": "Wiped", "sublabel": "keys destroyed; re-enrol",
+      "sources": [
+        { "path": "src/cocoon/agent/runtime.py", "line": 493, "end_line": 501, "label": "wipe" } ] }
+  ],
+  "transitions": [
+    { "id": "grant", "from": "injected", "to": "incubating", "label": "signed sight grant" },
+    { "id": "promote", "from": "incubating", "to": "emerged", "label": "promoted to rung 1", "variant": "emphasis" },
+    { "id": "graduate", "from": "emerged", "to": "graduate", "label": "earns rung 4", "variant": "emphasis" },
+    { "id": "demote", "from": "graduate", "to": "emerged", "label": "incident or expiry", "variant": "security" },
+    { "id": "all-zero", "from": "emerged", "to": "incubating", "label": "every rung back to 0" },
+    { "id": "pause-injected", "from": "injected", "to": "dormant", "label": "paused" },
+    { "id": "pause-incubating", "from": "incubating", "to": "dormant", "label": "paused" },
+    { "id": "pause-emerged", "from": "emerged", "to": "dormant", "label": "paused" },
+    { "id": "pause-graduate", "from": "graduate", "to": "dormant", "label": "paused" },
+    { "id": "unpause", "from": "dormant", "to": "incubating", "label": "unpaused; stage recomputed" },
+    { "id": "halt-injected", "from": "injected", "to": "apoptosis", "label": "signed halt", "variant": "security" },
+    { "id": "halt-incubating", "from": "incubating", "to": "apoptosis", "label": "signed halt", "variant": "security" },
+    { "id": "halt-emerged", "from": "emerged", "to": "apoptosis", "label": "signed halt", "variant": "security" },
+    { "id": "halt-graduate", "from": "graduate", "to": "apoptosis", "label": "signed halt", "variant": "security" },
+    { "id": "halt-dormant", "from": "dormant", "to": "apoptosis", "label": "signed halt", "variant": "security" },
+    { "id": "resume", "from": "apoptosis", "to": "incubating", "label": "resume, Genome-key threshold" },
+    { "id": "wipe", "from": "apoptosis", "to": "wiped", "label": "halt with wipe", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "How the stage is computed", "items": ["Checked in order: halted, paused, no sight grant, then the highest effective rung", "A paused cocoon is DORMANT whatever its rungs", "After a resume or unpause the stage is recomputed from the current rungs"] },
+    { "dot": "rose", "title": "Stops", "items": ["A halt needs the halt key; lifting it needs the Genome-key threshold (GOV-8)", "A halted cocoon acts on nothing and serves no inference (GOV-2, HIV-12)", "A halt with wipe destroys the keys and the store first (LC-3)"] }
+  ]
+}

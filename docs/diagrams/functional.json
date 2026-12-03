@@ -1,0 +1,574 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Functional view (VP-2)",
+  "locale": "en",
+  "output": "docs/diagrams/functional.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/codeM1K/cocoon.git",
+   "provider": "github",
+   "link_mode": "web",
+   "revision": "d2331bd4026b7bb8ce0890727c8f9906fa64a683"
+  }
+ },
+ "components": [
+  {
+   "id": "runtime",
+   "type": "backend",
+   "label": "Runtime",
+   "sublabel": "sync, then cycle",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/runtime.py",
+     "line": 202,
+     "end_line": 214,
+     "label": "run_forever"
+    },
+    {
+     "path": "src/cocoon/agent/runtime.py",
+     "line": 388,
+     "end_line": 429,
+     "label": "cycle"
+    }
+   ],
+   "pos": [
+    40,
+    290
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "sight",
+   "type": "security",
+   "label": "Sight policy",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/sight.py",
+     "line": 82,
+     "end_line": 164,
+     "label": "SightPolicy"
+    }
+   ],
+   "pos": [
+    40,
+    430
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "sensors",
+   "type": "backend",
+   "label": "Sensors",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/sensors.py",
+     "line": 218,
+     "end_line": 347,
+     "label": "git and log sensors"
+    },
+    {
+     "path": "src/cocoon/agent/sensors.py",
+     "line": 160,
+     "end_line": 175,
+     "label": "system sensor"
+    }
+   ],
+   "pos": [
+    300,
+    430
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "reader",
+   "type": "security",
+   "label": "Reader",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/reader.py",
+     "line": 122,
+     "end_line": 184,
+     "label": "Reader"
+    }
+   ],
+   "pos": [
+    560,
+    430
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "store",
+   "type": "database",
+   "label": "Local store",
+   "sublabel": "encrypted per record",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/store.py",
+     "line": 48,
+     "end_line": 200,
+     "label": "LocalStore"
+    }
+   ],
+   "pos": [
+    820,
+    430
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "planner",
+   "type": "backend",
+   "label": "Planner",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/planner.py",
+     "line": 81,
+     "end_line": 253,
+     "label": "Planner"
+    }
+   ],
+   "pos": [
+    1080,
+    430
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "gateway",
+   "type": "security",
+   "label": "Action gateway",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/gateway.py",
+     "line": 49,
+     "end_line": 297,
+     "label": "ActionGateway"
+    }
+   ],
+   "pos": [
+    1080,
+    570
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "authority",
+   "type": "security",
+   "label": "Authority state",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/state.py",
+     "line": 30,
+     "end_line": 331,
+     "label": "AuthorityState"
+    }
+   ],
+   "pos": [
+    1080,
+    710
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "audit",
+   "type": "database",
+   "label": "Audit log",
+   "sublabel": "hash-chained",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/audit.py",
+     "line": 70,
+     "end_line": 156,
+     "label": "AuditLog"
+    }
+   ],
+   "pos": [
+    820,
+    710
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "mirror",
+   "type": "frontend",
+   "label": "Mirror",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/mirror.py",
+     "line": 57,
+     "end_line": 391,
+     "label": "MirrorServer"
+    }
+   ],
+   "pos": [
+    820,
+    570
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "govclient",
+   "type": "backend",
+   "label": "Governance client",
+   "sources": [
+    {
+     "path": "src/cocoon/agent/govclient.py",
+     "line": 30,
+     "end_line": 96,
+     "label": "HttpTransport, GovClient"
+    }
+   ],
+   "pos": [
+    300,
+    290
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "hivenode",
+   "type": "messagebus",
+   "label": "Hive node",
+   "sources": [
+    {
+     "path": "src/cocoon/hive/node.py",
+     "line": 53,
+     "end_line": 363,
+     "label": "HiveNode"
+    }
+   ],
+   "pos": [
+    300,
+    870
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "artifacts",
+   "type": "database",
+   "label": "Artifact store",
+   "sources": [
+    {
+     "path": "src/cocoon/hive/artifacts.py",
+     "line": 18,
+     "end_line": 93,
+     "label": "ArtifactStore"
+    }
+   ],
+   "pos": [
+    40,
+    870
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "inference",
+   "type": "backend",
+   "label": "Inference",
+   "sources": [
+    {
+     "path": "src/cocoon/hive/inference.py",
+     "line": 65,
+     "end_line": 139,
+     "label": "service and provider"
+    }
+   ],
+   "pos": [
+    560,
+    870
+   ],
+   "size": [
+    160,
+    60
+   ],
+   "sublabel": "broker and service"
+  },
+  {
+   "id": "api",
+   "type": "backend",
+   "label": "HTTPS API",
+   "sources": [
+    {
+     "path": "src/cocoon/governance/server.py",
+     "line": 362,
+     "end_line": 438,
+     "label": "handler and serve"
+    }
+   ],
+   "pos": [
+    300,
+    80
+   ],
+   "size": [
+    160,
+    60
+   ],
+   "sublabel": "governance plane"
+  },
+  {
+   "id": "ca",
+   "type": "security",
+   "label": "Authority and CA",
+   "sources": [
+    {
+     "path": "src/cocoon/governance/authority.py",
+     "line": 107,
+     "end_line": 157,
+     "label": "CertificateAuthority"
+    }
+   ],
+   "pos": [
+    40,
+    80
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "ledger",
+   "type": "database",
+   "label": "Trust ledger",
+   "sources": [
+    {
+     "path": "src/cocoon/governance/ledger.py",
+     "line": 51,
+     "end_line": 240,
+     "label": "TrustLedger"
+    }
+   ],
+   "pos": [
+    560,
+    44
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "repo",
+   "type": "database",
+   "label": "Repository",
+   "sources": [
+    {
+     "path": "src/cocoon/governance/repository.py",
+     "line": 215,
+     "end_line": 405,
+     "label": "Repository"
+    }
+   ],
+   "pos": [
+    560,
+    132
+   ],
+   "size": [
+    160,
+    60
+   ],
+   "sublabel": "baseline, target, gaps"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "cocoon.agent",
+   "wraps": [
+    "runtime",
+    "sight",
+    "sensors",
+    "reader",
+    "store",
+    "planner",
+    "gateway",
+    "authority",
+    "audit",
+    "mirror",
+    "govclient"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "cocoon.hive",
+   "wraps": [
+    "hivenode",
+    "artifacts",
+    "inference"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "cocoon.governance",
+   "wraps": [
+    "api",
+    "ca",
+    "ledger",
+    "repo"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "sight-limits",
+   "from": "sight",
+   "to": "sensors",
+   "label": "granted",
+   "variant": "security"
+  },
+  {
+   "id": "observations",
+   "from": "sensors",
+   "to": "reader",
+   "label": "observations"
+  },
+  {
+   "id": "facts",
+   "from": "reader",
+   "to": "store",
+   "label": "facts",
+   "variant": "emphasis"
+  },
+  {
+   "id": "plan",
+   "from": "store",
+   "to": "planner",
+   "label": "facts",
+   "variant": "emphasis"
+  },
+  {
+   "id": "requests",
+   "from": "planner",
+   "to": "gateway",
+   "label": "requests",
+   "variant": "emphasis"
+  },
+  {
+   "id": "rungs",
+   "from": "authority",
+   "to": "gateway",
+   "label": "rungs, halt"
+  },
+  {
+   "id": "audited",
+   "from": "gateway",
+   "to": "audit",
+   "label": "decisions"
+  },
+  {
+   "id": "mirror-store",
+   "from": "mirror",
+   "to": "store",
+   "label": "list, delete"
+  },
+  {
+   "id": "mirror-gateway",
+   "from": "mirror",
+   "to": "gateway",
+   "label": "approve",
+   "variant": "security"
+  },
+  {
+   "id": "sync",
+   "from": "runtime",
+   "to": "govclient",
+   "label": "sync"
+  },
+  {
+   "id": "api-call",
+   "from": "govclient",
+   "to": "api",
+   "label": "HTTPS, pinned",
+   "variant": "security"
+  },
+  {
+   "id": "api-ca",
+   "from": "api",
+   "to": "ca",
+   "label": "certificates"
+  },
+  {
+   "id": "api-ledger",
+   "from": "api",
+   "to": "ledger",
+   "label": "grants"
+  },
+  {
+   "id": "api-repo",
+   "from": "api",
+   "to": "repo",
+   "label": "facts"
+  },
+  {
+   "id": "hive-artifacts",
+   "from": "hivenode",
+   "to": "artifacts",
+   "label": "allow-listed"
+  },
+  {
+   "id": "hive-inference",
+   "from": "hivenode",
+   "to": "inference",
+   "label": "INFER"
+  },
+  {
+   "id": "reader-infer",
+   "from": "reader",
+   "to": "inference",
+   "label": "brokered summary",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "The runtime drives each cycle",
+   "items": [
+    "sync with the plane, then collect, read, plan and act",
+    "starts the hive node when [hive] is enabled",
+    "serialises the loop, the Mirror and the hive under one lock"
+   ]
+  }
+ ]
+}

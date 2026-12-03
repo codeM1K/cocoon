@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Runtime state: never commit keys, stores or enrolment material
+*.key
+*.db
+*.db-journal
+anchor.local.json
+/var/
+/demo-run*/
+.env

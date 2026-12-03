@@ -1,0 +1,59 @@
+# Cocoon agent as a systemd service (COC-TR-015). Install the package into /opt/cocoon/venv,
+# create a system user "cocoon", enrol with --home /var/lib/cocoon/home, then:
+#   systemctl enable --now cocoon
+# The Mirror sign-in link is written to /var/lib/cocoon/home/mirror-login.url (owner only),
+# never to the journal (MIR-3). Open it through an SSH tunnel: the Mirror listens on 127.0.0.1.
+[Unit]
+Description=Cocoon agent
+Documentation=file:///opt/cocoon/src/docs/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cocoon
+Group=cocoon
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/cocoon/venv/bin/cocoon run --home /var/lib/cocoon/home
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+StateDirectory=cocoon
+StateDirectoryMode=0700
+UMask=0077
+
+# Managed directories (logs.compress_old) must be listed here: everything else is read-only.
+# The leading '-' lets a host without one (a compute host) start the unit unchanged.
+ReadWritePaths=-/srv/cocoon-managed
+# Sight sources in home directories (endpoints) need ProtectHome=read-only instead.
+ProtectHome=yes
+
+# The cocoon applies its own RLIMIT_AS (Genome bound, default 512 MB) and nice 10 (HOST-1);
+# the cgroup limit is a backstop.
+MemoryMax=768M
+CPUWeight=20
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+# AF_NETLINK: interface addresses for the system sensor; AF_UNIX: systemd over D-Bus.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

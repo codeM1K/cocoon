@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Trust and graduation (concept)",
+    "locale": "en",
+    "output": "docs/diagrams/concept-trust.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": ["injected", "incubating", "emerged", "graduate"],
+  "states": [
+    { "id": "injected", "type": "start", "label": "Injected", "sublabel": "enrolled on its host", "step": "01" },
+    { "id": "incubating", "type": "active", "label": "Incubating", "sublabel": "observes, learns the host", "step": "02" },
+    { "id": "emerged", "type": "active", "label": "Emerged", "sublabel": "reports and proposes", "step": "03" },
+    { "id": "graduate", "type": "success", "label": "Graduate", "sublabel": "acts alone in one class", "step": "04" },
+    { "id": "dormant", "type": "waiting", "label": "Dormant", "sublabel": "paused" },
+    { "id": "apoptosis", "type": "failure", "label": "Apoptosis", "sublabel": "the signed halt" }
+  ],
+  "transitions": [
+    { "id": "sight", "from": "injected", "to": "incubating", "label": "sight granted" },
+    { "id": "opt-in", "from": "incubating", "to": "emerged", "label": "principal opts in", "variant": "emphasis" },
+    { "id": "earn", "from": "emerged", "to": "graduate", "label": "rung 4 earned, approved", "variant": "emphasis" },
+    { "id": "lose", "from": "graduate", "to": "emerged", "label": "incident or expired Genome", "variant": "security" },
+    { "id": "pause-injected", "from": "injected", "to": "dormant" },
+    { "id": "pause-incubating", "from": "incubating", "to": "dormant" },
+    { "id": "pause-emerged", "from": "emerged", "to": "dormant" },
+    { "id": "pause-graduate", "from": "graduate", "to": "dormant" },
+    { "id": "resume", "from": "dormant", "to": "incubating", "label": "resumes" },
+    { "id": "halt-injected", "from": "injected", "to": "apoptosis", "variant": "security" },
+    { "id": "halt-incubating", "from": "incubating", "to": "apoptosis", "variant": "security" },
+    { "id": "halt-emerged", "from": "emerged", "to": "apoptosis", "variant": "security" },
+    { "id": "halt-graduate", "from": "graduate", "to": "apoptosis", "variant": "security" },
+    { "id": "halt-dormant", "from": "dormant", "to": "apoptosis", "variant": "security" }
+  ]
+}

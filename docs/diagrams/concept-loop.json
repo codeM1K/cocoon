@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "The enterprise loop (concept)",
+    "locale": "en",
+    "output": "docs/diagrams/concept-loop.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "external": { "label": "People" },
+        "database": { "label": "Architecture model" },
+        "backend": { "label": "Analysis and agents" },
+        "security": { "label": "Signed instructions" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "architects", "label": "Architects" },
+    { "id": "governance", "label": "Governance plane" },
+    { "id": "hosts", "label": "Hosts" }
+  ],
+  "mainPath": ["cocoons", "baseline", "gap", "missions"],
+  "nodes": [
+    { "id": "target", "lane": "architects", "col": 2, "type": "external", "label": "Target architecture", "sublabel": "authored by architects: the Why" },
+    { "id": "cocoons", "lane": "hosts", "col": 0, "type": "backend", "label": "Cocoons on hosts", "sublabel": "observe at granted sight" },
+    { "id": "baseline", "lane": "governance", "col": 1, "type": "database", "label": "Baseline architecture", "sublabel": "discovered, kept current" },
+    { "id": "gap", "lane": "governance", "col": 2, "type": "backend", "label": "Gap analysis", "sublabel": "baseline against target" },
+    { "id": "missions", "lane": "governance", "col": 3, "type": "security", "label": "Missions and Seeds", "sublabel": "What, Who, Why, Bounds" }
+  ],
+  "edges": [
+    { "id": "facts", "from": "cocoons", "to": "baseline", "label": "typed facts, one writer each", "role": "main", "variant": "emphasis" },
+    { "id": "compare", "from": "baseline", "to": "gap", "role": "main", "variant": "emphasis" },
+    { "id": "sets-target", "from": "target", "to": "gap", "label": "sets the target" },
+    { "id": "work-packages", "from": "gap", "to": "missions", "label": "work packages", "role": "main", "variant": "emphasis" },
+    { "id": "act", "from": "missions", "to": "cocoons", "label": "cocoons propose and act; hosts change", "role": "return", "variant": "dashed" }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-02",
+ "host": "Podman 6.1 machine on Windows 11 (WSL2 kernel 6.18), containers run as a non-root user (uid 1000)",
+ "environments": [
+  {
+   "image": "tools/linux-test.Containerfile (Fedora 44, systemd as PID 1)",
+   "python": "3.14.10",
+   "pytest": "138 passed, 1 skipped in 27.45s",
+   "warnings": "errors (pyproject filterwarnings)",
+   "posix_checks": {
+    "python": "3.14.10",
+    "uid": 1000,
+    "memory_limit": [
+     "applied",
+     "nice 10",
+     "400 MB allocation refused"
+    ],
+    "links": {
+     "descriptor_relative": true,
+     "file_swapped_for_link": "refused (OSError)",
+     "directory_swapped_for_link": "operations stay on the opened directory",
+     "managed_directory_is_link": "refused"
+    },
+    "system_probe": {
+     "node": {
+      "os": "Linux",
+      "os_version": "6.18.33.2-microsoft-standard-WSL2",
+      "cpu_count": 24
+     },
+     "running_services": [
+      "crond.service",
+      "dbus-broker.service",
+      "sshd.service",
+      "systemd-homed.service",
+      "systemd-journald.service",
+      "systemd-logind.service",
+      "systemd-userdbd.service"
+     ],
+     "listeners": 1,
+     "sensor_entities": 9,
+     "sensor_flows": 0
+    },
+    "keys": {
+     "protector": "file",
+     "mode": "0o600",
+     "round_trip": true,
+     "group_readable": "refused"
+    }
+   }
+  },
+  {
+   "image": "docker.io/library/python:3.11-slim (Debian, no systemd)",
+   "python": "3.11.18",
+   "pytest": "138 passed, 1 skipped in 45.58s",
+   "warnings": "errors (pyproject filterwarnings)",
+   "posix_checks": {
+    "python": "3.11.18",
+    "uid": 1000,
+    "memory_limit": [
+     "applied",
+     "nice 10",
+     "400 MB allocation refused"
+    ],
+    "links": {
+     "descriptor_relative": true,
+     "file_swapped_for_link": "refused (OSError)",
+     "directory_swapped_for_link": "operations stay on the opened directory",
+     "managed_directory_is_link": "refused"
+    },
+    "system_probe": {
+     "node": {
+      "os": "Linux",
+      "os_version": "6.18.33.2-microsoft-standard-WSL2",
+      "cpu_count": 24
+     },
+     "running_services": [],
+     "listeners": 0,
+     "sensor_entities": 1,
+     "sensor_flows": 0
+    },
+    "keys": {
+     "protector": "file",
+     "mode": "0o600",
+     "round_trip": true,
+     "group_readable": "refused"
+    }
+   }
+  }
+ ]
+}

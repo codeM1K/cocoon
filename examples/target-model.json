@@ -1,0 +1,22 @@
+{
+  "elements": [
+    {"id": "n-app1", "type": "Node", "name": "app1"},
+    {"id": "n-db1", "type": "Node", "name": "db1"},
+    {"id": "sw-pg", "type": "SystemSoftware", "name": "postgresql"},
+    {"id": "sw-bouncer", "type": "SystemSoftware", "name": "pgbouncer"},
+    {"id": "as-billing", "type": "ApplicationService", "name": "Billing"},
+    {"id": "g-delivery", "type": "Goal", "name": "Faster, safer delivery"},
+    {"id": "o-cfr", "type": "Outcome", "name": "Change failure rate below 5%"},
+    {"id": "o-freq", "type": "Outcome", "name": "Daily deployments"}
+  ],
+  "relationships": [
+    {"type": "Influence", "source": "o-cfr", "target": "g-delivery"},
+    {"type": "Influence", "source": "o-freq", "target": "g-delivery"}
+  ],
+  "roles": [
+    {"name": "Head of SaaS Development", "why": [
+      {"goal": "g-delivery", "outcome": "o-freq", "indicator": "deployment_frequency"},
+      {"goal": "g-delivery", "outcome": "o-cfr", "indicator": "change_failure_rate"}
+    ]}
+  ]
+}

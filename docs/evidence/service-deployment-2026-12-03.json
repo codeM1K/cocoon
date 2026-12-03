@@ -1,0 +1,120 @@
+{
+ "date": "2026-12-03",
+ "host": {
+  "os": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-44-generic",
+  "cpus": 4,
+  "memory_mb": 6806,
+  "python": "3.14.4",
+  "note": "a dedicated VM that also runs unrelated services and containers; none was changed"
+ },
+ "test_suite": {
+  "user": "non-root (uid 1000)",
+  "result": "148 passed, 1 skipped (Archi not installed)",
+  "warnings": "errors"
+ },
+ "posix_checks": {
+  "python": "3.14.4",
+  "uid": 1000,
+  "memory_limit": [
+   "applied",
+   "nice 10",
+   "400 MB allocation refused"
+  ],
+  "links": {
+   "descriptor_relative": true,
+   "file_swapped_for_link": "refused (OSError)",
+   "directory_swapped_for_link": "operations stay on the opened directory",
+   "managed_directory_is_link": "refused"
+  },
+  "system_probe": {
+   "node": {
+    "os": "Linux",
+    "os_version": "7.0.0-44-generic",
+    "cpu_count": 4
+   },
+   "running_services": "29 running systemd services (names withheld)",
+   "listeners": 13,
+   "sensor_entities": 51,
+   "sensor_flows": 8
+  },
+  "keys": {
+   "protector": "file",
+   "mode": "0o600",
+   "round_trip": true,
+   "group_readable": "refused"
+  }
+ },
+ "deployment": {
+  "units": [
+   "examples/systemd/cocoon-gov.service",
+   "examples/systemd/cocoon.service"
+  ],
+  "users": {
+   "cocoon-gov": "governance plane",
+   "cocoon": "agent (member of the repository owner's group, to read the test repository)"
+  },
+  "listening": [
+   "127.0.0.1:8740 governance API",
+   "127.0.0.1:8742 Mirror"
+  ],
+  "systemd_analyze_security": {
+   "cocoon.service": "1.7 OK",
+   "cocoon-gov.service": "1.7 OK"
+  }
+ },
+ "live_checks_final_code": [
+  "governance: active; anchor fingerprint 2c9176b453437dee078785dc956b4b7b2ddfb0e47ea9df83a48c5d73b70fd846",
+  "enrolled: c-70d14e2b820861d3",
+  "[loop]",
+  "interval_s = 60",
+  "agent: active",
+  "sight granted: sys, repo, applog",
+  "promoted report.note to 1",
+  "promoted propose.automation to 1",
+  "promoted logs.compress_old to 1",
+  "promoted logs.compress_old to 2",
+  "--- refused promotion (expected):",
+  "cocoon: PolicyError: not eligible: n=0 below n_min=10; acceptance 0‰ below 700‰",
+  "exit=1",
+  "{  \"cocoon_id\": \"c-70d14e2b820861d3\",  \"host\": \"vm-1\",  \"stage\": \"EMERGED\",  \"rungs\": {    \"report.note\": 1,    \"propose.automation\": 1,    \"logs.compress_old\": 2  },  \"halted\": false,  \"paused\": false,  \"sources\": [    \"sys\",    \"repo\",    \"applog\"  ]}",
+  "audit chain intact; last sequence 12",
+  "deploy-done",
+  "== 1 Mirror sign-in link",
+  "journal lines with a sign-in key: 3",
+  "Mirror on http://127.0.0.1:8742; its sign-in link is in /var/lib/cocoon/home/mirror-login.url (owner only)",
+  "/var/lib/cocoon/home/mirror-login.url cocoon 600",
+  "an administrator (non-root, adm group) cannot read the link",
+  "root signs in with the file's link: 303",
+  "overview: 200",
+  "== 2 git source owned by another account",
+  "cocoon: source repo cannot be read: untrusted_owner",
+  "audit sensor_error for repo: 1",
+  "cocoon: source repo is readable again",
+  "commits observed: 6; log lines observed: 7",
+  "proposals: 1 compress; notes: 1",
+  "actions executed: 0",
+  "payload text in the audit log: 0",
+  "== 3 stop and start",
+  "cocoon c-70d14e2b820861d3: stopped",
+  "cocoon.service: Deactivated successfully.",
+  "Stopped cocoon.service - Cocoon agent.",
+  "cocoon.service: Consumed 2.082s CPU time over 2min 37.700s wall clock time, 35M memory peak.",
+  "stop result: success",
+  "agent: active",
+  "== 4 halt drill",
+  "{\"stored\":true}",
+  "halted: True, stage APOPTOSIS, after 61.1 s (loop interval 60 s)",
+  "{\"stored\":true}",
+  "halted: False, stage EMERGED, after 54.6 s",
+  "== 5 integrity, footprint, sandbox",
+  "audit chain intact; last sequence 36",
+  "cocoon-gov: pid 2522722, rss 55636 KB, nice   0, restarts 0",
+  "cocoon: pid 2523547, rss 62356 KB, nice  10, restarts 0",
+  "? Overall exposure level for cocoon.service: 1.7 OK ?",
+  "? Overall exposure level for cocoon-gov.service: 1.7 OK ?",
+  "127.0.0.1:8742",
+  "127.0.0.1:8740",
+  "checks-done"
+ ]
+}

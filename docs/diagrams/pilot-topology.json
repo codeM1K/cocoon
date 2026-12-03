@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Multi-host pilot topology (COC-TR-016)",
+    "locale": "en",
+    "output": "docs/diagrams/pilot-topology.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "gov", "type": "backend", "label": "Governance plane", "sublabel": "HTTPS :8740, pinned certificate" },
+    { "id": "reader", "type": "backend", "label": "Cocoon: server", "sublabel": "reader via the hive" },
+    { "id": "compute", "type": "backend", "label": "Compute cocoon", "sublabel": "clearance S2, hive :8741" },
+    { "id": "ollama", "type": "external", "label": "Ollama", "sublabel": "gemma4:31b on 127.0.0.1" },
+    { "id": "others", "type": "external", "label": "Other LAN hosts", "sublabel": "blocked by the VM firewall" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "VM (Ubuntu 26.04)", "wraps": ["gov", "reader"] },
+    { "kind": "security-group", "label": "ufw: 8740 and 8741 from the model server only", "wraps": ["gov", "reader"] },
+    { "kind": "region", "label": "Shared GPU model server", "wraps": ["compute", "ollama"] }
+  ],
+  "connections": [
+    { "id": "reader-sync", "from": "reader", "to": "gov", "label": "sync over TLS", "variant": "security" },
+    { "id": "compute-sync", "from": "compute", "to": "gov", "label": "sync over TLS", "variant": "security" },
+    { "id": "infer", "from": "reader", "to": "compute", "label": "INFER_REQUEST, end-to-end encrypted", "variant": "emphasis" },
+    { "id": "advert", "from": "compute", "to": "reader", "label": "ADVERT every 200 s", "variant": "dashed" },
+    { "id": "loopback", "from": "compute", "to": "ollama", "label": "loopback only (SEE-12)" },
+    { "id": "blocked", "from": "others", "to": "gov", "label": "refused", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Verified on the wire", "items": ["No commit text, summary or planted instruction in clear", "Governance requests: TLS only", "The compute host kept no content"] }
+  ]
+}

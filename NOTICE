@@ -1,0 +1,23 @@
+Cocoon
+Copyright (C) 2026 Aris Alamanos
+
+The software in this repository (src/, tests/, tools/, examples/) is free software:
+you can redistribute it and/or modify it under the terms of the GNU Affero General
+Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version. See LICENSE.
+
+The documentation (docs/, README.md, CHANGELOG.md), including the diagram sources in
+docs/diagrams/*.json, is licensed under the Creative Commons Attribution-ShareAlike 4.0
+International License. See LICENSE-docs.
+
+Third-party components embedded in generated files:
+- docs/diagrams/*.html embed the Archify viewer runtime, Copyright (c) 2026 tt-a1i,
+  under the Apache License 2.0; each file carries Archify's licence and notices.
+- docs/diagrams/*.svg embed the JetBrains Mono typeface, Copyright 2020 The JetBrains
+  Mono Project Authors, under the SIL Open Font License 1.1; each file carries it.
+
+Runtime dependencies (installed separately, not distributed here): cryptography
+(Apache-2.0 or BSD-3-Clause), pydantic (MIT), psutil (BSD-3-Clause).
+
+The names of the ISO/IEC/IEEE standards cited in the documentation identify the
+outlines the documents follow; no text of those standards is reproduced.

@@ -1,0 +1,305 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Deployment view (VP-4)",
+  "locale": "en",
+  "output": "docs/diagrams/deployment.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/codeM1K/cocoon.git",
+   "provider": "github",
+   "link_mode": "web",
+   "revision": "d2331bd4026b7bb8ce0890727c8f9906fa64a683"
+  }
+ },
+ "components": [
+  {
+   "id": "keyholders",
+   "type": "external",
+   "label": "Key holders",
+   "sublabel": "Genome, halt keys",
+   "icon": "person",
+   "pos": [
+    40,
+    40
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "govapi",
+   "type": "backend",
+   "label": "cocoon gov serve",
+   "sublabel": "HTTPS :8740, pinned cert",
+   "sources": [
+    {
+     "path": "src/cocoon/cli.py",
+     "line": 149,
+     "end_line": 182,
+     "label": "gov serve"
+    },
+    {
+     "path": "src/cocoon/governance/tls.py",
+     "line": 25,
+     "end_line": 59,
+     "label": "self-signed certificate"
+    },
+    {
+     "path": "examples/systemd/cocoon-gov.service",
+     "line": 19,
+     "end_line": 19,
+     "label": "systemd unit"
+    }
+   ],
+   "pos": [
+    370,
+    40
+   ],
+   "size": [
+    200,
+    62
+   ]
+  },
+  {
+   "id": "govdb",
+   "type": "database",
+   "label": "governance.db",
+   "sublabel": "ledger, facts, orders",
+   "sources": [
+    {
+     "path": "src/cocoon/governance/store.py",
+     "line": 48,
+     "end_line": 101,
+     "label": "GovStore"
+    }
+   ],
+   "pos": [
+    700,
+    40
+   ],
+   "size": [
+    190,
+    62
+   ]
+  },
+  {
+   "id": "server",
+   "type": "backend",
+   "label": "cocoon run: server",
+   "sublabel": "systemd, Mirror 127.0.0.1",
+   "sources": [
+    {
+     "path": "src/cocoon/cli.py",
+     "line": 323,
+     "end_line": 373,
+     "label": "cocoon run"
+    },
+    {
+     "path": "examples/systemd/cocoon.service",
+     "line": 17,
+     "end_line": 52,
+     "label": "hardened unit"
+    }
+   ],
+   "pos": [
+    40,
+    300
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "endpoint",
+   "type": "backend",
+   "label": "cocoon run: endpoint",
+   "sublabel": "workstation, Mirror",
+   "sources": [
+    {
+     "path": "src/cocoon/cli.py",
+     "line": 323,
+     "end_line": 373,
+     "label": "cocoon run"
+    }
+   ],
+   "pos": [
+    370,
+    300
+   ],
+   "size": [
+    180,
+    62
+   ]
+  },
+  {
+   "id": "compute",
+   "type": "backend",
+   "label": "cocoon run: compute",
+   "sublabel": "serves inference",
+   "sources": [
+    {
+     "path": "src/cocoon/cli.py",
+     "line": 296,
+     "end_line": 320,
+     "label": "hive and served models"
+    },
+    {
+     "path": "src/cocoon/hive/inference.py",
+     "line": 65,
+     "end_line": 123,
+     "label": "InferenceService"
+    }
+   ],
+   "pos": [
+    700,
+    300
+   ],
+   "size": [
+    190,
+    62
+   ]
+  },
+  {
+   "id": "runtime",
+   "type": "external",
+   "label": "Model runtime",
+   "sublabel": "Ollama on 127.0.0.1",
+   "pos": [
+    1005,
+    300
+   ],
+   "size": [
+    170,
+    62
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Key holders' machines",
+   "wraps": [
+    "keyholders"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Governance host",
+   "wraps": [
+    "govapi",
+    "govdb"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Server",
+   "wraps": [
+    "server"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Endpoint",
+   "wraps": [
+    "endpoint"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Compute host",
+   "wraps": [
+    "compute",
+    "runtime"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "signed-files",
+   "from": "keyholders",
+   "to": "govapi",
+   "label": "signed files",
+   "variant": "dashed"
+  },
+  {
+   "id": "gov-store",
+   "from": "govapi",
+   "to": "govdb",
+   "label": "SQL"
+  },
+  {
+   "id": "server-sync",
+   "from": "server",
+   "to": "govapi",
+   "label": "HTTPS, pinned",
+   "variant": "security"
+  },
+  {
+   "id": "endpoint-sync",
+   "from": "endpoint",
+   "to": "govapi",
+   "label": "HTTPS, pinned",
+   "variant": "security"
+  },
+  {
+   "id": "compute-sync",
+   "from": "compute",
+   "to": "govapi",
+   "label": "HTTPS, pinned",
+   "variant": "security"
+  },
+  {
+   "id": "hive-peers",
+   "from": "server",
+   "to": "endpoint",
+   "label": "hive: adverts, halts"
+  },
+  {
+   "id": "endpoint-infer",
+   "from": "endpoint",
+   "to": "compute",
+   "label": "encrypted inference",
+   "variant": "emphasis"
+  },
+  {
+   "id": "server-infer",
+   "from": "server",
+   "to": "compute",
+   "label": "encrypted inference",
+   "variant": "dashed",
+   "fromSide": "bottom",
+   "toSide": "bottom",
+   "via": [
+    [
+     125,
+     430
+    ],
+    [
+     795,
+     430
+    ]
+   ]
+  },
+  {
+   "id": "loopback",
+   "from": "compute",
+   "to": "runtime",
+   "label": "loopback only"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "rose",
+   "title": "Crossings",
+   "items": [
+    "Every cocoon pins the plane's TLS certificate",
+    "Content above S0 crosses hosts only end-to-end encrypted",
+    "Genome and halt keys never touch a networked host"
+   ]
+  }
+ ]
+}
