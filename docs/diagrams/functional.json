@@ -10,7 +10,7 @@
    "url": "https://github.com/codeM1K/ribosome.git",
    "provider": "github",
    "link_mode": "web",
-   "revision": "31c21905c70cc89a3541e035337a6c6f67d4d290"
+   "revision": "a294d0f6e90340304c9737d1d65475381cb1d64e"
   }
  },
  "components": [
@@ -267,8 +267,8 @@
    "sources": [
     {
      "path": "src/ribosome/hive/node.py",
-     "line": 53,
-     "end_line": 363,
+     "line": 61,
+     "end_line": 372,
      "label": "HiveNode"
     }
    ],
@@ -331,8 +331,8 @@
    "sources": [
     {
      "path": "src/ribosome/governance/server.py",
-     "line": 362,
-     "end_line": 438,
+     "line": 364,
+     "end_line": 440,
      "label": "handler and serve"
     }
    ],

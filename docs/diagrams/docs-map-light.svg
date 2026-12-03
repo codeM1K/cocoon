@@ -1249,75 +1249,75 @@ opened. The complete license is preserved in
         <path data-edge-from="map" data-edge-to="glo" data-edge-key="17" data-tree-ancestors="map" data-composition-points="218,832.5;242,832.5;242,1181.5;266,1181.5" d="M 218 832.5 L 232 832.5 Q 242 832.5 242 842.5 L 242 1171.5 Q 242 1181.5 252 1181.5 L 266 1181.5" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
 
         <!-- Nodes -->
-        <g id="node-map" data-node-id="map" data-node-label="Documentation map" tabindex="0" role="button" aria-label="Focus Documentation map, COC-DOC-000, Root" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="COC-DOC-000" data-node-context="Root" data-tree-depth="0" class="tree-hue-root">
-          <title>Documentation map · COC-DOC-000 · Root</title>
+        <g id="node-map" data-node-id="map" data-node-label="Documentation map" tabindex="0" role="button" aria-label="Focus Documentation map, RIB-DOC-000, Root" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="RIB-DOC-000" data-node-context="Root" data-tree-depth="0" class="tree-hue-root">
+          <title>Documentation map · RIB-DOC-000 · Root</title>
           <rect data-tree-stack="" x="37" y="799" width="186" height="77" rx="10" class="tree-stack-frontend" stroke-width="1.2"/>
           <rect x="32" y="794" width="186" height="77" rx="10" class="c-mask"/>
           <rect x="32" y="794" width="186" height="77" rx="10" class="c-frontend tree-root" data-animate="node" style="--step: 0; --flow-node-name: archify-relay-node-0;" stroke-width="0"/>
 
 
           <text data-node-label="" x="125" class="t-primary tree-label" font-size="14.5" font-weight="750" text-anchor="middle"><tspan x="125" y="836.5">Documentation map</tspan></text>
-          <text x="125" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="125" y="855.5">COC-DOC-000</tspan></text>
+          <text x="125" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="125" y="855.5">RIB-DOC-000</tspan></text>
         </g>
-        <g id="node-con" data-node-id="con" data-node-label="Concept baseline" tabindex="0" role="button" aria-label="Focus Concept baseline, COC-CON-001, Branch" aria-pressed="false" data-node-kind="backend" data-node-sublabel="COC-CON-001" data-node-context="Branch" data-tree-depth="1" data-tree-ancestors="map" class="tree-hue-backend">
-          <title>Concept baseline · COC-CON-001 · Branch</title>
+        <g id="node-con" data-node-id="con" data-node-label="Concept baseline" tabindex="0" role="button" aria-label="Focus Concept baseline, RIB-CON-001, Branch" aria-pressed="false" data-node-kind="backend" data-node-sublabel="RIB-CON-001" data-node-context="Branch" data-tree-depth="1" data-tree-ancestors="map" class="tree-hue-backend">
+          <title>Concept baseline · RIB-CON-001 · Branch</title>
           <rect data-tree-stack="" x="271" y="450" width="163" height="77" rx="10" class="tree-stack-backend" stroke-width="1.2"/>
           <rect x="266" y="445" width="163" height="77" rx="10" class="c-mask"/>
           <rect x="266" y="445" width="163" height="77" rx="10" class="c-backend tree-branch" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-1;" stroke-width="1.2"/>
 
           <circle cx="266" cy="483.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="347.5" class="t-primary tree-label" font-size="13" font-weight="700" text-anchor="middle"><tspan x="347.5" y="487.5">Concept baseline</tspan></text>
-          <text x="347.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="347.5" y="506.5">COC-CON-001</tspan></text>
+          <text x="347.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="347.5" y="506.5">RIB-CON-001</tspan></text>
         </g>
-        <g id="node-ops" data-node-id="ops" data-node-label="Operational concept" tabindex="0" role="button" aria-label="Focus Operational concept, COC-OPS-002, Branch" aria-pressed="false" data-node-kind="backend" data-node-sublabel="COC-OPS-002" data-node-context="Branch" data-tree-depth="2" data-tree-ancestors="con map" class="tree-hue-backend">
-          <title>Operational concept · COC-OPS-002 · Branch</title>
+        <g id="node-ops" data-node-id="ops" data-node-label="Operational concept" tabindex="0" role="button" aria-label="Focus Operational concept, RIB-OPS-002, Branch" aria-pressed="false" data-node-kind="backend" data-node-sublabel="RIB-OPS-002" data-node-context="Branch" data-tree-depth="2" data-tree-ancestors="con map" class="tree-hue-backend">
+          <title>Operational concept · RIB-OPS-002 · Branch</title>
           <rect data-tree-stack="" x="482" y="450" width="188" height="77" rx="10" class="tree-stack-backend" stroke-width="1.2"/>
           <rect x="477" y="445" width="188" height="77" rx="10" class="c-mask"/>
           <rect x="477" y="445" width="188" height="77" rx="10" class="c-backend tree-branch" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-4;" stroke-width="1.2"/>
 
           <circle cx="477" cy="483.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="571" class="t-primary tree-label" font-size="13" font-weight="700" text-anchor="middle"><tspan x="571" y="487.5">Operational concept</tspan></text>
-          <text x="571" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="571" y="506.5">COC-OPS-002</tspan></text>
+          <text x="571" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="571" y="506.5">RIB-OPS-002</tspan></text>
         </g>
-        <g id="node-str" data-node-id="str" data-node-label="Stakeholder requirements" tabindex="0" role="button" aria-label="Focus Stakeholder requirements, COC-STR-003, Branch" aria-pressed="false" data-node-kind="backend" data-node-sublabel="COC-STR-003" data-node-context="Branch" data-tree-depth="3" data-tree-ancestors="ops con map" class="tree-hue-backend">
-          <title>Stakeholder requirements · COC-STR-003 · Branch</title>
+        <g id="node-str" data-node-id="str" data-node-label="Stakeholder requirements" tabindex="0" role="button" aria-label="Focus Stakeholder requirements, RIB-STR-003, Branch" aria-pressed="false" data-node-kind="backend" data-node-sublabel="RIB-STR-003" data-node-context="Branch" data-tree-depth="3" data-tree-ancestors="ops con map" class="tree-hue-backend">
+          <title>Stakeholder requirements · RIB-STR-003 · Branch</title>
           <rect data-tree-stack="" x="718" y="441" width="140" height="94" rx="10" class="tree-stack-backend" stroke-width="1.2"/>
           <rect x="713" y="436" width="140" height="94" rx="10" class="c-mask"/>
           <rect x="713" y="436" width="140" height="94" rx="10" class="c-backend tree-branch" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-5;" stroke-width="1.2"/>
 
           <circle cx="713" cy="483" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="783" class="t-primary tree-label" font-size="13" font-weight="700" text-anchor="middle"><tspan x="783" y="478.5">Stakeholder</tspan><tspan x="783" y="495.5">requirements</tspan></text>
-          <text x="783" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="783" y="514.5">COC-STR-003</tspan></text>
+          <text x="783" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="783" y="514.5">RIB-STR-003</tspan></text>
         </g>
-        <g id="node-srs" data-node-id="srs" data-node-label="Software requirements" tabindex="0" role="button" aria-label="Focus Software requirements, COC-SRS-004, Branch" aria-pressed="false" data-node-kind="backend" data-node-sublabel="COC-SRS-004" data-node-context="Branch" data-tree-depth="4" data-tree-ancestors="str ops con map" class="tree-hue-backend">
-          <title>Software requirements · COC-SRS-004 · Branch</title>
+        <g id="node-srs" data-node-id="srs" data-node-label="Software requirements" tabindex="0" role="button" aria-label="Focus Software requirements, RIB-SRS-004, Branch" aria-pressed="false" data-node-kind="backend" data-node-sublabel="RIB-SRS-004" data-node-context="Branch" data-tree-depth="4" data-tree-ancestors="str ops con map" class="tree-hue-backend">
+          <title>Software requirements · RIB-SRS-004 · Branch</title>
           <rect data-tree-stack="" x="906" y="441" width="140" height="94" rx="10" class="tree-stack-backend" stroke-width="1.2"/>
           <rect x="901" y="436" width="140" height="94" rx="10" class="c-mask"/>
           <rect x="901" y="436" width="140" height="94" rx="10" class="c-backend tree-branch" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-6;" stroke-width="1.2"/>
 
           <circle cx="901" cy="483" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="971" class="t-primary tree-label" font-size="13" font-weight="700" text-anchor="middle"><tspan x="971" y="478.5">Software</tspan><tspan x="971" y="495.5">requirements</tspan></text>
-          <text x="971" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="971" y="514.5">COC-SRS-004</tspan></text>
+          <text x="971" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="971" y="514.5">RIB-SRS-004</tspan></text>
         </g>
-        <g id="node-ad" data-node-id="ad" data-node-label="Architecture description" tabindex="0" role="button" aria-label="Focus Architecture description, COC-AD-005, Branch" aria-pressed="false" data-node-kind="backend" data-node-sublabel="COC-AD-005" data-node-context="Branch" data-tree-depth="5" data-tree-ancestors="srs str ops con map" class="tree-hue-backend">
-          <title>Architecture description · COC-AD-005 · Branch</title>
+        <g id="node-ad" data-node-id="ad" data-node-label="Architecture description" tabindex="0" role="button" aria-label="Focus Architecture description, RIB-AD-005, Branch" aria-pressed="false" data-node-kind="backend" data-node-sublabel="RIB-AD-005" data-node-context="Branch" data-tree-depth="5" data-tree-ancestors="srs str ops con map" class="tree-hue-backend">
+          <title>Architecture description · RIB-AD-005 · Branch</title>
           <rect data-tree-stack="" x="1094" y="108" width="196" height="94" rx="10" class="tree-stack-backend" stroke-width="1.2"/>
           <rect x="1089" y="103" width="196" height="94" rx="10" class="c-mask"/>
           <rect x="1089" y="103" width="196" height="94" rx="10" class="c-backend tree-branch" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-7;" stroke-width="1.2"/>
 
           <circle cx="1089" cy="150" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1187" class="t-primary tree-label" font-size="13" font-weight="700" text-anchor="middle"><tspan x="1187" y="145.5">Architecture</tspan><tspan x="1187" y="162.5">description</tspan></text>
-          <text x="1187" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1187" y="181.5">COC-AD-005</tspan></text>
+          <text x="1187" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1187" y="181.5">RIB-AD-005</tspan></text>
         </g>
-        <g id="node-icd" data-node-id="icd" data-node-label="Interface control" tabindex="0" role="button" aria-label="Focus Interface control, COC-ICD-006, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="COC-ICD-006" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="ad srs str ops con map" class="tree-hue-backend">
-          <title>Interface control · COC-ICD-006 · Leaf</title>
+        <g id="node-icd" data-node-id="icd" data-node-label="Interface control" tabindex="0" role="button" aria-label="Focus Interface control, RIB-ICD-006, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="RIB-ICD-006" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="ad srs str ops con map" class="tree-hue-backend">
+          <title>Interface control · RIB-ICD-006 · Leaf</title>
 
           <rect x="1333" y="64" width="188" height="77" rx="10" class="c-mask"/>
           <rect x="1333" y="64" width="188" height="77" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 6; --flow-node-name: archify-relay-node-17;" stroke-width="1"/>
 
           <circle cx="1333" cy="102.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1427" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="1427" y="106.5">Interface control</tspan></text>
-          <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="125.5">COC-ICD-006</tspan></text>
+          <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="125.5">RIB-ICD-006</tspan></text>
         </g>
         <g id="node-adr" data-node-id="adr" data-node-label="Decision records" tabindex="0" role="button" aria-label="Focus Decision records, ADR-0001 to ADR-0008, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="ADR-0001 to ADR-0008" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="ad srs str ops con map" class="tree-hue-backend">
           <title>Decision records · ADR-0001 to ADR-0008 · Leaf</title>
@@ -1329,115 +1329,115 @@ opened. The complete license is preserved in
           <text data-node-label="" x="1427" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="1427" y="201.5">Decision records</tspan></text>
           <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="220.5">ADR-0001 to ADR-0008</tspan></text>
         </g>
-        <g id="node-sec" data-node-id="sec" data-node-label="Security and privacy" tabindex="0" role="button" aria-label="Focus Security and privacy, COC-SEC-007, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="COC-SEC-007" data-node-context="Leaf" data-tree-depth="5" data-tree-ancestors="srs str ops con map" class="tree-hue-backend">
-          <title>Security and privacy · COC-SEC-007 · Leaf</title>
+        <g id="node-sec" data-node-id="sec" data-node-label="Security and privacy" tabindex="0" role="button" aria-label="Focus Security and privacy, RIB-SEC-007, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="RIB-SEC-007" data-node-context="Leaf" data-tree-depth="5" data-tree-ancestors="srs str ops con map" class="tree-hue-backend">
+          <title>Security and privacy · RIB-SEC-007 · Leaf</title>
 
           <rect x="1089" y="254" width="196" height="77" rx="10" class="c-mask"/>
           <rect x="1089" y="254" width="196" height="77" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-8;" stroke-width="1"/>
 
           <circle cx="1089" cy="292.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1187" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="1187" y="296.5">Security and privacy</tspan></text>
-          <text x="1187" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1187" y="315.5">COC-SEC-007</tspan></text>
+          <text x="1187" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1187" y="315.5">RIB-SEC-007</tspan></text>
         </g>
-        <g id="node-air" data-node-id="air" data-node-label="AI risk and impact" tabindex="0" role="button" aria-label="Focus AI risk and impact, COC-AIR-008, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="COC-AIR-008" data-node-context="Leaf" data-tree-depth="5" data-tree-ancestors="srs str ops con map" class="tree-hue-backend">
-          <title>AI risk and impact · COC-AIR-008 · Leaf</title>
+        <g id="node-air" data-node-id="air" data-node-label="AI risk and impact" tabindex="0" role="button" aria-label="Focus AI risk and impact, RIB-AIR-008, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="RIB-AIR-008" data-node-context="Leaf" data-tree-depth="5" data-tree-ancestors="srs str ops con map" class="tree-hue-backend">
+          <title>AI risk and impact · RIB-AIR-008 · Leaf</title>
 
           <rect x="1089" y="349" width="196" height="77" rx="10" class="c-mask"/>
           <rect x="1089" y="349" width="196" height="77" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-9;" stroke-width="1"/>
 
           <circle cx="1089" cy="387.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1187" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="1187" y="391.5">AI risk and impact</tspan></text>
-          <text x="1187" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1187" y="410.5">COC-AIR-008</tspan></text>
+          <text x="1187" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1187" y="410.5">RIB-AIR-008</tspan></text>
         </g>
-        <g id="node-qr" data-node-id="qr" data-node-label="Quality requirements" tabindex="0" role="button" aria-label="Focus Quality requirements, COC-QR-009, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="COC-QR-009" data-node-context="Leaf" data-tree-depth="5" data-tree-ancestors="srs str ops con map" class="tree-hue-backend">
-          <title>Quality requirements · COC-QR-009 · Leaf</title>
+        <g id="node-qr" data-node-id="qr" data-node-label="Quality requirements" tabindex="0" role="button" aria-label="Focus Quality requirements, RIB-QR-009, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="RIB-QR-009" data-node-context="Leaf" data-tree-depth="5" data-tree-ancestors="srs str ops con map" class="tree-hue-backend">
+          <title>Quality requirements · RIB-QR-009 · Leaf</title>
 
           <rect x="1089" y="444" width="196" height="77" rx="10" class="c-mask"/>
           <rect x="1089" y="444" width="196" height="77" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-10;" stroke-width="1"/>
 
           <circle cx="1089" cy="482.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1187" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="1187" y="486.5">Quality requirements</tspan></text>
-          <text x="1187" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1187" y="505.5">COC-QR-009</tspan></text>
+          <text x="1187" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1187" y="505.5">RIB-QR-009</tspan></text>
         </g>
-        <g id="node-vvp" data-node-id="vvp" data-node-label="V&amp;V plan and results" tabindex="0" role="button" aria-label="Focus V&amp;V plan and results, COC-VVP-010, Branch" aria-pressed="false" data-node-kind="backend" data-node-sublabel="COC-VVP-010" data-node-context="Branch" data-tree-depth="5" data-tree-ancestors="srs str ops con map" class="tree-hue-backend">
-          <title>V&amp;V plan and results · COC-VVP-010 · Branch</title>
+        <g id="node-vvp" data-node-id="vvp" data-node-label="V&amp;V plan and results" tabindex="0" role="button" aria-label="Focus V&amp;V plan and results, RIB-VVP-010, Branch" aria-pressed="false" data-node-kind="backend" data-node-sublabel="RIB-VVP-010" data-node-context="Branch" data-tree-depth="5" data-tree-ancestors="srs str ops con map" class="tree-hue-backend">
+          <title>V&amp;V plan and results · RIB-VVP-010 · Branch</title>
           <rect data-tree-stack="" x="1094" y="751" width="196" height="77" rx="10" class="tree-stack-backend" stroke-width="1.2"/>
           <rect x="1089" y="746" width="196" height="77" rx="10" class="c-mask"/>
           <rect x="1089" y="746" width="196" height="77" rx="10" class="c-backend tree-branch" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-11;" stroke-width="1.2"/>
 
           <circle cx="1089" cy="784.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1187" class="t-primary tree-label" font-size="13" font-weight="700" text-anchor="middle"><tspan x="1187" y="788.5">V&amp;V plan and results</tspan></text>
-          <text x="1187" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1187" y="807.5">COC-VVP-010</tspan></text>
+          <text x="1187" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1187" y="807.5">RIB-VVP-010</tspan></text>
         </g>
-        <g id="node-rtm" data-node-id="rtm" data-node-label="Traceability matrix" tabindex="0" role="button" aria-label="Focus Traceability matrix, COC-RTM-012, generated, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="COC-RTM-012, generated" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="vvp srs str ops con map" class="tree-hue-backend">
-          <title>Traceability matrix · COC-RTM-012, generated · Leaf</title>
+        <g id="node-rtm" data-node-id="rtm" data-node-label="Traceability matrix" tabindex="0" role="button" aria-label="Focus Traceability matrix, RIB-RTM-012, generated, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="RIB-RTM-012, generated" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="vvp srs str ops con map" class="tree-hue-backend">
+          <title>Traceability matrix · RIB-RTM-012, generated · Leaf</title>
 
           <rect x="1333" y="539" width="188" height="77" rx="10" class="c-mask"/>
           <rect x="1333" y="539" width="188" height="77" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 6; --flow-node-name: archify-relay-node-12;" stroke-width="1"/>
 
           <circle cx="1333" cy="577.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1427" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="1427" y="581.5">Traceability matrix</tspan></text>
-          <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="600.5">COC-RTM-012, generated</tspan></text>
+          <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="600.5">RIB-RTM-012, generated</tspan></text>
         </g>
-        <g id="node-tr013" data-node-id="tr013" data-node-label="Reader model evaluation" tabindex="0" role="button" aria-label="Focus Reader model evaluation, COC-TR-013, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="COC-TR-013" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="vvp srs str ops con map" class="tree-hue-backend">
-          <title>Reader model evaluation · COC-TR-013 · Leaf</title>
+        <g id="node-tr013" data-node-id="tr013" data-node-label="Reader model evaluation" tabindex="0" role="button" aria-label="Focus Reader model evaluation, RIB-TR-013, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="RIB-TR-013" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="vvp srs str ops con map" class="tree-hue-backend">
+          <title>Reader model evaluation · RIB-TR-013 · Leaf</title>
 
           <rect x="1333" y="634" width="188" height="94" rx="10" class="c-mask"/>
           <rect x="1333" y="634" width="188" height="94" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 6; --flow-node-name: archify-relay-node-13;" stroke-width="1"/>
 
           <circle cx="1333" cy="681" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1427" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="1427" y="676.5">Reader model</tspan><tspan x="1427" y="693.5">evaluation</tspan></text>
-          <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="712.5">COC-TR-013</tspan></text>
+          <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="712.5">RIB-TR-013</tspan></text>
         </g>
-        <g id="node-tr014" data-node-id="tr014" data-node-label="Linux verification" tabindex="0" role="button" aria-label="Focus Linux verification, COC-TR-014, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="COC-TR-014" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="vvp srs str ops con map" class="tree-hue-backend">
-          <title>Linux verification · COC-TR-014 · Leaf</title>
+        <g id="node-tr014" data-node-id="tr014" data-node-label="Linux verification" tabindex="0" role="button" aria-label="Focus Linux verification, RIB-TR-014, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="RIB-TR-014" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="vvp srs str ops con map" class="tree-hue-backend">
+          <title>Linux verification · RIB-TR-014 · Leaf</title>
 
           <rect x="1333" y="746" width="188" height="77" rx="10" class="c-mask"/>
           <rect x="1333" y="746" width="188" height="77" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 6; --flow-node-name: archify-relay-node-14;" stroke-width="1"/>
 
           <circle cx="1333" cy="784.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1427" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="1427" y="788.5">Linux verification</tspan></text>
-          <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="807.5">COC-TR-014</tspan></text>
+          <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="807.5">RIB-TR-014</tspan></text>
         </g>
-        <g id="node-tr015" data-node-id="tr015" data-node-label="Service deployment" tabindex="0" role="button" aria-label="Focus Service deployment, COC-TR-015, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="COC-TR-015" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="vvp srs str ops con map" class="tree-hue-backend">
-          <title>Service deployment · COC-TR-015 · Leaf</title>
+        <g id="node-tr015" data-node-id="tr015" data-node-label="Service deployment" tabindex="0" role="button" aria-label="Focus Service deployment, RIB-TR-015, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="RIB-TR-015" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="vvp srs str ops con map" class="tree-hue-backend">
+          <title>Service deployment · RIB-TR-015 · Leaf</title>
 
           <rect x="1333" y="841" width="188" height="77" rx="10" class="c-mask"/>
           <rect x="1333" y="841" width="188" height="77" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 6; --flow-node-name: archify-relay-node-15;" stroke-width="1"/>
 
           <circle cx="1333" cy="879.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1427" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="1427" y="883.5">Service deployment</tspan></text>
-          <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="902.5">COC-TR-015</tspan></text>
+          <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="902.5">RIB-TR-015</tspan></text>
         </g>
-        <g id="node-tr016" data-node-id="tr016" data-node-label="Multi-host pilot" tabindex="0" role="button" aria-label="Focus Multi-host pilot, COC-TR-016, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="COC-TR-016" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="vvp srs str ops con map" class="tree-hue-backend">
-          <title>Multi-host pilot · COC-TR-016 · Leaf</title>
+        <g id="node-tr016" data-node-id="tr016" data-node-label="Multi-host pilot" tabindex="0" role="button" aria-label="Focus Multi-host pilot, RIB-TR-016, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="RIB-TR-016" data-node-context="Leaf" data-tree-depth="6" data-tree-ancestors="vvp srs str ops con map" class="tree-hue-backend">
+          <title>Multi-host pilot · RIB-TR-016 · Leaf</title>
 
           <rect x="1333" y="936" width="188" height="77" rx="10" class="c-mask"/>
           <rect x="1333" y="936" width="188" height="77" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 6; --flow-node-name: archify-relay-node-16;" stroke-width="1"/>
 
           <circle cx="1333" cy="974.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="1427" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="1427" y="978.5">Multi-host pilot</tspan></text>
-          <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="997.5">COC-TR-016</tspan></text>
+          <text x="1427" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="1427" y="997.5">RIB-TR-016</tspan></text>
         </g>
-        <g id="node-lcm" data-node-id="lcm" data-node-label="Life cycle and configuration" tabindex="0" role="button" aria-label="Focus Life cycle and configuration, COC-LCM-011, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="COC-LCM-011" data-node-context="Leaf" data-tree-depth="1" data-tree-ancestors="map" class="tree-hue-database">
-          <title>Life cycle and configuration · COC-LCM-011 · Leaf</title>
+        <g id="node-lcm" data-node-id="lcm" data-node-label="Life cycle and configuration" tabindex="0" role="button" aria-label="Focus Life cycle and configuration, RIB-LCM-011, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="RIB-LCM-011" data-node-context="Leaf" data-tree-depth="1" data-tree-ancestors="map" class="tree-hue-database">
+          <title>Life cycle and configuration · RIB-LCM-011 · Leaf</title>
 
           <rect x="266" y="1031" width="163" height="94" rx="10" class="c-mask"/>
           <rect x="266" y="1031" width="163" height="94" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-2;" stroke-width="1"/>
 
           <circle cx="266" cy="1078" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="347.5" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="347.5" y="1073.5">Life cycle and</tspan><tspan x="347.5" y="1090.5">configuration</tspan></text>
-          <text x="347.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="347.5" y="1109.5">COC-LCM-011</tspan></text>
+          <text x="347.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="347.5" y="1109.5">RIB-LCM-011</tspan></text>
         </g>
-        <g id="node-glo" data-node-id="glo" data-node-label="Glossary" tabindex="0" role="button" aria-label="Focus Glossary, COC-GLO-017, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="COC-GLO-017" data-node-context="Leaf" data-tree-depth="1" data-tree-ancestors="map" class="tree-hue-cloud">
-          <title>Glossary · COC-GLO-017 · Leaf</title>
+        <g id="node-glo" data-node-id="glo" data-node-label="Glossary" tabindex="0" role="button" aria-label="Focus Glossary, RIB-GLO-017, Leaf" aria-pressed="false" data-node-kind="external" data-node-sublabel="RIB-GLO-017" data-node-context="Leaf" data-tree-depth="1" data-tree-ancestors="map" class="tree-hue-cloud">
+          <title>Glossary · RIB-GLO-017 · Leaf</title>
 
           <rect x="266" y="1143" width="163" height="77" rx="10" class="c-mask"/>
           <rect x="266" y="1143" width="163" height="77" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-3;" stroke-width="1"/>
 
           <circle cx="266" cy="1181.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="347.5" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="347.5" y="1185.5">Glossary</tspan></text>
-          <text x="347.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="347.5" y="1204.5">COC-GLO-017</tspan></text>
+          <text x="347.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="347.5" y="1204.5">RIB-GLO-017</tspan></text>
         </g>
 
         <!-- Branch toggles -->

@@ -1172,11 +1172,11 @@ opened. The complete license is preserved in
         <rect width="100%" height="100%" fill="url(#grid)"/>
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="cocoon.agent" x="10" y="260" width="1260" height="530" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="ribosome.agent" x="10" y="260" width="1260" height="530" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="cocoon.hive" x="10" y="840" width="740" height="110" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="ribosome.hive" x="10" y="840" width="740" height="110" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="2" data-composition-frame-label="cocoon.governance" x="10" y="14" width="740" height="198" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="2" data-composition-frame-label="ribosome.governance" x="10" y="14" width="740" height="198" rx="12" class="c-region" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
         <g data-graph-role="automatic-crossover" style="--step:0">
@@ -1249,8 +1249,8 @@ opened. The complete license is preserved in
         </g>
 
         <!-- Components -->
-        <g id="node-runtime" data-node-id="runtime" data-node-label="Runtime" tabindex="0" role="button" aria-label="Focus Runtime, sync, then cycle, cocoon.agent" aria-pressed="false" data-node-kind="backend" data-node-sublabel="sync, then cycle" data-node-context="cocoon.agent">
-          <title>Runtime · sync, then cycle · cocoon.agent</title>
+        <g id="node-runtime" data-node-id="runtime" data-node-label="Runtime" tabindex="0" role="button" aria-label="Focus Runtime, sync, then cycle, ribosome.agent" aria-pressed="false" data-node-kind="backend" data-node-sublabel="sync, then cycle" data-node-context="ribosome.agent">
+          <title>Runtime · sync, then cycle · ribosome.agent</title>
           <rect x="40" y="290" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="40" y="290" width="160" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 9; --flow-node-name: archify-relay-node-3;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(46 296) scale(0.6875)">
@@ -1260,8 +1260,8 @@ opened. The complete license is preserved in
         <text x="120" y="334" class="t-muted" font-size="10.5" text-anchor="middle">sync, then cycle</text>
         </g>
 
-        <g id="node-sight" data-node-id="sight" data-node-label="Sight policy" tabindex="0" role="button" aria-label="Focus Sight policy, cocoon.agent" aria-pressed="false" data-node-kind="security" data-node-context="cocoon.agent">
-          <title>Sight policy · cocoon.agent</title>
+        <g id="node-sight" data-node-id="sight" data-node-label="Sight policy" tabindex="0" role="button" aria-label="Focus Sight policy, ribosome.agent" aria-pressed="false" data-node-kind="security" data-node-context="ribosome.agent">
+          <title>Sight policy · ribosome.agent</title>
           <rect x="40" y="430" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="40" y="430" width="160" height="60" rx="8" class="c-security" data-animate="node" style="--step: 0; --flow-node-name: archify-relay-node-0;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(46 436) scale(0.6875)">
@@ -1271,8 +1271,8 @@ opened. The complete license is preserved in
           <text data-node-label="" x="120" y="464" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Sight policy</text>
         </g>
 
-        <g id="node-sensors" data-node-id="sensors" data-node-label="Sensors" tabindex="0" role="button" aria-label="Focus Sensors, cocoon.agent" aria-pressed="false" data-node-kind="backend" data-node-context="cocoon.agent">
-          <title>Sensors · cocoon.agent</title>
+        <g id="node-sensors" data-node-id="sensors" data-node-label="Sensors" tabindex="0" role="button" aria-label="Focus Sensors, ribosome.agent" aria-pressed="false" data-node-kind="backend" data-node-context="ribosome.agent">
+          <title>Sensors · ribosome.agent</title>
           <rect x="300" y="430" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="300" y="430" width="160" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-5;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(306 436) scale(0.6875)">
@@ -1281,8 +1281,8 @@ opened. The complete license is preserved in
           <text data-node-label="" x="380" y="464" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Sensors</text>
         </g>
 
-        <g id="node-reader" data-node-id="reader" data-node-label="Reader" tabindex="0" role="button" aria-label="Focus Reader, cocoon.agent" aria-pressed="false" data-node-kind="security" data-node-context="cocoon.agent">
-          <title>Reader · cocoon.agent</title>
+        <g id="node-reader" data-node-id="reader" data-node-label="Reader" tabindex="0" role="button" aria-label="Focus Reader, ribosome.agent" aria-pressed="false" data-node-kind="security" data-node-context="ribosome.agent">
+          <title>Reader · ribosome.agent</title>
           <rect x="560" y="430" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="560" y="430" width="160" height="60" rx="8" class="c-security" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-11;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(566 436) scale(0.6875)">
@@ -1292,8 +1292,8 @@ opened. The complete license is preserved in
           <text data-node-label="" x="640" y="464" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Reader</text>
         </g>
 
-        <g id="node-store" data-node-id="store" data-node-label="Local store" tabindex="0" role="button" aria-label="Focus Local store, encrypted per record, cocoon.agent" aria-pressed="false" data-node-kind="database" data-node-sublabel="encrypted per record" data-node-context="cocoon.agent">
-          <title>Local store · encrypted per record · cocoon.agent</title>
+        <g id="node-store" data-node-id="store" data-node-label="Local store" tabindex="0" role="button" aria-label="Focus Local store, encrypted per record, ribosome.agent" aria-pressed="false" data-node-kind="database" data-node-sublabel="encrypted per record" data-node-context="ribosome.agent">
+          <title>Local store · encrypted per record · ribosome.agent</title>
           <rect x="820" y="430" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="820" y="430" width="160" height="60" rx="8" class="c-database" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-7;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(826 436) scale(0.6875)">
@@ -1304,8 +1304,8 @@ opened. The complete license is preserved in
         <text x="900" y="474" class="t-muted" font-size="10.5" text-anchor="middle">encrypted per record</text>
         </g>
 
-        <g id="node-planner" data-node-id="planner" data-node-label="Planner" tabindex="0" role="button" aria-label="Focus Planner, cocoon.agent" aria-pressed="false" data-node-kind="backend" data-node-context="cocoon.agent">
-          <title>Planner · cocoon.agent</title>
+        <g id="node-planner" data-node-id="planner" data-node-label="Planner" tabindex="0" role="button" aria-label="Focus Planner, ribosome.agent" aria-pressed="false" data-node-kind="backend" data-node-context="ribosome.agent">
+          <title>Planner · ribosome.agent</title>
           <rect x="1080" y="430" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="1080" y="430" width="160" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-13;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(1086 436) scale(0.6875)">
@@ -1314,8 +1314,8 @@ opened. The complete license is preserved in
           <text data-node-label="" x="1160" y="464" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Planner</text>
         </g>
 
-        <g id="node-gateway" data-node-id="gateway" data-node-label="Action gateway" tabindex="0" role="button" aria-label="Focus Action gateway, cocoon.agent" aria-pressed="false" data-node-kind="security" data-node-context="cocoon.agent">
-          <title>Action gateway · cocoon.agent</title>
+        <g id="node-gateway" data-node-id="gateway" data-node-label="Action gateway" tabindex="0" role="button" aria-label="Focus Action gateway, ribosome.agent" aria-pressed="false" data-node-kind="security" data-node-context="ribosome.agent">
+          <title>Action gateway · ribosome.agent</title>
           <rect x="1080" y="570" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="1080" y="570" width="160" height="60" rx="8" class="c-security" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-6;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(1086 576) scale(0.6875)">
@@ -1325,8 +1325,8 @@ opened. The complete license is preserved in
           <text data-node-label="" x="1160" y="604" class="t-primary" font-size="13.3" font-weight="600" text-anchor="middle">Action gateway</text>
         </g>
 
-        <g id="node-authority" data-node-id="authority" data-node-label="Authority state" tabindex="0" role="button" aria-label="Focus Authority state, cocoon.agent" aria-pressed="false" data-node-kind="security" data-node-context="cocoon.agent">
-          <title>Authority state · cocoon.agent</title>
+        <g id="node-authority" data-node-id="authority" data-node-label="Authority state" tabindex="0" role="button" aria-label="Focus Authority state, ribosome.agent" aria-pressed="false" data-node-kind="security" data-node-context="ribosome.agent">
+          <title>Authority state · ribosome.agent</title>
           <rect x="1080" y="710" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="1080" y="710" width="160" height="60" rx="8" class="c-security" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-1;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(1086 716) scale(0.6875)">
@@ -1336,8 +1336,8 @@ opened. The complete license is preserved in
           <text data-node-label="" x="1160" y="744" class="t-primary" font-size="12.4" font-weight="600" text-anchor="middle">Authority state</text>
         </g>
 
-        <g id="node-audit" data-node-id="audit" data-node-label="Audit log" tabindex="0" role="button" aria-label="Focus Audit log, hash-chained, cocoon.agent" aria-pressed="false" data-node-kind="database" data-node-sublabel="hash-chained" data-node-context="cocoon.agent">
-          <title>Audit log · hash-chained · cocoon.agent</title>
+        <g id="node-audit" data-node-id="audit" data-node-label="Audit log" tabindex="0" role="button" aria-label="Focus Audit log, hash-chained, ribosome.agent" aria-pressed="false" data-node-kind="database" data-node-sublabel="hash-chained" data-node-context="ribosome.agent">
+          <title>Audit log · hash-chained · ribosome.agent</title>
           <rect x="820" y="710" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="820" y="710" width="160" height="60" rx="8" class="c-database" data-animate="node" style="--step: 7; --flow-node-name: archify-relay-node-12;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(826 716) scale(0.6875)">
@@ -1348,8 +1348,8 @@ opened. The complete license is preserved in
         <text x="900" y="754" class="t-muted" font-size="10.5" text-anchor="middle">hash-chained</text>
         </g>
 
-        <g id="node-mirror" data-node-id="mirror" data-node-label="Mirror" tabindex="0" role="button" aria-label="Focus Mirror, cocoon.agent" aria-pressed="false" data-node-kind="frontend" data-node-context="cocoon.agent">
-          <title>Mirror · cocoon.agent</title>
+        <g id="node-mirror" data-node-id="mirror" data-node-label="Mirror" tabindex="0" role="button" aria-label="Focus Mirror, ribosome.agent" aria-pressed="false" data-node-kind="frontend" data-node-context="ribosome.agent">
+          <title>Mirror · ribosome.agent</title>
           <rect x="820" y="570" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="820" y="570" width="160" height="60" rx="8" class="c-frontend" data-animate="node" style="--step: 7; --flow-node-name: archify-relay-node-2;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(826 576) scale(0.6875)">
@@ -1361,8 +1361,8 @@ opened. The complete license is preserved in
           <text data-node-label="" x="900" y="604" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Mirror</text>
         </g>
 
-        <g id="node-govclient" data-node-id="govclient" data-node-label="Governance client" tabindex="0" role="button" aria-label="Focus Governance client, cocoon.agent" aria-pressed="false" data-node-kind="backend" data-node-context="cocoon.agent">
-          <title>Governance client · cocoon.agent</title>
+        <g id="node-govclient" data-node-id="govclient" data-node-label="Governance client" tabindex="0" role="button" aria-label="Focus Governance client, ribosome.agent" aria-pressed="false" data-node-kind="backend" data-node-context="ribosome.agent">
+          <title>Governance client · ribosome.agent</title>
           <rect x="300" y="290" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="300" y="290" width="160" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 10; --flow-node-name: archify-relay-node-8;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(306 296) scale(0.6875)">
@@ -1371,8 +1371,8 @@ opened. The complete license is preserved in
           <text data-node-label="" x="380" y="324" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Governance client</text>
         </g>
 
-        <g id="node-hivenode" data-node-id="hivenode" data-node-label="Hive node" tabindex="0" role="button" aria-label="Focus Hive node, cocoon.hive" aria-pressed="false" data-node-kind="messagebus" data-node-context="cocoon.hive">
-          <title>Hive node · cocoon.hive</title>
+        <g id="node-hivenode" data-node-id="hivenode" data-node-label="Hive node" tabindex="0" role="button" aria-label="Focus Hive node, ribosome.hive" aria-pressed="false" data-node-kind="messagebus" data-node-context="ribosome.hive">
+          <title>Hive node · ribosome.hive</title>
           <rect x="300" y="870" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="300" y="870" width="160" height="60" rx="8" class="c-messagebus" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-4;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(306 876) scale(0.6875)">
@@ -1384,8 +1384,8 @@ opened. The complete license is preserved in
           <text data-node-label="" x="380" y="904" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Hive node</text>
         </g>
 
-        <g id="node-artifacts" data-node-id="artifacts" data-node-label="Artifact store" tabindex="0" role="button" aria-label="Focus Artifact store, cocoon.hive" aria-pressed="false" data-node-kind="database" data-node-context="cocoon.hive">
-          <title>Artifact store · cocoon.hive</title>
+        <g id="node-artifacts" data-node-id="artifacts" data-node-label="Artifact store" tabindex="0" role="button" aria-label="Focus Artifact store, ribosome.hive" aria-pressed="false" data-node-kind="database" data-node-context="ribosome.hive">
+          <title>Artifact store · ribosome.hive</title>
           <rect x="40" y="870" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="40" y="870" width="160" height="60" rx="8" class="c-database" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-9;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(46 876) scale(0.6875)">
@@ -1395,8 +1395,8 @@ opened. The complete license is preserved in
           <text data-node-label="" x="120" y="904" class="t-primary" font-size="13.3" font-weight="600" text-anchor="middle">Artifact store</text>
         </g>
 
-        <g id="node-inference" data-node-id="inference" data-node-label="Inference" tabindex="0" role="button" aria-label="Focus Inference, broker and service, cocoon.hive" aria-pressed="false" data-node-kind="backend" data-node-sublabel="broker and service" data-node-context="cocoon.hive">
-          <title>Inference · broker and service · cocoon.hive</title>
+        <g id="node-inference" data-node-id="inference" data-node-label="Inference" tabindex="0" role="button" aria-label="Focus Inference, broker and service, ribosome.hive" aria-pressed="false" data-node-kind="backend" data-node-sublabel="broker and service" data-node-context="ribosome.hive">
+          <title>Inference · broker and service · ribosome.hive</title>
           <rect x="560" y="870" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="560" y="870" width="160" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-10;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(566 876) scale(0.6875)">
@@ -1406,8 +1406,8 @@ opened. The complete license is preserved in
         <text x="640" y="914" class="t-muted" font-size="10.5" text-anchor="middle">broker and service</text>
         </g>
 
-        <g id="node-api" data-node-id="api" data-node-label="HTTPS API" tabindex="0" role="button" aria-label="Focus HTTPS API, governance plane, cocoon.governance" aria-pressed="false" data-node-kind="backend" data-node-sublabel="governance plane" data-node-context="cocoon.governance">
-          <title>HTTPS API · governance plane · cocoon.governance</title>
+        <g id="node-api" data-node-id="api" data-node-label="HTTPS API" tabindex="0" role="button" aria-label="Focus HTTPS API, governance plane, ribosome.governance" aria-pressed="false" data-node-kind="backend" data-node-sublabel="governance plane" data-node-context="ribosome.governance">
+          <title>HTTPS API · governance plane · ribosome.governance</title>
           <rect x="300" y="80" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="300" y="80" width="160" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 11; --flow-node-name: archify-relay-node-14;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(306 86) scale(0.6875)">
@@ -1417,8 +1417,8 @@ opened. The complete license is preserved in
         <text x="380" y="124" class="t-muted" font-size="10.5" text-anchor="middle">governance plane</text>
         </g>
 
-        <g id="node-ca" data-node-id="ca" data-node-label="Authority and CA" tabindex="0" role="button" aria-label="Focus Authority and CA, cocoon.governance" aria-pressed="false" data-node-kind="security" data-node-context="cocoon.governance">
-          <title>Authority and CA · cocoon.governance</title>
+        <g id="node-ca" data-node-id="ca" data-node-label="Authority and CA" tabindex="0" role="button" aria-label="Focus Authority and CA, ribosome.governance" aria-pressed="false" data-node-kind="security" data-node-context="ribosome.governance">
+          <title>Authority and CA · ribosome.governance</title>
           <rect x="40" y="80" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="40" y="80" width="160" height="60" rx="8" class="c-security" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-15;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(46 86) scale(0.6875)">
@@ -1428,8 +1428,8 @@ opened. The complete license is preserved in
           <text data-node-label="" x="120" y="114" class="t-primary" font-size="11.6" font-weight="600" text-anchor="middle">Authority and CA</text>
         </g>
 
-        <g id="node-ledger" data-node-id="ledger" data-node-label="Trust ledger" tabindex="0" role="button" aria-label="Focus Trust ledger, cocoon.governance" aria-pressed="false" data-node-kind="database" data-node-context="cocoon.governance">
-          <title>Trust ledger · cocoon.governance</title>
+        <g id="node-ledger" data-node-id="ledger" data-node-label="Trust ledger" tabindex="0" role="button" aria-label="Focus Trust ledger, ribosome.governance" aria-pressed="false" data-node-kind="database" data-node-context="ribosome.governance">
+          <title>Trust ledger · ribosome.governance</title>
           <rect x="560" y="44" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="560" y="44" width="160" height="60" rx="8" class="c-database" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-16;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(566 50) scale(0.6875)">
@@ -1439,8 +1439,8 @@ opened. The complete license is preserved in
           <text data-node-label="" x="640" y="78" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Trust ledger</text>
         </g>
 
-        <g id="node-repo" data-node-id="repo" data-node-label="Repository" tabindex="0" role="button" aria-label="Focus Repository, baseline, target, gaps, cocoon.governance" aria-pressed="false" data-node-kind="database" data-node-sublabel="baseline, target, gaps" data-node-context="cocoon.governance">
-          <title>Repository · baseline, target, gaps · cocoon.governance</title>
+        <g id="node-repo" data-node-id="repo" data-node-label="Repository" tabindex="0" role="button" aria-label="Focus Repository, baseline, target, gaps, ribosome.governance" aria-pressed="false" data-node-kind="database" data-node-sublabel="baseline, target, gaps" data-node-context="ribosome.governance">
+          <title>Repository · baseline, target, gaps · ribosome.governance</title>
           <rect x="560" y="132" width="160" height="60" rx="8" class="c-mask"/>
           <rect x="560" y="132" width="160" height="60" rx="8" class="c-database" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-17;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(566 138) scale(0.6875)">
@@ -1522,19 +1522,19 @@ opened. The complete license is preserved in
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="cocoon.agent">
-          <rect data-graph-role="structural-frame-label-mask" x="14" y="270" width="74.8" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="18" y="283" class="t-cloud" font-size="9" font-weight="600">cocoon.agent</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="ribosome.agent">
+          <rect data-graph-role="structural-frame-label-mask" x="14" y="270" width="85.6" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="18" y="283" class="t-cloud" font-size="9" font-weight="600">ribosome.agent</text>
         </g>
 
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="cocoon.hive">
-          <rect data-graph-role="structural-frame-label-mask" x="14" y="850" width="69.4" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="18" y="863" class="t-cloud" font-size="9" font-weight="600">cocoon.hive</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="ribosome.hive">
+          <rect data-graph-role="structural-frame-label-mask" x="14" y="850" width="80.2" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="18" y="863" class="t-cloud" font-size="9" font-weight="600">ribosome.hive</text>
         </g>
 
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="2" data-composition-frame-kind="region" data-composition-frame-label="cocoon.governance">
-          <rect data-graph-role="structural-frame-label-mask" x="14" y="24" width="101.8" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="18" y="37" class="t-cloud" font-size="9" font-weight="600">cocoon.governance</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="2" data-composition-frame-kind="region" data-composition-frame-label="ribosome.governance">
+          <rect data-graph-role="structural-frame-label-mask" x="14" y="24" width="112.6" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="18" y="37" class="t-cloud" font-size="9" font-weight="600">ribosome.governance</text>
         </g>
 
         <!-- Legend -->
