@@ -1,23 +1,23 @@
-# COC-ICD-006 — Interface Control Document
+# RIB-ICD-006 — Interface Control Document
 
 | Field | Value |
 | --- | --- |
-| Document ID | COC-ICD-006 |
+| Document ID | RIB-ICD-006 |
 | Structured after | ISO/IEC/IEEE 29148:2018, interface requirements |
 | Baseline | Allocated 0.1.0 |
-| Implemented in | `cocoon.crypto`, `cocoon.schemas`, `cocoon.hive`, `cocoon.governance.server`, `cocoon.agent.mirror` |
+| Implemented in | `ribosome.crypto`, `ribosome.schemas`, `ribosome.hive`, `ribosome.governance.server`, `ribosome.agent.mirror` |
 
 ## 1 Interfaces
 
 | ID | Interface | Between | Transport |
 | --- | --- | --- | --- |
 | IF-1 | Signed objects | All components | Canonical JSON (§2) |
-| IF-2 | Hive protocol | Cocoon ↔ cocoon / compute host | TCP, length-prefixed frames (§5) |
-| IF-3 | Governance API | Cocoon, operator ↔ governance plane | HTTP/1.1 JSON (§6) |
-| IF-4 | Mirror | Principal's browser ↔ local cocoon | HTTP/1.1 HTML on loopback (§7) |
+| IF-2 | Hive protocol | Ribosome ↔ ribosome / compute host | TCP, length-prefixed frames (§5) |
+| IF-3 | Governance API | Ribosome, operator ↔ governance plane | HTTP/1.1 JSON (§6) |
+| IF-4 | Mirror | Principal's browser ↔ local ribosome | HTTP/1.1 HTML on loopback (§7) |
 | IF-5 | ArchiMate export | Repository → EA tools | Open Exchange Format XML (§8) |
-| IF-6 | Model runtimes | Cocoon / compute host → Ollama or OpenAI-compatible server | HTTP JSON (§9) |
-| IF-7 | Local files | Cocoon home directory | Files (§10) |
+| IF-6 | Model runtimes | Ribosome / compute host → Ollama or OpenAI-compatible server | HTTP JSON (§9) |
+| IF-7 | Local files | Ribosome home directory | Files (§10) |
 
 ## 2 Encoding and signatures (IF-1)
 
@@ -32,7 +32,7 @@ seconds.
 
 **Public key object.** `{"alg": "Ed25519" | "X25519", "kid": str, "pub": b64u}`.
 
-**Signature input.** `b"COCOON/1" ‖ 0x00 ‖ ASCII(kind) ‖ 0x00 ‖ canonical(body)`. The kind is part of
+**Signature input.** `b"RIBOSOME/1" ‖ 0x00 ‖ ASCII(kind) ‖ 0x00 ‖ canonical(body)`. The kind is part of
 the signed bytes so that a signature on one object kind can never be replayed as another.
 
 **Signed object.**
@@ -42,7 +42,7 @@ the signed bytes so that a signature on one object kind can never be replayed as
 ```
 
 `cert` carries the signer's certificate (itself a signed object of kind `certificate`) when the signer
-is a cocoon; it is `null` for objects signed by anchor keys or principal keys. A verifier SHALL
+is a ribosome; it is `null` for objects signed by anchor keys or principal keys. A verifier SHALL
 reject duplicate `kid` values and count each distinct authorised key once toward a threshold.
 
 | Kind | Signed by | Threshold |
@@ -53,7 +53,7 @@ reject duplicate `kid` values and count each distinct authorised key once toward
 | `certificate`, `seed`, `revocation_list` | CA keys | 1 |
 | `rung_grant` | Ledger keys | 1 |
 | `principal_approval`, `action_approval`, `sight_grant` | Registered principal key | 1 |
-| `fact`, `gov_request`, `hive_message` | Cocoon key, with `cert` | 1 |
+| `fact`, `gov_request`, `hive_message` | Ribosome key, with `cert` | 1 |
 
 ## 3 Trust anchor
 
@@ -111,15 +111,15 @@ Provenance levels are `TAINTED` < `DERIVED` < `SYSTEM` < `TRUSTED`.
 
 ### 4.3 Certificate
 
-`serial` (hex), `cocoon_id`, `host_id`, `host_kind`, `role`, `principal_id`, `sign_key` (Ed25519),
+`serial` (hex), `ribosome_id`, `host_id`, `host_kind`, `role`, `principal_id`, `sign_key` (Ed25519),
 `kx_key` (X25519), `clearance` (tier or null), `serves_inference` (bool), `issued_at`, `expires_at`.
-`cocoon_id` = `"c-" + kid(sign_key)`.
+`ribosome_id` = `"r-" + kid(sign_key)`.
 
 ### 4.4 Seed
 
 | Field | Content |
 | --- | --- |
-| `cocoon_id`, `host_id`, `host_kind`, `issued_at` | Identity |
+| `ribosome_id`, `host_id`, `host_kind`, `issued_at` | Identity |
 | `what` | `{host_element, realizes[]}` — the host's place in the architecture |
 | `who` | `{principal_id, principal_name, principal_kind, role, principal_key}` |
 | `why` | `[{goal, outcome, indicator}]` — from the motivation layer |
@@ -131,11 +131,11 @@ Provenance levels are `TAINTED` < `DERIVED` < `SYSTEM` < `TRUSTED`.
 | Kind | Fields |
 | --- | --- |
 | `revocation_list` | `seq`, `issued_at`, `revoked_serials[]` |
-| `rung_grant` | `grant_id`, `cocoon_id`, `action_class`, `rung`, `issued_at`, `expires_at`, `ledger_seq` |
-| `principal_approval` | `approval_id`, `cocoon_id`, `action_class`, `rung`, `issued_at` |
-| `action_approval` | `approval_id`, `cocoon_id`, `action_id`, `action_class`, `params_digest`, `issued_at`, `expires_at` |
-| `sight_grant` | `grant_id`, `cocoon_id`, `issued_at`, `sources[{source_id, kind, location, tier, profile}]`; kind ∈ `system`, `git`, `logfile`, `maildir` |
-| `halt_order` | `halt_id`, `issued_at`, `scope{all, cocoon_ids[], host_kinds[]}`, `wipe`, `reason` |
+| `rung_grant` | `grant_id`, `ribosome_id`, `action_class`, `rung`, `issued_at`, `expires_at`, `ledger_seq` |
+| `principal_approval` | `approval_id`, `ribosome_id`, `action_class`, `rung`, `issued_at` |
+| `action_approval` | `approval_id`, `ribosome_id`, `action_id`, `action_class`, `params_digest`, `issued_at`, `expires_at` |
+| `sight_grant` | `grant_id`, `ribosome_id`, `issued_at`, `sources[{source_id, kind, location, tier, profile}]`; kind ∈ `system`, `git`, `logfile`, `maildir` |
+| `halt_order` | `halt_id`, `issued_at`, `scope{all, ribosome_ids[], host_kinds[]}`, `wipe`, `reason` |
 | `resume_order` | `resume_id`, `halt_id`, `issued_at` |
 | `fact` | `fact_id`, `writer`, `subject_host`, `kind`, `observed_at`, `data{}`; kind ∈ `node`, `service`, `listen`, `flow` |
 
@@ -148,7 +148,7 @@ frames and closes. **Frame** = 4-byte unsigned big-endian length `L`, then `L` b
 JSON of a signed object of kind `hive_message` with `cert` set. `L` above `max_frame_bytes` is
 rejected without reading the body (HIV-9).
 
-**Message body.** `{msg_id: 32 hex, type, sender: cocoon_id, sent_at: int, payload: {...}}`.
+**Message body.** `{msg_id: 32 hex, type, sender: ribosome_id, sent_at: int, payload: {...}}`.
 
 | Type | Payload | Response |
 | --- | --- | --- |
@@ -166,14 +166,14 @@ rejected without reading the body (HIV-9).
 1. Length ≤ `max_frame_bytes`.
 2. Parse canonical JSON; validate the signed-object envelope.
 3. Verify `cert` under a CA key of the anchor; check its validity window and revocation list.
-4. Check `body.sender == cert.cocoon_id`; verify the message signature with `cert.sign_key`.
+4. Check `body.sender == cert.ribosome_id`; verify the message signature with `cert.sign_key`.
 5. Validate the payload against the schema of `type`, unknown fields forbidden (INJ-3).
 6. Check `|sent_at − now| ≤ clock_skew_s` and that `msg_id` is unseen. Ids stay cached for the whole window; a cache full of fresh ids refuses new messages (HIV-4, HIV-11).
 7. Dispatch. A `RELAY` object is verified again against the anchor on its own terms (HIV-10).
 
 **Inference encryption (CRY-3).** The requester generates an ephemeral X25519 key, computes the shared
 secret with the host's `kx_key`, and derives two 32-byte keys with HKDF-SHA-256 (salt =
-`request_id` bytes; info = `cocoon/infer/req` and `cocoon/infer/resp`). Payloads are AES-256-GCM with a
+`request_id` bytes; info = `ribosome/infer/req` and `ribosome/infer/resp`). Payloads are AES-256-GCM with a
 random 12-byte nonce and associated data `request_id ‖ model ‖ classification`. Request plaintext:
 `{system, prompt, max_tokens, json_mode}`; response plaintext: `{text}`.
 
@@ -188,12 +188,12 @@ all interfaces must be configured with an explicit `advertise_host`.
 Base path `/v1`. Request and response bodies are JSON. Errors return `{"error": code, "detail": str}`
 with an HTTP status of 400, 401, 403, 404 or 409.
 
-**Transport.** Across hosts the API is served over TLS 1.2 or later (`cocoon gov serve --tls-cert
+**Transport.** Across hosts the API is served over TLS 1.2 or later (`ribosome gov serve --tls-cert
 --tls-key`). The development set-up issues one self-signed certificate for the plane's addresses
-(`cocoon gov tls-cert --host <address>`); cocoons and operators pin it (`enrol` and `gov op
---ca-file`, then `[governance] ca_file` in the cocoon's configuration) and trust nothing else for
+(`ribosome gov tls-cert --host <address>`); ribosomes and operators pin it (`enrol` and `gov op
+--ca-file`, then `[governance] ca_file` in the ribosome's configuration) and trust nothing else for
 the plane. Its fingerprint is published out of band with the anchor's. Each request has 30 s to
-complete its handshake and send its request (COC-TR-016 TR-M3).
+complete its handshake and send its request (RIB-TR-016 TR-M3).
 
 | Method and path | Auth | Purpose |
 | --- | --- | --- |
@@ -202,7 +202,7 @@ complete its handshake and send its request (COC-TR-016 TR-M3).
 | `GET /v1/revocations` | none | Latest signed revocation list |
 | `GET /v1/orders` | none | Signed halt and resume orders |
 | `POST /v1/enrol` | enrolment token | `{token, host_id, sign_key, kx_key}` → `{certificate, seed, sight_hint}` |
-| `POST /v1/request` | signed `gov_request` | Cocoon operations (below) |
+| `POST /v1/request` | signed `gov_request` | Ribosome operations (below) |
 | `POST /v1/operator/<op>` | bearer operator token | Operator operations (below) |
 
 `gov_request` body: `{op, request_id, sent_at, args}`; replayed `request_id`s and stale `sent_at` are
@@ -210,23 +210,23 @@ rejected.
 
 **Renewal after expiry (GOV-12).** A request signed under an expired certificate is accepted only if
 its op is `renew`, the certificate expired less than 30 days ago, it is not revoked, and it is the
-latest certificate issued to that cocoon. Every other op requires a currently valid certificate.
+latest certificate issued to that ribosome. Every other op requires a currently valid certificate.
 
-**Certificates and revocation (GOV-13).** Only the latest certificate issued to a cocoon may make
-requests (renewal also accepts the one before it). Revocation is per cocoon: revoking any serial,
-or naming a cocoon id in `revoke`, adds every certificate ever issued to that cocoon to the list.
+**Certificates and revocation (GOV-13).** Only the latest certificate issued to a ribosome may make
+requests (renewal also accepts the one before it). Revocation is per ribosome: revoking any serial,
+or naming a ribosome id in `revoke`, adds every certificate ever issued to that ribosome to the list.
 
 **Grants (GOV-14).** `fetch_grants` returns one grant per action class, rung 0 included, each with
-a fresh `ledger_seq`. A cocoon keeps the highest sequence per class and ignores older grants.
+a fresh `ledger_seq`. A ribosome keeps the highest sequence per class and ignores older grants.
 
 **Facts are signed at publication**, with the certificate current at that moment, not when they are
 sensed; a renewal between sensing and publication therefore cannot invalidate them.
 
-| Cocoon op | Args → result |
+| Ribosome op | Args → result |
 | --- | --- |
 | `renew` | `{}` → `{certificate}` |
 | `publish_facts` | `{facts: [signed fact]}` → `{accepted, rejected}` |
-| `contribute_usage` | `{contributions: [{role, service, period}]}` → `{stored}`; the plane derives the distinct-contributor token from the authenticated cocoon and the period under its own secret (SEE-8) |
+| `contribute_usage` | `{contributions: [{role, service, period}]}` → `{stored}`; the plane derives the distinct-contributor token from the authenticated ribosome and the period under its own secret (SEE-8) |
 | `report_events` | `{events: [{event_id, action_class, type, confidence_permille, at}]}` → `{stored}` |
 | `promote` | `{approval: signed principal_approval}` → `{grant}` or error |
 | `fetch_grants` | `{}` → `{grants: [signed rung_grant]}` |
@@ -245,7 +245,7 @@ Event types: `proposal_accepted`, `proposal_rejected`, `action_succeeded`, `acti
 | `set_target` | Store the authored target model |
 | `baseline_xml` | Return the ArchiMate export |
 | `gaps` | Return the gap analysis |
-| `ledger` | Return evidence and eligibility for a cocoon |
+| `ledger` | Return evidence and eligibility for a ribosome |
 
 ## 7 Mirror (IF-4)
 
@@ -256,14 +256,14 @@ frame-ancestors 'none'`.
 
 | Path | Function |
 | --- | --- |
-| `GET /login?key=…` | Sign-in: the key is shown only to the principal by `cocoon run`; sets an HttpOnly, SameSite=Strict session cookie (MIR-3) |
+| `GET /login?key=…` | Sign-in: the key is shown only to the principal by `ribosome run`; sets an HttpOnly, SameSite=Strict session cookie (MIR-3) |
 | `GET /` | Stage, rungs per class, sight, notifications |
 | `GET /records` | Every stored record; delete and pin |
 | `GET /proposals` | Open and decided proposals; accept, reject with reason |
 | `GET /actions` | Action journal; undo, flag incident |
 | `GET /approvals` | Pending approvals; approve with passphrase |
 | `GET /trust` | Eligibility per class; request promotion with passphrase |
-| `POST /sight/lower`, `POST /pause`, `POST /unpause` | Reduce sight; pause or unpause the cocoon |
+| `POST /sight/lower`, `POST /pause`, `POST /unpause` | Reduce sight; pause or unpause the ribosome |
 
 ## 8 ArchiMate export (IF-5)
 
@@ -290,14 +290,14 @@ without views imports into an ArchiMate tool with nothing to open:
 Coordinates are absolute, also for nested nodes and bendpoints, as the format requires. No bendpoint
 lies on a box border: tools anchor a connection by projecting its nearest bendpoint onto the box,
 and a bendpoint on the border leaves the arrowhead without a direction. Layout code:
-`cocoon/governance/diagram.py`. Verified by import into Archi 5.12 (`tests/integration/test_archi_import.py`).
+`ribosome/governance/diagram.py`. Verified by import into Archi 5.12 (`tests/integration/test_archi_import.py`).
 
 ## 9 Model runtimes (IF-6)
 
 | Provider | Call |
 | --- | --- |
 | (all) | `generate(system, prompt, max_tokens, json_mode, classification)`; `classification` is the tier of the content in the prompt (SEE-11), defaulting to S3 |
-| `ollama` | `POST {url}/api/generate` with `{model, prompt, system, stream: false, think: false, format: "json"?}`; `think` may be configured as `true` or as a reasoning level `"low"`, `"medium"` or `"high"` for models that cannot turn reasoning off, such as gpt-oss (COC-TR-013 TR-F1, TR-F7); any other value is a configuration error |
+| `ollama` | `POST {url}/api/generate` with `{model, prompt, system, stream: false, think: false, format: "json"?}`; `think` may be configured as `true` or as a reasoning level `"low"`, `"medium"` or `"high"` for models that cannot turn reasoning off, such as gpt-oss (RIB-TR-013 TR-F1, TR-F7); any other value is a configuration error |
 | `openai` | `POST {url}/v1/chat/completions` with `{model, messages, max_tokens}` (llama.cpp server) |
 | `stub` | Deterministic, offline; used by tests |
 | `hive` | Brokered to a compute host over IF-2. Output is TAINTED (INJ-9), so this provider is for the reader only; the planner's model must be local |
@@ -307,34 +307,34 @@ interface (`127.0.0.0/8`, `::1`, `localhost`) receive any tier. A runtime anywhe
 plaintext egress path and receives S0 content only; a request above S0 is refused before any
 connection is made, and the reader records `reader_model_refused`. Configuration cannot clear a
 remote runtime (a `clearance` key is rejected). To use a model server on another host, run a
-compute cocoon on that host, serving the model from its own loopback interface, and point the
+compute ribosome on that host, serving the model from its own loopback interface, and point the
 reader at it through the hive:
 
 ```toml
-# on the model server (a compute cocoon: its certificate has serves_inference and a clearance)
+# on the model server (a compute ribosome: its certificate has serves_inference and a clearance)
 [hive]
 enabled = true
 listen_host = "0.0.0.0"
 advertise_host = "10.0.0.30"
-[hive.serve."gemma4:31b"]           # the recommended reader model (COC-TR-013 section 6)
+[hive.serve."gemma4:31b"]           # the recommended reader model (RIB-TR-013 section 6)
 provider = "ollama"
 url = "http://127.0.0.1:11434"
 model = "gemma4:31b"
 
-# on each cocoon whose reader uses it
+# on each ribosome whose reader uses it
 [hive]
 enabled = true
 peers = ["10.0.0.30:8741"]
 [models.reader]
 provider = "hive"
-model = "gemma4:31b"   # a name the compute cocoon serves
+model = "gemma4:31b"   # a name the compute ribosome serves
 ```
 
-`cocoon demo --ollama URL --model NAME` serves a model from the demo's compute host. All demo
-cocoons run on one machine, so that runtime is remote; the demo clears it in code because its
+`ribosome demo --ollama URL --model NAME` serves a model from the demo's compute host. All demo
+ribosomes run on one machine, so that runtime is remote; the demo clears it in code because its
 content is synthetic.
 
-## 10 Cocoon home directory (IF-7)
+## 10 Ribosome home directory (IF-7)
 
 | Path | Content | Protection |
 | --- | --- | --- |
@@ -345,8 +345,8 @@ content is synthetic.
 | `store.db` | Encrypted records and state | AES-256-GCM per record (CRY-2) |
 | `store.key` | Store key | DPAPI or owner-only file (PRV-1) |
 | `audit.jsonl` | Hash-chained audit log | Hash chain (AUD-2) |
-| `audit.jsonl.lock` | Lock taken by every process for each append, so that the running cocoon and the principal's commands continue one chain (COC-TR-015 TR-V2) | — |
+| `audit.jsonl.lock` | Lock taken by every process for each append, so that the running ribosome and the principal's commands continue one chain (RIB-TR-015 TR-V2) | — |
 | `governance-ca.pem` | The governance plane's TLS certificate, pinned at enrolment (`[governance] ca_file`) | Integrity by fingerprint |
-| `mirror-login.url` | The Mirror sign-in link of the running cocoon, rewritten at each start; printed only to an interactive terminal (MIR-3, COC-TR-015 TR-V1) | Owner-only file |
+| `mirror-login.url` | The Mirror sign-in link of the running ribosome, rewritten at each start; printed only to an interactive terminal (MIR-3, RIB-TR-015 TR-V1) | Owner-only file |
 | `artifacts/<sha256>` | Allow-listed artifacts | SHA-256 (HIV-2) |
 | `config.toml` | Local configuration | Not security-relevant |

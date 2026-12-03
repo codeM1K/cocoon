@@ -1,4 +1,4 @@
-# ~/.cocoon/config.toml — local configuration (not security-relevant; authority comes from the
+# ~/.ribosome/config.toml — local configuration (not security-relevant; authority comes from the
 # signed Genome, Seed and grants).
 
 [governance]
@@ -14,12 +14,12 @@ peers = ["10.0.0.20:8741", "10.0.0.21:8741"]
 port = 8742
 
 # The reader only ever sees untrusted content and its output is always TAINTED. Here it uses a
-# model served by a compute cocoon on the hive: content above S0 may leave this host only that
+# model served by a compute ribosome on the hive: content above S0 may leave this host only that
 # way, end-to-end encrypted (SEE-2). A direct runtime ("ollama"/"openai") must be on 127.0.0.1;
-# one on another host receives S0 content only (SEE-12). See COC-ICD-006 section 9.
+# one on another host receives S0 content only (SEE-12). See RIB-ICD-006 section 9.
 [models.reader]
 provider = "hive"
-model = "gemma4:31b"           # recommended (COC-TR-013 section 6); gemma3:12b if memory is short
+model = "gemma4:31b"           # recommended (RIB-TR-013 section 6); gemma3:12b if memory is short
 
 # The planner's model must be local and never sees untrusted text.
 [models.planner]
@@ -30,7 +30,7 @@ model = "local"
 [loop]
 interval_s = 300
 
-# On a compute cocoon (certificate with serves_inference and a clearance), the models it serves
+# On a compute ribosome (certificate with serves_inference and a clearance), the models it serves
 # to the hive, each from a runtime on its own loopback interface:
 # [hive.serve."gemma4:31b"]
 # provider = "ollama"
@@ -38,7 +38,7 @@ interval_s = 300
 # model = "gemma4:31b"
 #
 # Ollama's reasoning is off by default (think = false). gpt-oss cannot turn it off and then
-# runs out of the reader's token budget; serve it with think = "low" (COC-TR-013 TR-F7):
+# runs out of the reader's token budget; serve it with think = "low" (RIB-TR-013 TR-F7):
 # [hive.serve."gpt-oss:20b"]
 # provider = "ollama"
 # url = "http://127.0.0.1:11434"

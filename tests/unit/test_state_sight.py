@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import pytest
 
-from cocoon.agent.sight import is_never
-from cocoon.clock import DAY
-from cocoon.errors import VerificationError
-from cocoon.governance.authority import make_halt, sign_genome, sign_halt, sign_resume
-from cocoon.governance.defaults import default_genome
-from cocoon.schemas.governance import HaltScope
-from cocoon.signing import sign_object
+from ribosome.agent.sight import is_never
+from ribosome.clock import DAY
+from ribosome.errors import VerificationError
+from ribosome.governance.authority import make_halt, sign_genome, sign_halt, sign_resume
+from ribosome.governance.defaults import default_genome
+from ribosome.schemas.governance import HaltScope
+from ribosome.signing import sign_object
 from tests.conftest import World
 
 
@@ -42,13 +42,13 @@ def test_grants_must_be_ledger_signed_and_addressed(world: World) -> None:
     c = world.enrol("srv1")
     other = world.enrol("srv2")
     world.promote(other, "report.note", 1)
-    foreign = world.plane.ledger.grants(other.cocoon_id)
+    foreign = world.plane.ledger.grants(other.ribosome_id)
     assert c.state.accept_grants(foreign) == 0
     assert c.state.effective_rung("report.note") == 0
-    from cocoon.schemas.governance import RungGrant
+    from ribosome.schemas.governance import RungGrant
 
     forged = sign_object("rung_grant", RungGrant(
-        grant_id="g-x", cocoon_id=c.cocoon_id, action_class="logs.compress_old", rung=4,
+        grant_id="g-x", ribosome_id=c.ribosome_id, action_class="logs.compress_old", rung=4,
         issued_at=world.clock(), expires_at=world.clock() + DAY, ledger_seq=1),
         [world.keys.ca])  # CA key, not a ledger key
     assert c.state.accept_grants([forged]) == 0
@@ -74,11 +74,11 @@ def test_halt_persists_and_resume_needs_threshold(world: World) -> None:
     assert c.stage() == "APOPTOSIS"
     order = c.state.verifier.halt(halt)
     # restart: halted state survives
-    from cocoon.agent.runtime import Cocoon
+    from ribosome.agent.runtime import Ribosome
     from tests.conftest import FakeProbe
 
     c.store.close()
-    c2 = Cocoon(c.home, clock=world.clock, transport=world.transport, probe=FakeProbe(),
+    c2 = Ribosome(c.home, clock=world.clock, transport=world.transport, probe=FakeProbe(),
                 check_host_busy=False)
     assert c2.state.halted
     with pytest.raises(VerificationError):
@@ -132,13 +132,13 @@ def test_stage_progression(world: World) -> None:
 @pytest.mark.req("SEE-1")
 def test_sight_grant_must_be_signed_by_principal(world: World) -> None:
     c = world.enrol("ep1", host_kind="endpoint", role="Developer")
-    from cocoon.agent.principal import sign_sight_grant
-    from cocoon.crypto import SigningKey
-    from cocoon.schemas.governance import SightSource
+    from ribosome.agent.principal import sign_sight_grant
+    from ribosome.crypto import SigningKey
+    from ribosome.schemas.governance import SightSource
 
     src = SightSource(source_id="repo", kind="git", location=str(world.tmp), tier="S2")
     with pytest.raises(VerificationError):
-        c.sight.install_grant(sign_sight_grant(SigningKey.generate(), c.cocoon_id, [src],
+        c.sight.install_grant(sign_sight_grant(SigningKey.generate(), c.ribosome_id, [src],
                                                world.clock()))
     assert c.sight.effective_sources() == []
 

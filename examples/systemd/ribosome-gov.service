@@ -1,0 +1,49 @@
+# Ribosome governance plane, development set-up (`ribosome gov init`), as a systemd service
+# (RIB-TR-015). Production keeps Genome and halt keys with key holders (RIB-LCM-011 §8); this
+# service holds only what `gov serve` needs: the CA and ledger keys.
+#   install -d -m 0700 /etc/ribosome
+#   printf 'RIBOSOME_PASSPHRASE=%s\n' '<passphrase>' > /etc/ribosome/gov.env; chmod 0600 /etc/ribosome/gov.env
+#   systemctl enable --now ribosome-gov
+[Unit]
+Description=Ribosome governance plane
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ribosome-gov
+Group=ribosome-gov
+EnvironmentFile=/etc/ribosome/gov.env
+Environment=PYTHONUNBUFFERED=1
+# 127.0.0.1 when the ribosomes run on this host; otherwise the address they reach, behind TLS.
+ExecStart=/opt/ribosome/venv/bin/ribosome gov serve --dir /var/lib/ribosome-gov --host 127.0.0.1 --port 8740
+Restart=on-failure
+RestartSec=5
+StateDirectory=ribosome-gov
+StateDirectoryMode=0700
+UMask=0077
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

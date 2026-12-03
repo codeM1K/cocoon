@@ -10,12 +10,12 @@ from typing import Any
 
 import pytest
 
-from cocoon.agent.audit import AuditLog
-from cocoon.agent.reader import Reader
-from cocoon.cli import start_hive
-from cocoon.errors import PolicyError
-from cocoon.hive.inference import HiveProvider
-from cocoon.models import OllamaProvider, OpenAICompatProvider, is_loopback, provider_from_config
+from ribosome.agent.audit import AuditLog
+from ribosome.agent.reader import Reader
+from ribosome.cli import start_hive
+from ribosome.errors import PolicyError
+from ribosome.hive.inference import HiveProvider
+from ribosome.models import OllamaProvider, OpenAICompatProvider, is_loopback, provider_from_config
 from tests.conftest import World
 from tests.integration.test_hive import wait_until
 from tests.integration.test_models_cli import fake_runtime  # noqa: F401 (fixture)
@@ -75,8 +75,8 @@ def test_reader_and_planner_degrade_when_the_runtime_is_not_cleared(world: World
               for line in (c.home / "audit.jsonl").read_text(encoding="utf-8").splitlines()]
     assert "reader_model_refused" in events
     # the planner falls back to its template instead of failing the cycle
-    from cocoon.agent.reader import LocalFact
-    from cocoon.provenance import PV, Provenance
+    from ribosome.agent.reader import LocalFact
+    from ribosome.provenance import PV, Provenance
 
     world.promote(c, "propose.automation", 1)
     world.promote(c, "propose.automation", 2)
@@ -108,7 +108,7 @@ def compute_and_endpoint(world: World) -> Iterator[tuple[World, Any, Any, Any, A
 
 
 @pytest.mark.req("SEE-2", "HIV-6")
-def test_cocoon_run_wires_served_models_and_the_hive_reader(
+def test_ribosome_run_wires_served_models_and_the_hive_reader(
         compute_and_endpoint: tuple[World, Any, Any, Any, Any]) -> None:
     _world, _gpu, ep, gpu_node, ep_node = compute_and_endpoint
     assert set(gpu_node.providers) == {"m"} and gpu_node.service is not None

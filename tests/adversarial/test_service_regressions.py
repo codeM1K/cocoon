@@ -1,4 +1,4 @@
-"""Regression tests for the defects found running Cocoon as a service on Linux (COC-TR-015)."""
+"""Regression tests for the defects found running Ribosome as a service on Linux (RIB-TR-015)."""
 
 from __future__ import annotations
 
@@ -9,14 +9,14 @@ from pathlib import Path
 
 import pytest
 
-from cocoon.agent.actions import CompressOldLogsHandler
-from cocoon.agent.intents import ActionRequest
-from cocoon.agent.mirror import MirrorServer
-from cocoon.agent.runtime import Cocoon
-from cocoon.clock import DAY, ManualClock
-from cocoon.governance.authority import make_halt, sign_halt
-from cocoon.provenance import PV, Provenance
-from cocoon.schemas.governance import HaltScope
+from ribosome.agent.actions import CompressOldLogsHandler
+from ribosome.agent.intents import ActionRequest
+from ribosome.agent.mirror import MirrorServer
+from ribosome.agent.runtime import Ribosome
+from ribosome.clock import DAY, ManualClock
+from ribosome.governance.authority import make_halt, sign_halt
+from ribosome.provenance import PV, Provenance
+from ribosome.schemas.governance import HaltScope
 from tests.adversarial.test_mirror import mirror, request
 from tests.conftest import PASSPHRASE, World, make_old_logs
 from tests.system.test_pilot import git_repo
@@ -63,7 +63,7 @@ def test_a_repository_cannot_make_the_git_sensor_run_its_commands(world: World) 
 @pytest.mark.req("LC-4", "AUD-1")
 def test_an_unreadable_source_is_reported_once_and_its_recovery_too(
         world: World, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    # TR-V3: a git source the cocoon's user could not read yielded nothing, silently.
+    # TR-V3: a git source the ribosome's user could not read yielded nothing, silently.
     # Git's ownership check must not be lifted by the machine's own configuration (CI runners
     # trust every repository with safe.directory = *), so the test isolates it.
     empty = world.tmp / "gitconfig-empty"
@@ -130,13 +130,13 @@ def _publish_halt(world: World) -> None:
 
 @pytest.mark.req("GOV-2", "ACT-3")
 def test_a_halt_published_since_the_last_cycle_stops_a_mirror_approval(
-        mirror: tuple[World, Cocoon, MirrorServer, Path]) -> None:
+        mirror: tuple[World, Ribosome, MirrorServer, Path]) -> None:
     # TR-V8: approvals ran with the halt state of the last cycle, up to an interval old
     world, c, m, logs = mirror
     world.promote_to(c, "logs.compress_old", 3)
     d = c.gateway.submit(_compress_request(logs))
     assert d.status == "pending_approval"
-    _publish_halt(world)  # the cocoon has not synced since
+    _publish_halt(world)  # the ribosome has not synced since
     request(m, "POST", "/actions/approve",
             form={"csrf": m.csrf, "id": d.record_id, "passphrase": PASSPHRASE})
     assert c.state.halted
@@ -147,8 +147,8 @@ def test_a_halt_published_since_the_last_cycle_stops_a_mirror_approval(
 @pytest.mark.req("GOV-2", "ACT-3")
 def test_a_halt_published_since_the_last_cycle_stops_a_cli_approval(
         world: World, monkeypatch: pytest.MonkeyPatch) -> None:
-    import cocoon.cli as cli
-    from cocoon.cli import main
+    import ribosome.cli as cli
+    from ribosome.cli import main
 
     logs = world.tmp / "logs"
     make_old_logs(logs, world.clock)
@@ -157,9 +157,9 @@ def test_a_halt_published_since_the_last_cycle_stops_a_cli_approval(
     d = c.gateway.submit(_compress_request(logs))
     assert d.status == "pending_approval"
     _publish_halt(world)
-    monkeypatch.setattr(cli, "_cocoon", lambda home: Cocoon(
+    monkeypatch.setattr(cli, "_ribosome", lambda home: Ribosome(
         Path(home), clock=world.clock, transport=world.transport, check_host_busy=False))
-    monkeypatch.setenv("COCOON_PASSPHRASE", PASSPHRASE)
+    monkeypatch.setenv("RIBOSOME_PASSPHRASE", PASSPHRASE)
     main(["principal", "approve", "--home", str(c.home), "--action", d.record_id])
     assert c.state.halted  # the command stored the order it fetched
     assert c.store.get(d.record_id).body["status"] != "executed"

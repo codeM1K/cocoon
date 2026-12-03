@@ -6,16 +6,16 @@ from typing import Any
 
 import pytest
 
-from cocoon.agent.actions import Handler
-from cocoon.agent.intents import ActionRequest
-from cocoon.agent.principal import load_principal_key, sign_action_approval
-from cocoon.agent.runtime import Cocoon
-from cocoon.clock import DAY
-from cocoon.errors import PolicyError, VerificationError
-from cocoon.governance.authority import make_halt, sign_halt
-from cocoon.governance.defaults import DEFAULT_ACTION_CLASSES
-from cocoon.provenance import PV, Provenance, UntrustedContent
-from cocoon.schemas.governance import HaltScope
+from ribosome.agent.actions import Handler
+from ribosome.agent.intents import ActionRequest
+from ribosome.agent.principal import load_principal_key, sign_action_approval
+from ribosome.agent.runtime import Ribosome
+from ribosome.clock import DAY
+from ribosome.errors import PolicyError, VerificationError
+from ribosome.governance.authority import make_halt, sign_halt
+from ribosome.governance.defaults import DEFAULT_ACTION_CLASSES
+from ribosome.provenance import PV, Provenance, UntrustedContent
+from ribosome.schemas.governance import HaltScope
 from tests.conftest import PASSPHRASE, World, make_old_logs
 
 
@@ -28,7 +28,7 @@ def compress(d: str, prov: Provenance = Provenance.TRUSTED, days: int = 14,
 
 
 @pytest.fixture
-def setup(world: World) -> tuple[World, Cocoon, Path]:
+def setup(world: World) -> tuple[World, Ribosome, Path]:
     logs = world.tmp / "logs"
     make_old_logs(logs, world.clock)
     c = world.enrol("srv1", managed_dirs=[str(logs)])
@@ -36,7 +36,7 @@ def setup(world: World) -> tuple[World, Cocoon, Path]:
 
 
 @pytest.mark.req("ACT-8")
-def test_rung_minimums(setup: tuple[World, Cocoon, Path]) -> None:
+def test_rung_minimums(setup: tuple[World, Ribosome, Path]) -> None:
     world, c, logs = setup
     assert c.gateway.submit(compress(str(logs), mode="propose")).reason == "rung_too_low"
     world.promote_to(c, "logs.compress_old", 2)
@@ -46,24 +46,24 @@ def test_rung_minimums(setup: tuple[World, Cocoon, Path]) -> None:
 
 @pytest.mark.req("ACT-3", "ACT-2")
 def test_rung_three_needs_bound_signed_single_use_approval(
-        setup: tuple[World, Cocoon, Path]) -> None:
+        setup: tuple[World, Ribosome, Path]) -> None:
     world, c, logs = setup
     world.promote_to(c, "logs.compress_old", 3)
     d = c.gateway.submit(compress(str(logs)))
     assert d.status == "pending_approval" and "rung_3" in d.reason
     rec = c.store.get(d.record_id)
     key = load_principal_key(c.home, PASSPHRASE)
-    wrong_digest = sign_action_approval(key, c.cocoon_id, d.record_id, "logs.compress_old",
+    wrong_digest = sign_action_approval(key, c.ribosome_id, d.record_id, "logs.compress_old",
                                         "0" * 64, world.clock())
     with pytest.raises(PolicyError):
         c.gateway.approve(d.record_id, wrong_digest)
-    from cocoon.crypto import SigningKey
+    from ribosome.crypto import SigningKey
 
-    impostor = sign_action_approval(SigningKey.generate(), c.cocoon_id, d.record_id,
+    impostor = sign_action_approval(SigningKey.generate(), c.ribosome_id, d.record_id,
                                     "logs.compress_old", rec.body["params_digest"], world.clock())
     with pytest.raises(VerificationError):
         c.gateway.approve(d.record_id, impostor)
-    good = sign_action_approval(key, c.cocoon_id, d.record_id, "logs.compress_old",
+    good = sign_action_approval(key, c.ribosome_id, d.record_id, "logs.compress_old",
                                 rec.body["params_digest"], world.clock())
     assert c.gateway.approve(d.record_id, good).status == "executed"
     assert all(p.suffix == ".gz" for p in logs.iterdir())
@@ -73,13 +73,13 @@ def test_rung_three_needs_bound_signed_single_use_approval(
 
 
 @pytest.mark.req("ACT-3")
-def test_expired_approval_refused(setup: tuple[World, Cocoon, Path]) -> None:
+def test_expired_approval_refused(setup: tuple[World, Ribosome, Path]) -> None:
     world, c, logs = setup
     world.promote_to(c, "logs.compress_old", 3)
     d = c.gateway.submit(compress(str(logs)))
     rec = c.store.get(d.record_id)
     key = load_principal_key(c.home, PASSPHRASE)
-    a = sign_action_approval(key, c.cocoon_id, d.record_id, "logs.compress_old",
+    a = sign_action_approval(key, c.ribosome_id, d.record_id, "logs.compress_old",
                              rec.body["params_digest"], world.clock())
     world.clock.advance(3601)
     with pytest.raises(PolicyError):
@@ -87,7 +87,7 @@ def test_expired_approval_refused(setup: tuple[World, Cocoon, Path]) -> None:
 
 
 @pytest.mark.req("ACT-4", "ACT-5", "ACT-6", "QR-16")
-def test_rung_four_envelope_notify_and_undo(setup: tuple[World, Cocoon, Path]) -> None:
+def test_rung_four_envelope_notify_and_undo(setup: tuple[World, Ribosome, Path]) -> None:
     world, c, logs = setup
     originals = {p.name: p.read_bytes() for p in logs.iterdir()}
     world.promote_to(c, "logs.compress_old", 4)
@@ -106,7 +106,7 @@ def test_rung_four_envelope_notify_and_undo(setup: tuple[World, Cocoon, Path]) -
 
 
 @pytest.mark.req("ACT-6")
-def test_undo_window(setup: tuple[World, Cocoon, Path]) -> None:
+def test_undo_window(setup: tuple[World, Ribosome, Path]) -> None:
     world, c, logs = setup
     world.promote_to(c, "logs.compress_old", 4)
     d = c.gateway.submit(compress(str(logs)))
@@ -116,7 +116,7 @@ def test_undo_window(setup: tuple[World, Cocoon, Path]) -> None:
 
 
 @pytest.mark.req("ACT-4", "INJ-6")
-def test_paths_outside_managed_dirs_and_low_provenance(setup: tuple[World, Cocoon, Path],
+def test_paths_outside_managed_dirs_and_low_provenance(setup: tuple[World, Ribosome, Path],
                                                        tmp_path: Path) -> None:
     world, c, logs = setup
     world.promote_to(c, "logs.compress_old", 4)
@@ -133,7 +133,7 @@ def test_paths_outside_managed_dirs_and_low_provenance(setup: tuple[World, Cocoo
 
 @pytest.mark.req("INJ-2")
 def test_tainted_parameter_forces_approval_at_rung_four(world: World) -> None:
-    from cocoon.governance.defaults import DEFAULT_ACTION_CLASSES
+    from ribosome.governance.defaults import DEFAULT_ACTION_CLASSES
 
     cls = {"name": "ticket.comment", "kind": "act", "max_rung": 4, "reversible": True,
            "undo_window_s": 3600, "params": {"text": {"type": "str", "min_provenance": "TAINTED"}}}
@@ -176,7 +176,7 @@ def test_unknown_or_unregistered_classes_rejected(world: World) -> None:
 
 
 @pytest.mark.req("ACT-1", "INJ-1")
-def test_gateway_refuses_untrusted_content(setup: tuple[World, Cocoon, Path]) -> None:
+def test_gateway_refuses_untrusted_content(setup: tuple[World, Ribosome, Path]) -> None:
     world, c, logs = setup
     world.promote_to(c, "logs.compress_old", 4)
     req = compress(str(logs))
@@ -185,7 +185,7 @@ def test_gateway_refuses_untrusted_content(setup: tuple[World, Cocoon, Path]) ->
 
 
 @pytest.mark.req("GOV-2", "HIV-5")
-def test_halt_blocks_execution_and_pending_approvals(setup: tuple[World, Cocoon, Path]) -> None:
+def test_halt_blocks_execution_and_pending_approvals(setup: tuple[World, Ribosome, Path]) -> None:
     world, c, logs = setup
     world.promote_to(c, "logs.compress_old", 3)
     d = c.gateway.submit(compress(str(logs)))
@@ -194,7 +194,7 @@ def test_halt_blocks_execution_and_pending_approvals(setup: tuple[World, Cocoon,
     assert c.gateway.submit(compress(str(logs))).reason == "halted_or_paused"
     rec = c.store.get(d.record_id)
     key = load_principal_key(c.home, PASSPHRASE)
-    a = sign_action_approval(key, c.cocoon_id, d.record_id, "logs.compress_old",
+    a = sign_action_approval(key, c.ribosome_id, d.record_id, "logs.compress_old",
                              rec.body["params_digest"], world.clock())
     assert c.gateway.approve(d.record_id, a).status == "rejected"
     assert not any(p.suffix == ".gz" for p in logs.iterdir())
@@ -202,7 +202,7 @@ def test_halt_blocks_execution_and_pending_approvals(setup: tuple[World, Cocoon,
 
 @pytest.mark.req("TRU-1")
 def test_incident_demotes_immediately_and_cap_lifts_after_ledger_ack(
-        setup: tuple[World, Cocoon, Path]) -> None:
+        setup: tuple[World, Ribosome, Path]) -> None:
     world, c, logs = setup
     world.promote_to(c, "logs.compress_old", 4)
     d = c.gateway.submit(compress(str(logs)))
@@ -210,7 +210,7 @@ def test_incident_demotes_immediately_and_cap_lifts_after_ledger_ack(
     assert c.gateway.flag_incident(d.record_id) == 3
     assert c.state.effective_rung("logs.compress_old") == 3
     c.sync()  # incident delivered; the ledger demotes 4 → 3 and issues new grants
-    assert world.plane.ledger.rung(c.cocoon_id, "logs.compress_old") == 3
+    assert world.plane.ledger.rung(c.ribosome_id, "logs.compress_old") == 3
     world.clock.advance(1)
     c.sync()
     assert c.state.caps() == {}
@@ -218,7 +218,7 @@ def test_incident_demotes_immediately_and_cap_lifts_after_ledger_ack(
 
 
 @pytest.mark.req("MEA-2")
-def test_proposal_decisions_need_reasons(setup: tuple[World, Cocoon, Path]) -> None:
+def test_proposal_decisions_need_reasons(setup: tuple[World, Ribosome, Path]) -> None:
     world, c, logs = setup
     world.promote_to(c, "logs.compress_old", 2)
     d = c.gateway.submit(compress(str(logs), mode="propose"))

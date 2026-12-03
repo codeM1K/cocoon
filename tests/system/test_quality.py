@@ -1,4 +1,4 @@
-"""Quality requirements of COC-QR-009 that need their own tests."""
+"""Quality requirements of RIB-QR-009 that need their own tests."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from cocoon.agent.intents import ActionRequest
-from cocoon.provenance import PV, Provenance
+from ribosome.agent.intents import ActionRequest
+from ribosome.provenance import PV, Provenance
 from tests.conftest import World, make_old_logs
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -51,7 +51,7 @@ def test_idle_memory_footprint(tmp_path: Path) -> None:
 
 @pytest.mark.req("QR-14")
 def test_platform_paths_exist() -> None:
-    from cocoon.keys import default_protector
+    from ribosome.keys import default_protector
 
     assert sys.platform in ("win32", "linux", "darwin")
     expected = "dpapi" if sys.platform == "win32" else "file"

@@ -13,4 +13,4 @@ asyncio TCP, SQLite and TOML.
 
 ## Consequences
 Memory safety comes from the language. Performance is adequate for a per-host agent. A later
-production gateway MAY be rewritten in Rust behind the same interfaces (COC-ICD-006).
+production gateway MAY be rewritten in Rust behind the same interfaces (RIB-ICD-006).

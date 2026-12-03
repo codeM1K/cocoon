@@ -7,7 +7,7 @@
   "output": "docs/diagrams/functional.html",
   "quality_profile": "showcase",
   "repository": {
-   "url": "https://github.com/codeM1K/cocoon.git",
+   "url": "https://github.com/codeM1K/ribosome.git",
    "provider": "github",
    "link_mode": "web",
    "revision": "31c21905c70cc89a3541e035337a6c6f67d4d290"
@@ -21,13 +21,13 @@
    "sublabel": "sync, then cycle",
    "sources": [
     {
-     "path": "src/cocoon/agent/runtime.py",
+     "path": "src/ribosome/agent/runtime.py",
      "line": 202,
      "end_line": 214,
      "label": "run_forever"
     },
     {
-     "path": "src/cocoon/agent/runtime.py",
+     "path": "src/ribosome/agent/runtime.py",
      "line": 388,
      "end_line": 429,
      "label": "cycle"
@@ -48,7 +48,7 @@
    "label": "Sight policy",
    "sources": [
     {
-     "path": "src/cocoon/agent/sight.py",
+     "path": "src/ribosome/agent/sight.py",
      "line": 82,
      "end_line": 164,
      "label": "SightPolicy"
@@ -69,13 +69,13 @@
    "label": "Sensors",
    "sources": [
     {
-     "path": "src/cocoon/agent/sensors.py",
+     "path": "src/ribosome/agent/sensors.py",
      "line": 218,
      "end_line": 347,
      "label": "git and log sensors"
     },
     {
-     "path": "src/cocoon/agent/sensors.py",
+     "path": "src/ribosome/agent/sensors.py",
      "line": 160,
      "end_line": 175,
      "label": "system sensor"
@@ -96,7 +96,7 @@
    "label": "Reader",
    "sources": [
     {
-     "path": "src/cocoon/agent/reader.py",
+     "path": "src/ribosome/agent/reader.py",
      "line": 122,
      "end_line": 184,
      "label": "Reader"
@@ -118,7 +118,7 @@
    "sublabel": "encrypted per record",
    "sources": [
     {
-     "path": "src/cocoon/agent/store.py",
+     "path": "src/ribosome/agent/store.py",
      "line": 48,
      "end_line": 200,
      "label": "LocalStore"
@@ -139,7 +139,7 @@
    "label": "Planner",
    "sources": [
     {
-     "path": "src/cocoon/agent/planner.py",
+     "path": "src/ribosome/agent/planner.py",
      "line": 81,
      "end_line": 253,
      "label": "Planner"
@@ -160,7 +160,7 @@
    "label": "Action gateway",
    "sources": [
     {
-     "path": "src/cocoon/agent/gateway.py",
+     "path": "src/ribosome/agent/gateway.py",
      "line": 49,
      "end_line": 297,
      "label": "ActionGateway"
@@ -181,7 +181,7 @@
    "label": "Authority state",
    "sources": [
     {
-     "path": "src/cocoon/agent/state.py",
+     "path": "src/ribosome/agent/state.py",
      "line": 30,
      "end_line": 331,
      "label": "AuthorityState"
@@ -203,7 +203,7 @@
    "sublabel": "hash-chained",
    "sources": [
     {
-     "path": "src/cocoon/agent/audit.py",
+     "path": "src/ribosome/agent/audit.py",
      "line": 70,
      "end_line": 156,
      "label": "AuditLog"
@@ -224,7 +224,7 @@
    "label": "Mirror",
    "sources": [
     {
-     "path": "src/cocoon/agent/mirror.py",
+     "path": "src/ribosome/agent/mirror.py",
      "line": 57,
      "end_line": 391,
      "label": "MirrorServer"
@@ -245,7 +245,7 @@
    "label": "Governance client",
    "sources": [
     {
-     "path": "src/cocoon/agent/govclient.py",
+     "path": "src/ribosome/agent/govclient.py",
      "line": 30,
      "end_line": 96,
      "label": "HttpTransport, GovClient"
@@ -266,7 +266,7 @@
    "label": "Hive node",
    "sources": [
     {
-     "path": "src/cocoon/hive/node.py",
+     "path": "src/ribosome/hive/node.py",
      "line": 53,
      "end_line": 363,
      "label": "HiveNode"
@@ -287,7 +287,7 @@
    "label": "Artifact store",
    "sources": [
     {
-     "path": "src/cocoon/hive/artifacts.py",
+     "path": "src/ribosome/hive/artifacts.py",
      "line": 18,
      "end_line": 93,
      "label": "ArtifactStore"
@@ -308,7 +308,7 @@
    "label": "Inference",
    "sources": [
     {
-     "path": "src/cocoon/hive/inference.py",
+     "path": "src/ribosome/hive/inference.py",
      "line": 65,
      "end_line": 139,
      "label": "service and provider"
@@ -330,7 +330,7 @@
    "label": "HTTPS API",
    "sources": [
     {
-     "path": "src/cocoon/governance/server.py",
+     "path": "src/ribosome/governance/server.py",
      "line": 362,
      "end_line": 438,
      "label": "handler and serve"
@@ -352,7 +352,7 @@
    "label": "Authority and CA",
    "sources": [
     {
-     "path": "src/cocoon/governance/authority.py",
+     "path": "src/ribosome/governance/authority.py",
      "line": 107,
      "end_line": 157,
      "label": "CertificateAuthority"
@@ -373,7 +373,7 @@
    "label": "Trust ledger",
    "sources": [
     {
-     "path": "src/cocoon/governance/ledger.py",
+     "path": "src/ribosome/governance/ledger.py",
      "line": 51,
      "end_line": 240,
      "label": "TrustLedger"
@@ -394,7 +394,7 @@
    "label": "Repository",
    "sources": [
     {
-     "path": "src/cocoon/governance/repository.py",
+     "path": "src/ribosome/governance/repository.py",
      "line": 215,
      "end_line": 405,
      "label": "Repository"
@@ -414,7 +414,7 @@
  "boundaries": [
   {
    "kind": "region",
-   "label": "cocoon.agent",
+   "label": "ribosome.agent",
    "wraps": [
     "runtime",
     "sight",
@@ -431,7 +431,7 @@
   },
   {
    "kind": "region",
-   "label": "cocoon.hive",
+   "label": "ribosome.hive",
    "wraps": [
     "hivenode",
     "artifacts",
@@ -440,7 +440,7 @@
   },
   {
    "kind": "region",
-   "label": "cocoon.governance",
+   "label": "ribosome.governance",
    "wraps": [
     "api",
     "ca",

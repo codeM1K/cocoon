@@ -9,8 +9,8 @@ from typing import Any
 
 import pytest
 
-from cocoon.cli import main
-from cocoon.models import OllamaProvider, OpenAICompatProvider, provider_from_config
+from ribosome.cli import main
+from ribosome.models import OllamaProvider, OpenAICompatProvider, provider_from_config
 
 
 @pytest.fixture
@@ -64,7 +64,7 @@ def test_model_providers_send_no_tools(fake_runtime: tuple[str, list[dict[str, A
 
 
 def test_ollama_reasoning_setting(fake_runtime: tuple[str, list[dict[str, Any]]]) -> None:
-    """COC-TR-013 TR-F7: gpt-oss ignores ``think: false``; ``"low"`` keeps its reasoning
+    """RIB-TR-013 TR-F7: gpt-oss ignores ``think: false``; ``"low"`` keeps its reasoning
     inside the reader's budget. Anything else is a configuration error, not a silent false."""
     url, seen = fake_runtime
     for value in (True, "low", "medium", "high"):
@@ -79,7 +79,7 @@ def test_ollama_reasoning_setting(fake_runtime: tuple[str, list[dict[str, Any]]]
 @pytest.mark.req("GOV-1")
 def test_offline_m_of_n_signing_through_the_cli(tmp_path: Path,
                                                monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("COCOON_PASSPHRASE", "key holder passphrase")
+    monkeypatch.setenv("RIBOSOME_PASSPHRASE", "key holder passphrase")
     k = {n: str(tmp_path / f"{n}.key") for n in ("g1", "g2", "g3", "halt", "ca", "ledger")}
     for path in k.values():
         assert main(["gov", "keygen", "--out", path]) == 0
@@ -97,11 +97,11 @@ def test_offline_m_of_n_signing_through_the_cli(tmp_path: Path,
                  "--out", str(s2)]) == 0
     assert main(["gov", "combine", "--in", str(s1), str(s2), "--out", str(both)]) == 0
 
-    from cocoon.clock import system_clock
-    from cocoon.errors import VerificationError
-    from cocoon.schemas.common import SignedObject
-    from cocoon.schemas.governance import TrustAnchor
-    from cocoon.signing import Verifier
+    from ribosome.clock import system_clock
+    from ribosome.errors import VerificationError
+    from ribosome.schemas.common import SignedObject
+    from ribosome.schemas.governance import TrustAnchor
+    from ribosome.signing import Verifier
 
     v = Verifier(TrustAnchor.model_validate_json(anchor.read_text(encoding="utf-8")))
     load = lambda p: SignedObject.parse(json.loads(p.read_text(encoding="utf-8")))  # noqa: E731

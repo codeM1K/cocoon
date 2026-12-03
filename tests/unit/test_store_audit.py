@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from cocoon.agent.audit import AuditLog
-from cocoon.agent.store import LocalStore
-from cocoon.clock import DAY, ManualClock
-from cocoon.errors import StoreError, VerificationError
+from ribosome.agent.audit import AuditLog
+from ribosome.agent.store import LocalStore
+from ribosome.clock import DAY, ManualClock
+from ribosome.errors import StoreError, VerificationError
 
 
 @pytest.fixture
@@ -102,7 +102,7 @@ _APPENDER = """
 import sys
 sys.path.insert(0, sys.argv[3])
 from pathlib import Path
-from cocoon.agent.audit import AuditLog
+from ribosome.agent.audit import AuditLog
 log = AuditLog(Path(sys.argv[1]))
 for i in range(int(sys.argv[2])):
     log.append("observed", fact_id=f"f{i}", tier="S1")
@@ -111,7 +111,7 @@ for i in range(int(sys.argv[2])):
 
 @pytest.mark.req("AUD-1", "AUD-2")
 def test_audit_chain_survives_concurrent_writers(tmp_path: Path) -> None:
-    # TR-V2: a principal command run while the cocoon was running forked the chain, because
+    # TR-V2: a principal command run while the ribosome was running forked the chain, because
     # each process continued from the sequence number and hash it held in memory
     import subprocess
     import sys

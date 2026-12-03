@@ -7,7 +7,7 @@
   "output": "docs/diagrams/context.html",
   "quality_profile": "showcase",
   "repository": {
-   "url": "https://github.com/codeM1K/cocoon.git",
+   "url": "https://github.com/codeM1K/ribosome.git",
    "provider": "github",
    "link_mode": "web",
    "revision": "31c21905c70cc89a3541e035337a6c6f67d4d290"
@@ -41,7 +41,7 @@
    "label": "Governance plane",
    "sources": [
     {
-     "path": "src/cocoon/governance/server.py",
+     "path": "src/ribosome/governance/server.py",
      "line": 43,
      "end_line": 348,
      "label": "GovernancePlane"
@@ -49,26 +49,26 @@
    ]
   },
   {
-   "id": "cocoon",
+   "id": "ribosome",
    "type": "backend",
-   "label": "Cocoon",
+   "label": "Ribosome",
    "sublabel": "one per host",
    "sources": [
     {
-     "path": "src/cocoon/agent/runtime.py",
+     "path": "src/ribosome/agent/runtime.py",
      "line": 106,
      "end_line": 501,
-     "label": "Cocoon"
+     "label": "Ribosome"
     }
    ]
   },
   {
    "id": "peer",
    "type": "backend",
-   "label": "Peer cocoon",
+   "label": "Peer ribosome",
    "sources": [
     {
-     "path": "src/cocoon/hive/node.py",
+     "path": "src/ribosome/hive/node.py",
      "line": 53,
      "end_line": 363,
      "label": "HiveNode"
@@ -81,7 +81,7 @@
    "label": "Compute host",
    "sources": [
     {
-     "path": "src/cocoon/hive/inference.py",
+     "path": "src/ribosome/hive/inference.py",
      "line": 65,
      "end_line": 123,
      "label": "InferenceService"
@@ -137,21 +137,21 @@
    "label": "target model"
   },
   {
-   "id": "cocoon-gov",
-   "from": "cocoon",
+   "id": "ribosome-gov",
+   "from": "ribosome",
    "to": "gov",
    "label": "IF-3 governance API",
    "variant": "security"
   },
   {
-   "id": "cocoon-peer",
-   "from": "cocoon",
+   "id": "ribosome-peer",
+   "from": "ribosome",
    "to": "peer",
    "label": "IF-2 hive"
   },
   {
-   "id": "cocoon-compute",
-   "from": "cocoon",
+   "id": "ribosome-compute",
+   "from": "ribosome",
    "to": "computehost",
    "label": "IF-2 encrypted inference",
    "variant": "emphasis"
@@ -159,12 +159,12 @@
   {
    "id": "principal-mirror",
    "from": "principal",
-   "to": "cocoon",
+   "to": "ribosome",
    "label": "IF-4 Mirror"
   },
   {
-   "id": "cocoon-model",
-   "from": "cocoon",
+   "id": "ribosome-model",
+   "from": "ribosome",
    "to": "localmodel",
    "label": "IF-6"
   },
@@ -175,8 +175,8 @@
    "label": "IF-6"
   },
   {
-   "id": "cocoon-soc",
-   "from": "cocoon",
+   "id": "ribosome-soc",
+   "from": "ribosome",
    "to": "soc",
    "label": "declaration, audit export"
   },

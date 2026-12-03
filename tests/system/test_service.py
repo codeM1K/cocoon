@@ -1,5 +1,5 @@
-"""Running a cocoon as a service (COC-TR-015): the Mirror sign-in link stays private, SIGTERM
-stops the cocoon cleanly, and the CLI reports refusals without a traceback."""
+"""Running a ribosome as a service (RIB-TR-015): the Mirror sign-in link stays private, SIGTERM
+stops the ribosome cleanly, and the CLI reports refusals without a traceback."""
 
 from __future__ import annotations
 
@@ -14,9 +14,9 @@ from pathlib import Path
 
 import pytest
 
-from cocoon.agent.audit import AuditLog
-from cocoon.agent.runtime import Cocoon
-from cocoon.cli import announce_mirror, main
+from ribosome.agent.audit import AuditLog
+from ribosome.agent.runtime import Ribosome
+from ribosome.cli import announce_mirror, main
 from tests.conftest import PASSPHRASE, World
 
 SRC = str(Path(__file__).resolve().parents[2] / "src")
@@ -56,14 +56,14 @@ def test_run_as_a_service_keeps_the_link_private_and_stops_on_sigterm(world: Wor
                    encoding="utf-8")
     login = c.home / "mirror-login.url"
     proc = subprocess.Popen(
-        [sys.executable, "-m", "cocoon.cli", "run", "--home", str(c.home)],
+        [sys.executable, "-m", "ribosome.cli", "run", "--home", str(c.home)],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
         env={**os.environ, "PYTHONPATH": SRC, "PYTHONUNBUFFERED": "1"})
     try:
         deadline = time.monotonic() + 60
         while not login.exists() and proc.poll() is None and time.monotonic() < deadline:
             time.sleep(0.05)
-        assert login.exists(), "the cocoon did not start its Mirror"
+        assert login.exists(), "the ribosome did not start its Mirror"
         proc.send_signal(signal.SIGTERM)
         out, err = proc.communicate(timeout=60)
     finally:
@@ -83,9 +83,9 @@ def test_an_operator_can_resume_a_halt_from_the_cli(world: World, tmp_path: Path
     # TR-V7: the CLI could write and sign a halt order but not write a resume order
     import json
 
-    from cocoon.governance.authority import make_halt, sign_halt
-    from cocoon.schemas.governance import HaltScope
-    from cocoon.signing import sign_object
+    from ribosome.governance.authority import make_halt, sign_halt
+    from ribosome.schemas.governance import HaltScope
+    from ribosome.signing import sign_object
 
     world.clock.t = int(time.time())  # the CLI dates the order with the system clock
     c = world.enrol("srv1")
@@ -108,13 +108,13 @@ def test_an_operator_can_resume_a_halt_from_the_cli(world: World, tmp_path: Path
 def test_cli_reports_a_refusal_without_a_traceback(
         world: World, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     # TR-V6: an ineligible promotion printed a Python traceback
-    import cocoon.cli as cli
+    import ribosome.cli as cli
 
     c = world.enrol("srv1")
     c.store.close()
-    monkeypatch.setattr(cli, "_cocoon", lambda home: Cocoon(
+    monkeypatch.setattr(cli, "_ribosome", lambda home: Ribosome(
         Path(home), clock=world.clock, transport=world.transport, check_host_busy=False))
-    monkeypatch.setenv("COCOON_PASSPHRASE", PASSPHRASE)
+    monkeypatch.setenv("RIBOSOME_PASSPHRASE", PASSPHRASE)
     rc = main(["principal", "promote", "--home", str(c.home), "--class", "logs.compress_old",
                "--rung", "3"])
     err = capsys.readouterr().err

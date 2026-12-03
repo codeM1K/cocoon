@@ -1,4 +1,4 @@
-"""End-to-end pilot scenarios (COC-CON-001 §8; COC-VVP-010 §8).
+"""End-to-end pilot scenarios (RIB-CON-001 §8; RIB-VVP-010 §8).
 
 Phase 3 (the hive) is exercised over real sockets in tests/integration/test_hive.py.
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from cocoon.clock import DAY
+from ribosome.clock import DAY
 from tests.conftest import FakeProbe, World, make_old_logs
 
 
@@ -70,7 +70,7 @@ def test_phase1_workstation_proposals(world: World) -> None:
     c.gateway.decide_proposal(proposals[0].id, True)
     c.gateway.decide_proposal(proposals[1].id, False, "not_now")
     assert c.sync()
-    led = world.plane.store.query("SELECT type FROM events WHERE cocoon_id = ?", (c.cocoon_id,))
+    led = world.plane.store.query("SELECT type FROM events WHERE ribosome_id = ?", (c.ribosome_id,))
     assert sorted(t for (t,) in led) == ["proposal_accepted", "proposal_rejected"]
     events = [e["event"] for e in c.audit.entries()]
     assert "observed" in events and "proposal_created" in events and "proposal_decided" in events
@@ -98,7 +98,7 @@ def test_phase2_discovery_against_hand_built_model(world: World) -> None:
         "relationships": [], "roles": []})
     gaps = world.plane.repo.gaps()
     covered = len(gaps.included) / len(hand_built)
-    assert covered >= 0.8  # COC-VVP-010 §8 phase 2 criterion
+    assert covered >= 0.8  # RIB-VVP-010 §8 phase 2 criterion
     assert "Serving" in world.plane.repo.baseline().to_xml()
 
 
@@ -129,9 +129,9 @@ def test_phase4_first_graduation_earned_in_the_loop(world: World) -> None:
                 [rec] = [r for r in c.store.records("proposal") if r.body["status"] == "open"]
                 c.gateway.decide_proposal(rec.id, True)
         c.sync()
-        if led.eligibility(c.cocoon_id, "logs.compress_old").eligible:
+        if led.eligibility(c.ribosome_id, "logs.compress_old").eligible:
             break
-    assert led.eligibility(c.cocoon_id, "logs.compress_old").eligible
+    assert led.eligibility(c.ribosome_id, "logs.compress_old").eligible
     world.promote(c, "logs.compress_old", 3)
     # rung 3: every action needs the principal's signed approval
     for _ in range(60):
@@ -141,9 +141,9 @@ def test_phase4_first_graduation_earned_in_the_loop(world: World) -> None:
                          if r.body["status"] == "pending_approval"]
                 assert world.approve(c, rec.id).status == "executed"
         c.sync()
-        if led.eligibility(c.cocoon_id, "logs.compress_old").eligible:
+        if led.eligibility(c.ribosome_id, "logs.compress_old").eligible:
             break
-    assert led.eligibility(c.cocoon_id, "logs.compress_old").eligible
+    assert led.eligibility(c.ribosome_id, "logs.compress_old").eligible
     world.promote(c, "logs.compress_old", 4)
     assert c.stage() == "GRADUATE"
     # rung 4: acts alone inside the envelope, notifies, can be undone
@@ -157,9 +157,9 @@ def test_phase4_first_graduation_earned_in_the_loop(world: World) -> None:
     assert c.state.effective_rung("logs.compress_old") == 3  # immediate (TRU-1)
     assert c.stage() == "EMERGED"
     c.sync()
-    assert led.rung(c.cocoon_id, "logs.compress_old") == 3
+    assert led.rung(c.ribosome_id, "logs.compress_old") == 3
     # every executed action is in the hash-chained audit log
-    from cocoon.agent.audit import AuditLog
+    from ribosome.agent.audit import AuditLog
 
     AuditLog.verify(c.home / "audit.jsonl")
     executed = [r.id for r in c.store.records("action") if r.body["status"] in

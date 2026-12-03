@@ -7,7 +7,7 @@
   "output": "docs/diagrams/docs-map.html",
   "quality_profile": "showcase",
   "repository": {
-   "url": "https://github.com/codeM1K/cocoon.git",
+   "url": "https://github.com/codeM1K/ribosome.git",
    "provider": "github",
    "link_mode": "web",
    "revision": "31c21905c70cc89a3541e035337a6c6f67d4d290"
@@ -20,7 +20,7 @@
   {
    "id": "map",
    "label": "Documentation map",
-   "sublabel": "COC-DOC-000",
+   "sublabel": "RIB-DOC-000",
    "sources": [
     {
      "path": "docs/README.md"
@@ -31,7 +31,7 @@
    "id": "con",
    "parent": "map",
    "label": "Concept baseline",
-   "sublabel": "COC-CON-001",
+   "sublabel": "RIB-CON-001",
    "sources": [
     {
      "path": "docs/00-concept-baseline.md"
@@ -42,7 +42,7 @@
    "id": "ops",
    "parent": "con",
    "label": "Operational concept",
-   "sublabel": "COC-OPS-002",
+   "sublabel": "RIB-OPS-002",
    "sources": [
     {
      "path": "docs/01-opscon.md"
@@ -53,7 +53,7 @@
    "id": "str",
    "parent": "ops",
    "label": "Stakeholder requirements",
-   "sublabel": "COC-STR-003",
+   "sublabel": "RIB-STR-003",
    "sources": [
     {
      "path": "docs/02-strs.md"
@@ -64,7 +64,7 @@
    "id": "srs",
    "parent": "str",
    "label": "Software requirements",
-   "sublabel": "COC-SRS-004",
+   "sublabel": "RIB-SRS-004",
    "sources": [
     {
      "path": "docs/03-srs.md"
@@ -75,7 +75,7 @@
    "id": "ad",
    "parent": "srs",
    "label": "Architecture description",
-   "sublabel": "COC-AD-005",
+   "sublabel": "RIB-AD-005",
    "sources": [
     {
      "path": "docs/04-architecture-description.md"
@@ -86,7 +86,7 @@
    "id": "icd",
    "parent": "ad",
    "label": "Interface control",
-   "sublabel": "COC-ICD-006",
+   "sublabel": "RIB-ICD-006",
    "sources": [
     {
      "path": "docs/05-interface-control.md"
@@ -108,7 +108,7 @@
    "id": "sec",
    "parent": "srs",
    "label": "Security and privacy",
-   "sublabel": "COC-SEC-007",
+   "sublabel": "RIB-SEC-007",
    "sources": [
     {
      "path": "docs/06-security-privacy.md"
@@ -119,7 +119,7 @@
    "id": "air",
    "parent": "srs",
    "label": "AI risk and impact",
-   "sublabel": "COC-AIR-008",
+   "sublabel": "RIB-AIR-008",
    "sources": [
     {
      "path": "docs/07-ai-risk-impact.md"
@@ -130,7 +130,7 @@
    "id": "qr",
    "parent": "srs",
    "label": "Quality requirements",
-   "sublabel": "COC-QR-009",
+   "sublabel": "RIB-QR-009",
    "sources": [
     {
      "path": "docs/08-quality-requirements.md"
@@ -141,7 +141,7 @@
    "id": "vvp",
    "parent": "srs",
    "label": "V&V plan and results",
-   "sublabel": "COC-VVP-010",
+   "sublabel": "RIB-VVP-010",
    "sources": [
     {
      "path": "docs/09-verification-plan.md"
@@ -152,7 +152,7 @@
    "id": "rtm",
    "parent": "vvp",
    "label": "Traceability matrix",
-   "sublabel": "COC-RTM-012, generated",
+   "sublabel": "RIB-RTM-012, generated",
    "sources": [
     {
      "path": "docs/11-traceability-matrix.md"
@@ -163,7 +163,7 @@
    "id": "tr013",
    "parent": "vvp",
    "label": "Reader model evaluation",
-   "sublabel": "COC-TR-013",
+   "sublabel": "RIB-TR-013",
    "sources": [
     {
      "path": "docs/12-reader-model-evaluation.md"
@@ -174,7 +174,7 @@
    "id": "tr014",
    "parent": "vvp",
    "label": "Linux verification",
-   "sublabel": "COC-TR-014",
+   "sublabel": "RIB-TR-014",
    "sources": [
     {
      "path": "docs/13-linux-verification.md"
@@ -185,7 +185,7 @@
    "id": "tr015",
    "parent": "vvp",
    "label": "Service deployment",
-   "sublabel": "COC-TR-015",
+   "sublabel": "RIB-TR-015",
    "sources": [
     {
      "path": "docs/14-service-deployment.md"
@@ -196,7 +196,7 @@
    "id": "tr016",
    "parent": "vvp",
    "label": "Multi-host pilot",
-   "sublabel": "COC-TR-016",
+   "sublabel": "RIB-TR-016",
    "sources": [
     {
      "path": "docs/15-multi-host-pilot.md"
@@ -207,7 +207,7 @@
    "id": "lcm",
    "parent": "map",
    "label": "Life cycle and configuration",
-   "sublabel": "COC-LCM-011",
+   "sublabel": "RIB-LCM-011",
    "sources": [
     {
      "path": "docs/10-lifecycle-cm.md"
@@ -218,7 +218,7 @@
    "id": "glo",
    "parent": "map",
    "label": "Glossary",
-   "sublabel": "COC-GLO-017",
+   "sublabel": "RIB-GLO-017",
    "sources": [
     {
      "path": "docs/glossary.md"

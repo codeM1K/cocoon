@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Multi-host pilot topology (COC-TR-016)",
+    "title": "Multi-host pilot topology (RIB-TR-016)",
     "locale": "en",
     "output": "docs/diagrams/pilot-topology.html",
     "quality_profile": "showcase"
@@ -10,8 +10,8 @@
   "layout": { "mode": "auto" },
   "components": [
     { "id": "gov", "type": "backend", "label": "Governance plane", "sublabel": "HTTPS :8740, pinned certificate" },
-    { "id": "reader", "type": "backend", "label": "Cocoon: server", "sublabel": "reader via the hive" },
-    { "id": "compute", "type": "backend", "label": "Compute cocoon", "sublabel": "clearance S2, hive :8741" },
+    { "id": "reader", "type": "backend", "label": "Ribosome: server", "sublabel": "reader via the hive" },
+    { "id": "compute", "type": "backend", "label": "Compute ribosome", "sublabel": "clearance S2, hive :8741" },
     { "id": "ollama", "type": "external", "label": "Ollama", "sublabel": "gemma4:31b on 127.0.0.1" },
     { "id": "others", "type": "external", "label": "Other LAN hosts", "sublabel": "blocked by the VM firewall" }
   ],

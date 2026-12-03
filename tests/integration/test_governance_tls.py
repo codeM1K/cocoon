@@ -1,4 +1,4 @@
-"""The governance API over TLS between hosts (COC-TR-016): a pinned self-signed certificate."""
+"""The governance API over TLS between hosts (RIB-TR-016): a pinned self-signed certificate."""
 
 from __future__ import annotations
 
@@ -10,11 +10,11 @@ from pathlib import Path
 import pytest
 from cryptography import x509
 
-from cocoon.agent.govclient import HttpTransport
-from cocoon.agent.runtime import GOV_CA_FILE, Cocoon
-from cocoon.cli import main
-from cocoon.governance.server import serve
-from cocoon.governance.tls import make_self_signed, server_context
+from ribosome.agent.govclient import HttpTransport
+from ribosome.agent.runtime import GOV_CA_FILE, Ribosome
+from ribosome.cli import main
+from ribosome.governance.server import serve
+from ribosome.governance.tls import make_self_signed, server_context
 from tests.conftest import OPERATOR_TOKEN, PASSPHRASE, FakeProbe, World
 
 
@@ -63,7 +63,7 @@ def test_certificate_must_name_the_address_used(world: World) -> None:
 
 
 @pytest.mark.req("GOV-10", "GOV-13")
-def test_a_cocoon_enrolled_over_tls_keeps_the_pin(tls_world: tuple[World, str, Path]) -> None:
+def test_a_ribosome_enrolled_over_tls_keeps_the_pin(tls_world: tuple[World, str, Path]) -> None:
     world, url, cert = tls_world
     t = HttpTransport(url, ca_file=str(cert))
     status, out = t("POST", "/v1/operator/enrol_token", {
@@ -72,12 +72,12 @@ def test_a_cocoon_enrolled_over_tls_keeps_the_pin(tls_world: tuple[World, str, P
         "serves_inference": True}, {"Authorization": f"Bearer {OPERATOR_TOKEN}"})
     assert status == 200
     home = world.tmp / "gpu9"
-    Cocoon.enrol(home, t, token=str(out["token"]), host_id="gpu9", anchor=world.anchor,
+    Ribosome.enrol(home, t, token=str(out["token"]), host_id="gpu9", anchor=world.anchor,
                  principal_passphrase=PASSPHRASE, governance_url=url, clock=world.clock,
                  governance_ca=cert.read_bytes())
     assert (home / GOV_CA_FILE).read_bytes() == cert.read_bytes()
     assert f'ca_file = "{GOV_CA_FILE}"' in (home / "config.toml").read_text(encoding="utf-8")
-    c = Cocoon(home, clock=world.clock, probe=FakeProbe(hostname="gpu9"), check_host_busy=False)
+    c = Ribosome(home, clock=world.clock, probe=FakeProbe(hostname="gpu9"), check_host_busy=False)
     try:
         assert c.sync() and c.connected  # every later request uses the pinned certificate
     finally:

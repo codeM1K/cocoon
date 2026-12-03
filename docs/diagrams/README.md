@@ -2,22 +2,22 @@
 
 Every diagram in this repository is made with **[Archify](https://github.com/tt-a1i/archify)**,
 and only with Archify: no Mermaid, no hand-drawn SVG. Each diagram is kept as its source
-(`<name>.json`), its interactive viewer (`<name>.html`, published on [GitHub Pages](https://codem1k.github.io/cocoon/docs/diagrams/how-it-works.html)) and static light and
+(`<name>.json`), its interactive viewer (`<name>.html`, published on [GitHub Pages](https://codem1k.github.io/ribosome/docs/diagrams/how-it-works.html)) and static light and
 dark images (`<name>-light.svg`, `<name>-dark.svg`) that the Markdown documents embed.
 
 | Diagram | Archify type | Used in | Evidence |
 | --- | --- | --- | --- |
-| [how-it-works](https://codem1k.github.io/cocoon/docs/diagrams/how-it-works.html) | architecture | [README](../../README.md#-how-it-works) | 19 source ranges |
-| [lifecycle](https://codem1k.github.io/cocoon/docs/diagrams/lifecycle.html) | lifecycle | [README](../../README.md#lifecycle), [AD-005 §5.7](../04-architecture-description.md) | 13 source ranges |
-| [deployment](https://codem1k.github.io/cocoon/docs/diagrams/deployment.html) | architecture | [README](../../README.md#-run-it-for-real), [AD-005 §5.3](../04-architecture-description.md) | 9 source ranges |
-| [context](https://codem1k.github.io/cocoon/docs/diagrams/context.html) | architecture | [AD-005 §4](../04-architecture-description.md) | 4 source ranges |
-| [functional](https://codem1k.github.io/cocoon/docs/diagrams/functional.html) | architecture | [AD-005 §5.1](../04-architecture-description.md) | 20 source ranges |
-| [docs-map](https://codem1k.github.io/cocoon/docs/diagrams/docs-map.html) | tree | [Documentation map](../README.md) | every document |
-| [pilot-topology](https://codem1k.github.io/cocoon/docs/diagrams/pilot-topology.html) | architecture | [COC-TR-016](../15-multi-host-pilot.md) | deployment record |
-| [concept-loop](https://codem1k.github.io/cocoon/docs/diagrams/concept-loop.html) | workflow | [Concept baseline §3](../00-concept-baseline.md) | conceptual |
-| [concept-architecture](https://codem1k.github.io/cocoon/docs/diagrams/concept-architecture.html) | architecture | [Concept baseline §4](../00-concept-baseline.md) | conceptual |
-| [concept-cocoon](https://codem1k.github.io/cocoon/docs/diagrams/concept-cocoon.html) | architecture | [Concept baseline §5](../00-concept-baseline.md) | conceptual |
-| [concept-trust](https://codem1k.github.io/cocoon/docs/diagrams/concept-trust.html) | lifecycle | [Concept baseline §7](../00-concept-baseline.md) | conceptual |
+| [how-it-works](https://codem1k.github.io/ribosome/docs/diagrams/how-it-works.html) | architecture | [README](../../README.md#-how-it-works) | 19 source ranges |
+| [lifecycle](https://codem1k.github.io/ribosome/docs/diagrams/lifecycle.html) | lifecycle | [README](../../README.md#lifecycle), [AD-005 §5.7](../04-architecture-description.md) | 13 source ranges |
+| [deployment](https://codem1k.github.io/ribosome/docs/diagrams/deployment.html) | architecture | [README](../../README.md#-run-it-for-real), [AD-005 §5.3](../04-architecture-description.md) | 9 source ranges |
+| [context](https://codem1k.github.io/ribosome/docs/diagrams/context.html) | architecture | [AD-005 §4](../04-architecture-description.md) | 4 source ranges |
+| [functional](https://codem1k.github.io/ribosome/docs/diagrams/functional.html) | architecture | [AD-005 §5.1](../04-architecture-description.md) | 20 source ranges |
+| [docs-map](https://codem1k.github.io/ribosome/docs/diagrams/docs-map.html) | tree | [Documentation map](../README.md) | every document |
+| [pilot-topology](https://codem1k.github.io/ribosome/docs/diagrams/pilot-topology.html) | architecture | [RIB-TR-016](../15-multi-host-pilot.md) | deployment record |
+| [concept-loop](https://codem1k.github.io/ribosome/docs/diagrams/concept-loop.html) | workflow | [Concept baseline §3](../00-concept-baseline.md) | conceptual |
+| [concept-architecture](https://codem1k.github.io/ribosome/docs/diagrams/concept-architecture.html) | architecture | [Concept baseline §4](../00-concept-baseline.md) | conceptual |
+| [concept-ribosome](https://codem1k.github.io/ribosome/docs/diagrams/concept-ribosome.html) | architecture | [Concept baseline §5](../00-concept-baseline.md) | conceptual |
+| [concept-trust](https://codem1k.github.io/ribosome/docs/diagrams/concept-trust.html) | lifecycle | [Concept baseline §7](../00-concept-baseline.md) | conceptual |
 
 Diagrams with evidence pin a commit in `meta.repository`; each component links to the source
 lines that support it, and Archify verifies those lines against that commit.

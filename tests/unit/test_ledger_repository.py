@@ -4,13 +4,13 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from cocoon.agent.principal import load_principal_key, sign_promotion
-from cocoon.clock import DAY
-from cocoon.crypto import SigningKey
-from cocoon.errors import PolicyError, VerificationError
-from cocoon.governance.ledger import brier_permille
-from cocoon.governance.repository import ARCHIMATE_NS, ELEMENT_LAYERS, RELATIONSHIP_TYPES
-from cocoon.schemas.facts import UsageContribution
+from ribosome.agent.principal import load_principal_key, sign_promotion
+from ribosome.clock import DAY
+from ribosome.crypto import SigningKey
+from ribosome.errors import PolicyError, VerificationError
+from ribosome.governance.ledger import brier_permille
+from ribosome.governance.repository import ARCHIMATE_NS, ELEMENT_LAYERS, RELATIONSHIP_TYPES
+from ribosome.schemas.facts import UsageContribution
 from tests.conftest import PASSPHRASE, FakeProbe, World
 
 
@@ -25,18 +25,18 @@ def test_brier_score() -> None:
 def test_promotion_needs_registered_principal_signature(world: World) -> None:
     c = world.enrol("srv1")
     stranger = SigningKey.generate()
-    bad = sign_promotion(stranger, c.cocoon_id, "report.note", 1, world.clock())
+    bad = sign_promotion(stranger, c.ribosome_id, "report.note", 1, world.clock())
     with pytest.raises(VerificationError):
         c.gov.request("promote", {"approval": bad.to_json()})
     key = load_principal_key(c.home, PASSPHRASE)
     other = world.enrol("srv2")
-    wrong_cocoon = sign_promotion(key, other.cocoon_id, "report.note", 1, world.clock())
+    wrong_ribosome = sign_promotion(key, other.ribosome_id, "report.note", 1, world.clock())
     with pytest.raises(VerificationError):
-        c.gov.request("promote", {"approval": wrong_cocoon.to_json()})
-    good = sign_promotion(key, c.cocoon_id, "report.note", 1, world.clock())
+        c.gov.request("promote", {"approval": wrong_ribosome.to_json()})
+    good = sign_promotion(key, c.ribosome_id, "report.note", 1, world.clock())
     c.gov.request("promote", {"approval": good.to_json()})
     world.add_evidence(c, "report.note", "incident", 1)  # back to rung 0
-    assert world.plane.ledger.rung(c.cocoon_id, "report.note") == 0
+    assert world.plane.ledger.rung(c.ribosome_id, "report.note") == 0
     with pytest.raises(VerificationError, match="already used"):  # single use
         c.gov.request("promote", {"approval": good.to_json()})
 
@@ -45,18 +45,18 @@ def test_promotion_needs_registered_principal_signature(world: World) -> None:
 def test_promotion_one_rung_at_a_time_within_ceiling(world: World) -> None:
     c = world.enrol("srv1")
     key = load_principal_key(c.home, PASSPHRASE)
-    skip = sign_promotion(key, c.cocoon_id, "propose.automation", 2, world.clock())
+    skip = sign_promotion(key, c.ribosome_id, "propose.automation", 2, world.clock())
     with pytest.raises(PolicyError):
         c.gov.request("promote", {"approval": skip.to_json()})
     world.promote(c, "report.note", 1)
-    over = sign_promotion(key, c.cocoon_id, "report.note", 2, world.clock())
+    over = sign_promotion(key, c.ribosome_id, "report.note", 2, world.clock())
     with pytest.raises(PolicyError):  # report.note ceiling is rung 1
         c.gov.request("promote", {"approval": over.to_json()})
 
 
 @pytest.mark.req("GOV-11", "ACT-2")
 def test_irreversible_class_never_reaches_rung_four(world: World) -> None:
-    from cocoon.governance.defaults import DEFAULT_ACTION_CLASSES
+    from ribosome.governance.defaults import DEFAULT_ACTION_CLASSES
 
     irreversible = {"name": "service.restart", "kind": "act", "max_rung": 3, "reversible": False,
                     "undo_window_s": 0, "params": {"unit": {"type": "str",
@@ -65,7 +65,7 @@ def test_irreversible_class_never_reaches_rung_four(world: World) -> None:
     c = world.enrol("srv1")
     world.promote_to(c, "service.restart", 3)
     world.add_evidence(c, "service.restart", "action_succeeded", 50)
-    e = world.plane.ledger.eligibility(c.cocoon_id, "service.restart")
+    e = world.plane.ledger.eligibility(c.ribosome_id, "service.restart")
     assert not e.eligible and any("ceiling" in r or "irreversible" in r for r in e.reasons)
     with pytest.raises(ValueError):  # the Genome schema itself refuses an irreversible rung 4
         world.publish_genome(action_classes=[*DEFAULT_ACTION_CLASSES,
@@ -80,21 +80,21 @@ def test_eligibility_formula(world: World) -> None:
     led = world.plane.ledger
     g = world.genome()
     world.add_evidence(c, "logs.compress_old", "proposal_accepted", g.promotion.n_min - 1)
-    assert not led.eligibility(c.cocoon_id, "logs.compress_old").eligible  # n too small
+    assert not led.eligibility(c.ribosome_id, "logs.compress_old").eligible  # n too small
     world.add_evidence(c, "logs.compress_old", "proposal_rejected", 5, confidence=900)
-    e = led.eligibility(c.cocoon_id, "logs.compress_old")
+    e = led.eligibility(c.ribosome_id, "logs.compress_old")
     assert not e.eligible and any("acceptance" in r for r in e.reasons)
     world.add_evidence(c, "logs.compress_old", "proposal_accepted", 30)
-    e = led.eligibility(c.cocoon_id, "logs.compress_old")
+    e = led.eligibility(c.ribosome_id, "logs.compress_old")
     assert e.eligible, e.reasons
     world.add_evidence(c, "logs.compress_old", "incident", 1)
-    assert led.rung(c.cocoon_id, "logs.compress_old") == 1  # incident demotes in the ledger
+    assert led.rung(c.ribosome_id, "logs.compress_old") == 1  # incident demotes in the ledger
     world.promote(c, "logs.compress_old", 2)
-    assert not led.eligibility(c.cocoon_id, "logs.compress_old").eligible  # incident in window
+    assert not led.eligibility(c.ribosome_id, "logs.compress_old").eligible  # incident in window
     world.clock.advance(31 * DAY)  # incident and old evidence leave the window
     world.publish_genome()  # the first Genome has expired by now
     world.add_evidence(c, "logs.compress_old", "proposal_accepted", g.promotion.n_min)
-    assert led.eligibility(c.cocoon_id, "logs.compress_old").eligible
+    assert led.eligibility(c.ribosome_id, "logs.compress_old").eligible
 
 
 @pytest.mark.req("TRU-2", "TRU-6")
@@ -104,7 +104,7 @@ def test_poor_calibration_blocks_promotion(world: World) -> None:
     world.promote(c, "logs.compress_old", 2)
     # always right, but claims 10% confidence: Brier = 0.81
     world.add_evidence(c, "logs.compress_old", "proposal_accepted", 20, confidence=100)
-    e = world.plane.ledger.eligibility(c.cocoon_id, "logs.compress_old")
+    e = world.plane.ledger.eligibility(c.ribosome_id, "logs.compress_old")
     assert not e.eligible and any("Brier" in r for r in e.reasons)
 
 
@@ -114,7 +114,7 @@ def test_trust_decays_without_evidence(world: World) -> None:
     world.promote(c, "report.note", 1)
     led = world.plane.ledger
     def granted(name: str) -> int:
-        return next(int(g.body["rung"]) for g in led.grants(c.cocoon_id)
+        return next(int(g.body["rung"]) for g in led.grants(c.ribosome_id)
                     if g.body["action_class"] == name)
 
     world.clock.advance(29 * DAY)
@@ -122,7 +122,7 @@ def test_trust_decays_without_evidence(world: World) -> None:
     world.clock.advance(2 * DAY)
     world.publish_genome()  # keep a valid Genome
     assert granted("report.note") == 0
-    assert led.rung(c.cocoon_id, "report.note") == 0
+    assert led.rung(c.ribosome_id, "report.note") == 0
 
 
 # --------------------------------------------------------------------------- repository
@@ -136,10 +136,10 @@ def test_facts_only_about_own_host(world: World) -> None:
     c.sync()
     kinds = {r[0] for r in world.plane.store.query("SELECT kind FROM facts")}
     assert kinds <= {"node", "service", "listen", "flow"} and "node" in kinds
-    from cocoon.schemas.facts import Fact
-    from cocoon.signing import sign_object
+    from ribosome.schemas.facts import Fact
+    from ribosome.signing import sign_object
 
-    body = Fact.model_validate({"fact_id": "a" * 64, "writer": c.cocoon_id,
+    body = Fact.model_validate({"fact_id": "a" * 64, "writer": c.ribosome_id,
                                 "subject_host": "srv-other", "kind": "node", "observed_at": 1,
                                 "data": FakeProbe().node()})
     forged = sign_object("fact", body, [c.sign_key], cert=c.state.cert_obj)
@@ -189,7 +189,7 @@ def test_usage_released_only_at_k_without_identity(world: World) -> None:
     assert cols == ["role", "service", "period", "token"]  # no identity column
     xml = world.plane.repo.baseline().to_xml()
     assert "BusinessRole" in xml and "ApplicationService" in xml
-    # a cocoon cannot contribute usage for a role it does not hold
+    # a ribosome cannot contribute usage for a role it does not hold
     bad = UsageContribution(role="Finance", service="jira", period="2026-W49")
     with pytest.raises(VerificationError):
         eps[0].gov.request("contribute_usage", {"contributions": [bad.dump()]})
@@ -251,16 +251,16 @@ def test_gaps_and_seed_derivation(world: World) -> None:
     token = world.plane.enrol_token({
         "host_id": "db1", "host_kind": "server", "role": "Service owner", "principal_id": "p",
         "principal_name": "P", "principal_kind": "service_owner"})
-    from cocoon.crypto import KxKey
-    from cocoon.schemas.common import PublicKey
-    from cocoon.signing import Verifier
+    from ribosome.crypto import KxKey
+    from ribosome.schemas.common import PublicKey
+    from ribosome.signing import Verifier
 
     sk, kx, pk = SigningKey.generate(), KxKey.generate(), SigningKey.generate()
     out = world.plane.enrol(token, "db1", PublicKey.ed25519(sk.public_raw()),
                             PublicKey.x25519(kx.public_raw()), PublicKey.ed25519(pk.public_raw()))
-    from cocoon.schemas.common import SignedObject
+    from ribosome.schemas.common import SignedObject
 
-    seed = Verifier(world.anchor).seed(SignedObject.parse(out["seed"]), "c-" + sk.kid)
+    seed = Verifier(world.anchor).seed(SignedObject.parse(out["seed"]), "r-" + sk.kid)
     assert "postgresql" in seed.what.realizes
     assert seed.why[0].goal == "Reliable data platform" and seed.why[0].indicator == "db_incidents"
     assert any("sshd" in m.work_package for m in seed.missions)

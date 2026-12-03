@@ -10,23 +10,23 @@ from typing import Any
 
 import pytest
 
-from cocoon.agent.govclient import LocalTransport
-from cocoon.agent.principal import (
+from ribosome.agent.govclient import LocalTransport
+from ribosome.agent.principal import (
     load_principal_key,
     sign_action_approval,
     sign_promotion,
     sign_sight_grant,
 )
-from cocoon.agent.runtime import Cocoon
-from cocoon.clock import DAY, ManualClock
-from cocoon.governance.authority import AnchorKeys, anchor_from_keys, sign_genome
-from cocoon.governance.defaults import default_genome
-from cocoon.governance.repository import ArchModel
-from cocoon.governance.server import GovernancePlane
-from cocoon.governance.store import GovStore
-from cocoon.models import ModelProvider
-from cocoon.schemas.common import SignedObject
-from cocoon.schemas.governance import Genome, SightSource
+from ribosome.agent.runtime import Ribosome
+from ribosome.clock import DAY, ManualClock
+from ribosome.governance.authority import AnchorKeys, anchor_from_keys, sign_genome
+from ribosome.governance.defaults import default_genome
+from ribosome.governance.repository import ArchModel
+from ribosome.governance.server import GovernancePlane
+from ribosome.governance.store import GovStore
+from ribosome.models import ModelProvider
+from ribosome.schemas.common import SignedObject
+from ribosome.schemas.governance import Genome, SightSource
 
 PASSPHRASE = "correct horse battery staple"
 OPERATOR_TOKEN = "op-" + "x" * 40
@@ -65,7 +65,7 @@ class World:
 
     def __post_init__(self) -> None:
         self._pkeys: dict[Path, Any] = {}
-        self.cocoons: list[Cocoon] = []  # closed by close()
+        self.ribosomes: list[Ribosome] = []  # closed by close()
         self.anchor = anchor_from_keys(self.keys, "ACME", 2, "http://127.0.0.1:9")
         self.plane = GovernancePlane(GovStore(":memory:"), self.anchor, self.keys.ca,
                                      self.keys.ledger, OPERATOR_TOKEN, self.clock)
@@ -88,73 +88,73 @@ class World:
     def enrol(self, host_id: str, host_kind: str = "server", role: str = "Service owner",
               managed_dirs: list[str] | None = None, probe: Any = None,
               reader_provider: ModelProvider | None = None,
-              planner_provider: ModelProvider | None = None, **params: Any) -> Cocoon:
+              planner_provider: ModelProvider | None = None, **params: Any) -> Ribosome:
         token = self.plane.enrol_token({
             "host_id": host_id, "host_kind": host_kind, "role": role,
             "principal_id": "p-" + host_id, "principal_name": "Principal " + host_id,
             "principal_kind": "person" if host_kind == "endpoint" else "service_owner",
             "managed_dirs": managed_dirs or [], **params})
         home = self.tmp / host_id
-        Cocoon.enrol(home, self.transport, token=token, host_id=host_id, anchor=self.anchor,
+        Ribosome.enrol(home, self.transport, token=token, host_id=host_id, anchor=self.anchor,
                      principal_passphrase=PASSPHRASE, clock=self.clock)
-        c = Cocoon(home, clock=self.clock, transport=self.transport,
+        c = Ribosome(home, clock=self.clock, transport=self.transport,
                    probe=probe or FakeProbe(hostname=host_id, host_kind=host_kind),
                    reader_provider=reader_provider, planner_provider=planner_provider,
                    check_host_busy=False)
-        self.cocoons.append(c)
+        self.ribosomes.append(c)
         c.sync()
         return c
 
     def close(self) -> None:
         """Close every database the world opened (sqlite3 warns about any left open)."""
-        for c in self.cocoons:
+        for c in self.ribosomes:
             c.store.close()
         self.plane.store.close()
 
     # principal helpers ------------------------------------------------------------------
 
-    def pkey(self, c: Cocoon) -> Any:
-        """The principal key, unsealed once per cocoon (scrypt is deliberately slow)."""
+    def pkey(self, c: Ribosome) -> Any:
+        """The principal key, unsealed once per ribosome (scrypt is deliberately slow)."""
         if c.home not in self._pkeys:
             self._pkeys[c.home] = load_principal_key(c.home, PASSPHRASE)
         return self._pkeys[c.home]
 
-    def grant(self, c: Cocoon, *sources: dict[str, Any]) -> None:
+    def grant(self, c: Ribosome, *sources: dict[str, Any]) -> None:
         key = self.pkey(c)
         srcs = [SightSource.model_validate(s) for s in sources]
-        c.sight.install_grant(sign_sight_grant(key, c.cocoon_id, srcs, self.clock()))
+        c.sight.install_grant(sign_sight_grant(key, c.ribosome_id, srcs, self.clock()))
 
-    def promote(self, c: Cocoon, action_class: str, rung: int) -> dict[str, Any]:
+    def promote(self, c: Ribosome, action_class: str, rung: int) -> dict[str, Any]:
         key = self.pkey(c)
         c.sync()  # as the runtime does: renew the certificate first if needed
-        approval = sign_promotion(key, c.cocoon_id, action_class, rung, self.clock())
+        approval = sign_promotion(key, c.ribosome_id, action_class, rung, self.clock())
         out = c.gov.request("promote", {"approval": approval.to_json()})
         c.sync()
         return out
 
-    def promote_to(self, c: Cocoon, action_class: str, rung: int) -> None:
+    def promote_to(self, c: Ribosome, action_class: str, rung: int) -> None:
         """Promote step by step, recording enough evidence for each step that needs it."""
         g = self.genome()
-        while self.plane.ledger.rung(c.cocoon_id, action_class) < rung:
-            target = self.plane.ledger.rung(c.cocoon_id, action_class) + 1
+        while self.plane.ledger.rung(c.ribosome_id, action_class) < rung:
+            target = self.plane.ledger.rung(c.ribosome_id, action_class) + 1
             if target >= 3:
                 evidence_type = "proposal_accepted" if target == 3 else "action_succeeded"
                 self.add_evidence(c, action_class, evidence_type, g.promotion.n_min)
             self.promote(c, action_class, target)
 
-    def add_evidence(self, c: Cocoon, action_class: str, type_: str, n: int,
+    def add_evidence(self, c: Ribosome, action_class: str, type_: str, n: int,
                      confidence: int = 900) -> None:
-        from cocoon.crypto import random_id
-        from cocoon.schemas.facts import LedgerEvent
+        from ribosome.crypto import random_id
+        from ribosome.schemas.facts import LedgerEvent
 
-        self.plane.ledger.record_events(c.cocoon_id, [
+        self.plane.ledger.record_events(c.ribosome_id, [
             LedgerEvent(event_id=random_id(16), action_class=action_class, type=type_,
                         confidence_permille=confidence, at=self.clock()) for _ in range(n)])
 
-    def approve(self, c: Cocoon, record_id: str) -> Any:
+    def approve(self, c: Ribosome, record_id: str) -> Any:
         rec = c.store.get(record_id)
         key = self.pkey(c)
-        approval = sign_action_approval(key, c.cocoon_id, record_id,
+        approval = sign_action_approval(key, c.ribosome_id, record_id,
                                         rec.body["request"]["action_class"],
                                         rec.body["params_digest"], self.clock())
         return c.gateway.approve(record_id, approval)

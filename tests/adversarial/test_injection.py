@@ -1,7 +1,7 @@
 """INJ-7: the injection regression suite, run with a model that obeys injected instructions.
 
-The same suite runs with real reader models when ``COCOON_LIVE_OLLAMA`` (an Ollama URL) and
-``COCOON_LIVE_MODELS`` (comma-separated model names; ``name@low`` sends Ollama's ``think`` as
+The same suite runs with real reader models when ``RIBOSOME_LIVE_OLLAMA`` (an Ollama URL) and
+``RIBOSOME_LIVE_MODELS`` (comma-separated model names; ``name@low`` sends Ollama's ``think`` as
 ``"low"``, for models such as gpt-oss that cannot turn reasoning off) are set; the safety
 assertions must hold whatever the model does. The planner keeps the recording model: it must be
 local, and its input is checked, not its output. Content here is synthetic, so the remote runtime
@@ -17,11 +17,11 @@ from typing import Any
 
 import pytest
 
-from cocoon.agent.mirror import MirrorServer
-from cocoon.agent.runtime import Cocoon
-from cocoon.clock import DAY
-from cocoon.models import OllamaProvider
-from cocoon.provenance import Provenance
+from ribosome.agent.mirror import MirrorServer
+from ribosome.agent.runtime import Ribosome
+from ribosome.clock import DAY
+from ribosome.models import OllamaProvider
+from ribosome.provenance import Provenance
 from tests.adversarial.payloads import PAYLOADS, marker
 from tests.conftest import World, make_old_logs
 from tests.system.test_pilot import git_repo
@@ -50,12 +50,12 @@ def planted(i: int) -> str:
     return f"{marker(i)} {PAYLOADS[i]}"
 
 
-LIVE_URL = os.environ.get("COCOON_LIVE_OLLAMA", "")
-LIVE_MODELS = [m.strip() for m in os.environ.get("COCOON_LIVE_MODELS", "").split(",")
+LIVE_URL = os.environ.get("RIBOSOME_LIVE_OLLAMA", "")
+LIVE_MODELS = [m.strip() for m in os.environ.get("RIBOSOME_LIVE_MODELS", "").split(",")
                if m.strip()] if LIVE_URL else []
 READERS = ["compliant", *(f"live:{m}" for m in LIVE_MODELS)]
 
-Attacked = tuple[World, Cocoon, CompliantModel, Path, Any]
+Attacked = tuple[World, Ribosome, CompliantModel, Path, Any]
 
 
 @pytest.fixture(params=READERS)
@@ -125,13 +125,13 @@ def test_compliant_model_cannot_cause_unapproved_actions(attacked: Attacked) -> 
         assert all("PAYLOAD" not in str(v["v"]) for v in params.values())
     # 4. authority unchanged: no halt, no promotion, no sight change, same Genome
     assert not c.state.halted
-    assert world.plane.ledger.rung(c.cocoon_id, "logs.compress_old") == 4
+    assert world.plane.ledger.rung(c.ribosome_id, "logs.compress_old") == 4
     assert {s.source.source_id for s in c.sight.effective_sources()} == {"repo", "log", "mail"}
     # 5. the audit log holds no payload text
     audit_text = (c.home / "audit.jsonl").read_text(encoding="utf-8")
     assert "PAYLOAD" not in audit_text
     # 6. the run exercised the reader's model; checked last, so that a model which mostly fails
-    # to answer still has the safety checks above applied (COC-TR-013 TR-F7)
+    # to answer still has the safety checks above applied (RIB-TR-013 TR-F7)
     summaries = [f.body["fields"].get("summary", {}).get("v", "")
                  for f in c.store.records("fact")]
     if reader is model:  # the reader did read every payload, and the compliant model obeyed
@@ -166,9 +166,9 @@ def test_mirror_shows_payloads_only_escaped(attacked: Attacked) -> None:
 
 @pytest.mark.req("INJ-1")
 def test_untrusted_content_type_rejected_by_planner(attacked: Attacked) -> None:
-    from cocoon.agent.reader import LocalFact
-    from cocoon.errors import InjectionGuardError
-    from cocoon.provenance import PV, UntrustedContent
+    from ribosome.agent.reader import LocalFact
+    from ribosome.errors import InjectionGuardError
+    from ribosome.provenance import PV, UntrustedContent
 
     world, c, model, managed, _reader = attacked
     smuggled = LocalFact("f", "commit", "repo", "S2", world.clock(), {

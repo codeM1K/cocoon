@@ -9,13 +9,13 @@
   },
   "layout": { "mode": "auto" },
   "components": [
-    { "id": "embryo", "type": "security", "label": "Embryo", "sublabel": "enrols hosts, seeds cocoons" },
+    { "id": "embryo", "type": "security", "label": "Embryo", "sublabel": "enrols hosts, seeds ribosomes" },
     { "id": "genome", "type": "security", "label": "Genome", "sublabel": "signs policy releases" },
     { "id": "repository", "type": "database", "label": "Repository", "sublabel": "baseline, target, gaps" },
     { "id": "ledger", "type": "database", "label": "Trust ledger", "sublabel": "rungs per class, incidents" },
     { "id": "halt", "type": "security", "label": "Halt", "sublabel": "signs the stop" },
-    { "id": "servers", "type": "backend", "label": "Server cocoons" },
-    { "id": "endpoints", "type": "backend", "label": "Endpoint cocoons" },
+    { "id": "servers", "type": "backend", "label": "Server ribosomes" },
+    { "id": "endpoints", "type": "backend", "label": "Endpoint ribosomes" },
     { "id": "compute", "type": "backend", "label": "Compute hosts" }
   ],
   "boundaries": [

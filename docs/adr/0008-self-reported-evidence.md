@@ -3,7 +3,7 @@
 Status: Accepted · Date: 2026-12-02
 
 ## Context
-The ledger learns outcomes from the cocoon that produced them. A compromised cocoon could inflate its
+The ledger learns outcomes from the ribosome that produced them. A compromised ribosome could inflate its
 record.
 
 ## Decision

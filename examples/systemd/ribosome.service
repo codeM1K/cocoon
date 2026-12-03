@@ -1,0 +1,59 @@
+# Ribosome agent as a systemd service (RIB-TR-015). Install the package into /opt/ribosome/venv,
+# create a system user "ribosome", enrol with --home /var/lib/ribosome/home, then:
+#   systemctl enable --now ribosome
+# The Mirror sign-in link is written to /var/lib/ribosome/home/mirror-login.url (owner only),
+# never to the journal (MIR-3). Open it through an SSH tunnel: the Mirror listens on 127.0.0.1.
+[Unit]
+Description=Ribosome agent
+Documentation=file:///opt/ribosome/src/docs/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ribosome
+Group=ribosome
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/ribosome/venv/bin/ribosome run --home /var/lib/ribosome/home
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+StateDirectory=ribosome
+StateDirectoryMode=0700
+UMask=0077
+
+# Managed directories (logs.compress_old) must be listed here: everything else is read-only.
+# The leading '-' lets a host without one (a compute host) start the unit unchanged.
+ReadWritePaths=-/srv/ribosome-managed
+# Sight sources in home directories (endpoints) need ProtectHome=read-only instead.
+ProtectHome=yes
+
+# The ribosome applies its own RLIMIT_AS (Genome bound, default 512 MB) and nice 10 (HOST-1);
+# the cgroup limit is a backstop.
+MemoryMax=768M
+CPUWeight=20
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+# AF_NETLINK: interface addresses for the system sensor; AF_UNIX: systemd over D-Bus.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

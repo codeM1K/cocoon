@@ -1,4 +1,4 @@
-"""Regression tests for the defects found by the independent security review (COC-AD-005 §8)."""
+"""Regression tests for the defects found by the independent security review (RIB-AD-005 §8)."""
 
 from __future__ import annotations
 
@@ -10,10 +10,10 @@ from pathlib import Path
 
 import pytest
 
-from cocoon.agent import actions
-from cocoon.agent.actions import CompressOldLogsHandler
-from cocoon.clock import DAY, ManualClock
-from cocoon.errors import PolicyError
+from ribosome.agent import actions
+from ribosome.agent.actions import CompressOldLogsHandler
+from ribosome.clock import DAY, ManualClock
+from ribosome.errors import PolicyError
 from tests.conftest import World, make_old_logs
 
 
@@ -143,7 +143,7 @@ def test_undo_refuses_links_bad_names_and_bombs(tmp_path: Path) -> None:
     with pytest.raises(PolicyError, match="recorded size"):
         h.undo(undo)
     assert not (d / "app-00.log").exists()
-    assert not [p for p in d.iterdir() if p.name.startswith(".cocoon-")]
+    assert not [p for p in d.iterdir() if p.name.startswith(".ribosome-")]
     # a hardlinked archive is refused
     bomb.unlink()
     other = tmp_path / "other.gz"
@@ -155,12 +155,12 @@ def test_undo_refuses_links_bad_names_and_bombs(tmp_path: Path) -> None:
 
 @pytest.mark.req("GOV-2", "GOV-8", "GOV-15")
 def test_resume_lifts_only_the_named_halt(world: World) -> None:
-    from cocoon.governance.authority import make_halt, sign_halt, sign_resume
-    from cocoon.schemas.governance import HaltScope
+    from ribosome.governance.authority import make_halt, sign_halt, sign_resume
+    from ribosome.schemas.governance import HaltScope
 
     c = world.enrol("srv1")
     h1 = sign_halt(make_halt(HaltScope(all=True), False, "fleet", world.clock()), world.keys.halt)
-    h2 = sign_halt(make_halt(HaltScope(cocoon_ids=[c.cocoon_id]), False, "one", world.clock()),
+    h2 = sign_halt(make_halt(HaltScope(ribosome_ids=[c.ribosome_id]), False, "one", world.clock()),
                    world.keys.halt)
     id1, id2 = (c.state.verifier.halt(h).halt_id for h in (h1, h2))
     c.accept_object(h1)
@@ -173,15 +173,15 @@ def test_resume_lifts_only_the_named_halt(world: World) -> None:
 
 @pytest.mark.req("GOV-2", "GOV-8", "GOV-15", "HIV-10")
 def test_replayed_resumed_halt_cannot_unhalt_or_rehalt(world: World) -> None:
-    from cocoon.governance.authority import make_halt, sign_halt, sign_resume
-    from cocoon.schemas.governance import HaltScope
+    from ribosome.governance.authority import make_halt, sign_halt, sign_resume
+    from ribosome.schemas.governance import HaltScope
 
     c = world.enrol("srv1")
     h0 = sign_halt(make_halt(HaltScope(all=True), False, "old", world.clock()), world.keys.halt)
     r0 = sign_resume(c.state.verifier.halt(h0).halt_id, world.keys.genome[:2], world.clock())
     h1 = sign_halt(make_halt(HaltScope(all=True), False, "current", world.clock()),
                    world.keys.halt)
-    c.accept_object(h1)  # this cocoon never saw H0
+    c.accept_object(h1)  # this ribosome never saw H0
     c.accept_object(h0)  # a peer replays the old pair
     c.accept_object(r0)
     assert c.state.halted  # H1 is untouched
@@ -191,10 +191,10 @@ def test_replayed_resumed_halt_cannot_unhalt_or_rehalt(world: World) -> None:
 
 @pytest.mark.req("GOV-7", "GOV-12", "GOV-13")
 def test_revocation_cannot_be_bypassed_with_an_older_certificate(world: World) -> None:
-    from cocoon.crypto import random_id
-    from cocoon.errors import VerificationError
-    from cocoon.schemas.governance import GovRequest
-    from cocoon.signing import sign_object
+    from ribosome.crypto import random_id
+    from ribosome.errors import VerificationError
+    from ribosome.schemas.governance import GovRequest
+    from ribosome.signing import sign_object
 
     c = world.enrol("srv1")
     older = c.state.cert_obj
@@ -221,7 +221,7 @@ def test_revocation_cannot_be_bypassed_with_an_older_certificate(world: World) -
 def test_replayed_pre_incident_grants_cannot_restore_a_rung(world: World) -> None:
     c = world.enrol("srv1", managed_dirs=[str(world.tmp / "logs")])
     world.promote_to(c, "logs.compress_old", 4)
-    before = world.plane.ledger.grants(c.cocoon_id)  # what an on-path attacker captured
+    before = world.plane.ledger.grants(c.ribosome_id)  # what an on-path attacker captured
     c.sync()
     world.add_evidence(c, "logs.compress_old", "incident", 1)  # ledger: 4 -> 3
     c.sync()
@@ -264,8 +264,8 @@ def test_hostile_commits_and_mail_cannot_crash_the_cycle(world: World) -> None:
 
 
 @pytest.mark.req("SEE-8")
-def test_one_cocoon_cannot_reach_k_alone(world: World) -> None:
-    from cocoon.schemas.facts import UsageContribution
+def test_one_ribosome_cannot_reach_k_alone(world: World) -> None:
+    from ribosome.schemas.facts import UsageContribution
 
     c = world.enrol("ep1", host_kind="endpoint", role="Developer")
     items = [UsageContribution(role="Developer", service="jira", period="2026-W49").dump()
@@ -293,7 +293,7 @@ def test_linked_log_files_are_not_read(world: World) -> None:
 
 
 def test_anchor_enforces_cr2() -> None:
-    from cocoon.governance.authority import AnchorKeys, anchor_from_keys
+    from ribosome.governance.authority import AnchorKeys, anchor_from_keys
 
     keys = AnchorKeys.generate(n_genome=3, n_halt=3)
     with pytest.raises(ValueError, match="CR-2"):

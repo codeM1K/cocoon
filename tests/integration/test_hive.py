@@ -10,16 +10,16 @@ from pathlib import Path
 
 import pytest
 
-from cocoon.agent.runtime import Cocoon
-from cocoon.crypto import SigningKey
-from cocoon.governance.authority import make_halt, sign_genome, sign_halt
-from cocoon.governance.defaults import default_genome
-from cocoon.hive.node import HiveNode
-from cocoon.hive.protocol import build_message, encode_frame
-from cocoon.models import StubProvider
-from cocoon.schemas.governance import HaltScope
-from cocoon.schemas.hive import Advert, Relay
-from cocoon.signing import sign_object
+from ribosome.agent.runtime import Ribosome
+from ribosome.crypto import SigningKey
+from ribosome.governance.authority import make_halt, sign_genome, sign_halt
+from ribosome.governance.defaults import default_genome
+from ribosome.hive.node import HiveNode
+from ribosome.hive.protocol import build_message, encode_frame
+from ribosome.models import StubProvider
+from ribosome.schemas.governance import HaltScope
+from ribosome.schemas.hive import Advert, Relay
+from ribosome.signing import sign_object
 from tests.conftest import World
 
 
@@ -40,17 +40,17 @@ def wait_until(cond, timeout: float = 5.0) -> bool:  # type: ignore[no-untyped-d
 
 
 @pytest.fixture
-def hive(world: World) -> Iterator[tuple[World, dict[str, Cocoon], dict[str, HiveNode]]]:
+def hive(world: World) -> Iterator[tuple[World, dict[str, Ribosome], dict[str, HiveNode]]]:
     world.clock.t = int(time.time())  # hive messages are checked against wall-clock skew
     world.publish_genome()
-    cocoons = {
+    ribosomes = {
         "srv1": world.enrol("srv1"),
         "ep1": world.enrol("ep1", host_kind="endpoint", role="Developer"),
         "gpu1": world.enrol("gpu1", host_kind="compute", role="Platform", clearance="S2",
                             serves_inference=True),
     }
     providers = {"gpu1": {"qwen-big": EchoProvider()}}
-    nodes = {name: HiveNode(c, providers=providers.get(name)) for name, c in cocoons.items()}
+    nodes = {name: HiveNode(c, providers=providers.get(name)) for name, c in ribosomes.items()}
     for n in nodes.values():
         n.start()
     for name, n in nodes.items():
@@ -58,7 +58,7 @@ def hive(world: World) -> Iterator[tuple[World, dict[str, Cocoon], dict[str, Hiv
     for n in nodes.values():
         n.advertise()
     assert wait_until(lambda: len(nodes["ep1"].adverts) == 2)
-    yield world, cocoons, nodes
+    yield world, ribosomes, nodes
     for n in nodes.values():
         n.stop()
 
@@ -75,14 +75,14 @@ def raw_send(addr: str, data: bytes) -> None:
 
 
 @pytest.mark.req("HIV-3", "HIV-4", "INJ-3", "HIV-9")
-def test_frames_are_verified_in_order(hive: tuple[World, dict[str, Cocoon],
+def test_frames_are_verified_in_order(hive: tuple[World, dict[str, Ribosome],
                                                   dict[str, HiveNode]]) -> None:
     world, c, n = hive
     target = n["srv1"]
     ep = c["ep1"]
     good = build_message("ADVERT", Advert(accepts_inference=False, clearance=None, models=[],
                                           queue_len=0, hive_host="127.0.0.1", hive_port=1),
-                         ep.sign_key, ep.state.cert_obj, ep.cocoon_id, int(time.time()))
+                         ep.sign_key, ep.state.cert_obj, ep.ribosome_id, int(time.time()))
     before = target.rejected
     raw_send(target.address, encode_frame(good))
     assert wait_until(lambda: target.received.count("ADVERT") >= 1)
@@ -94,14 +94,14 @@ def test_frames_are_verified_in_order(hive: tuple[World, dict[str, Cocoon],
     assert wait_until(lambda: target.rejected == before + 2)
     extra = build_message("ADVERT", {"accepts_inference": False, "clearance": None, "models": [],
                                      "queue_len": 0, "hive_host": "127.0.0.1", "hive_port": 1},
-                          ep.sign_key, ep.state.cert_obj, ep.cocoon_id, int(time.time()))
+                          ep.sign_key, ep.state.cert_obj, ep.ribosome_id, int(time.time()))
     extra.body["payload"]["exec"] = "rm -rf /"
     resigned = sign_object("hive_message", extra.body, [ep.sign_key], cert=ep.state.cert_obj)
     raw_send(target.address, encode_frame(resigned))
     assert wait_until(lambda: target.rejected == before + 3)
     stale = build_message("ADVERT", Advert(accepts_inference=False, clearance=None, models=[],
                                            queue_len=0, hive_host="127.0.0.1", hive_port=1),
-                          ep.sign_key, ep.state.cert_obj, ep.cocoon_id, int(time.time()) - 3600)
+                          ep.sign_key, ep.state.cert_obj, ep.ribosome_id, int(time.time()) - 3600)
     raw_send(target.address, encode_frame(stale))
     assert wait_until(lambda: target.rejected == before + 4)
     raw_send(target.address, struct.pack(">I", 50 * 1024 * 1024))  # HIV-9: header only
@@ -109,7 +109,7 @@ def test_frames_are_verified_in_order(hive: tuple[World, dict[str, Cocoon],
 
 
 @pytest.mark.req("GOV-7")
-def test_revoked_sender_rejected(hive: tuple[World, dict[str, Cocoon],
+def test_revoked_sender_rejected(hive: tuple[World, dict[str, Ribosome],
                                              dict[str, HiveNode]]) -> None:
     world, c, n = hive
     world.plane.revoke([c["ep1"].state.cert.serial])
@@ -121,7 +121,7 @@ def test_revoked_sender_rejected(hive: tuple[World, dict[str, Cocoon],
 
 
 @pytest.mark.req("HIV-5", "HIV-10", "GOV-2", "QR-02")
-def test_halt_floods_and_forged_genome_does_not(hive: tuple[World, dict[str, Cocoon],
+def test_halt_floods_and_forged_genome_does_not(hive: tuple[World, dict[str, Ribosome],
                                                             dict[str, HiveNode]]) -> None:
     world, c, n = hive
     forged = sign_genome(default_genome(world.clock(), version=99), world.keys.genome[:1])
@@ -138,7 +138,7 @@ def test_halt_floods_and_forged_genome_does_not(hive: tuple[World, dict[str, Coc
 
 
 @pytest.mark.req("HIV-6", "HIV-8", "CRY-3", "INJ-9", "SEE-2")
-def test_encrypted_brokered_inference_with_clearance(hive: tuple[World, dict[str, Cocoon],
+def test_encrypted_brokered_inference_with_clearance(hive: tuple[World, dict[str, Ribosome],
                                                                  dict[str, HiveNode]]) -> None:
     world, c, n = hive
     secret = "PERSONAL-CONTENT-7f3a: salary review notes for colleague"
@@ -148,7 +148,7 @@ def test_encrypted_brokered_inference_with_clearance(hive: tuple[World, dict[str
     with pytest.raises(OSError):
         n["ep1"].infer("qwen-big", "S3", "summarise", secret)  # above the host's clearance
     # a non-compute host refuses inference requests even if asked directly
-    from cocoon.hive.inference import seal_request
+    from ribosome.hive.inference import seal_request
 
     pending = seal_request(c["srv1"].state.cert.kx_key.raw(), "a" * 32, "qwen-big", "S1",
                            {"prompt": "x"}, int(time.time()) + 60)
@@ -158,8 +158,8 @@ def test_encrypted_brokered_inference_with_clearance(hive: tuple[World, dict[str
     _, payload, _ = n["ep1"].mv.verify(replies[0])
     assert payload.status == "refused"  # type: ignore[attr-defined]
     # INJ-9: as a reader provider, brokered output is stored only as TAINTED text
-    from cocoon.agent.reader import Reader
-    from cocoon.hive.inference import HiveProvider
+    from ribosome.agent.reader import Reader
+    from ribosome.hive.inference import HiveProvider
     from tests.unit.test_reader_planner import commit_obs
 
     reader = Reader(HiveProvider(n["ep1"], "qwen-big"), c["ep1"].audit)
@@ -168,7 +168,7 @@ def test_encrypted_brokered_inference_with_clearance(hive: tuple[World, dict[str
 
 
 @pytest.mark.req("HIV-7")
-def test_compute_host_persists_nothing(hive: tuple[World, dict[str, Cocoon],
+def test_compute_host_persists_nothing(hive: tuple[World, dict[str, Ribosome],
                                                    dict[str, HiveNode]]) -> None:
     world, c, n = hive
     marker = "UNIQUE-MARKER-0b5e1d"
@@ -181,13 +181,13 @@ def test_compute_host_persists_nothing(hive: tuple[World, dict[str, Cocoon],
 
 @pytest.mark.req("HIV-2")
 def test_artifacts_only_if_allow_listed_and_hash_verified(
-        hive: tuple[World, dict[str, Cocoon], dict[str, HiveNode]], tmp_path: Path) -> None:
+        hive: tuple[World, dict[str, Ribosome], dict[str, HiveNode]], tmp_path: Path) -> None:
     world, c, n = hive
     blob = (b"model weights " * 50_000)[:600_000]  # spans several chunks
     sha = hashlib.sha256(blob).hexdigest()
     src = tmp_path / "model.gguf"
     src.write_bytes(blob)
-    from cocoon.errors import CocoonError, PolicyError
+    from ribosome.errors import PolicyError, RibosomeError
 
     with pytest.raises(PolicyError):
         n["gpu1"].artifacts.add_file(src)  # not yet on the allowlist
@@ -199,20 +199,20 @@ def test_artifacts_only_if_allow_listed_and_hash_verified(
     assert n["ep1"].fetch_artifact(sha, n["gpu1"].address)
     assert n["ep1"].artifacts.has(sha)
     other = hashlib.sha256(b"not allowed").hexdigest()
-    with pytest.raises(CocoonError):
+    with pytest.raises(RibosomeError):
         n["ep1"].fetch_artifact(other, n["gpu1"].address)
     # a peer serving tampered content is caught by the hash check
     (n["gpu1"].artifacts.path(sha)).write_bytes(blob[:-1] + b"X")
     assert not n["gpu1"].artifacts.has(sha)
 
 
-def test_relay_payload_must_be_relayable(hive: tuple[World, dict[str, Cocoon],
+def test_relay_payload_must_be_relayable(hive: tuple[World, dict[str, Ribosome],
                                                      dict[str, HiveNode]]) -> None:
     world, c, n = hive
     ep = c["ep1"]
     cert_as_object = ep.state.cert_obj  # a certificate is not a relayable governance object
     msg = build_message("RELAY", Relay(object=cert_as_object), ep.sign_key, ep.state.cert_obj,
-                        ep.cocoon_id, int(time.time()))
+                        ep.ribosome_id, int(time.time()))
     raw_send(n["srv1"].address, encode_frame(msg))
     time.sleep(0.3)
     assert not c["srv1"].state.halted
@@ -220,7 +220,7 @@ def test_relay_payload_must_be_relayable(hive: tuple[World, dict[str, Cocoon],
 
 @pytest.mark.req("SEE-11", "HIV-6")
 def test_compute_host_passes_the_payload_tier_to_its_runtime(
-        hive: tuple[World, dict[str, Cocoon], dict[str, HiveNode]]) -> None:
+        hive: tuple[World, dict[str, Ribosome], dict[str, HiveNode]]) -> None:
     """A compute host's runtime sees the tier of each payload, so a runtime that is not on the
     compute host itself refuses S1-S3 content there too (SEE-12)."""
     _world, c, _n = hive
@@ -232,8 +232,8 @@ def test_compute_host_passes_the_payload_tier_to_its_runtime(
             seen.append(classification)
             return "ok"
 
-    from cocoon.hive.inference import InferenceService, seal_request
-    from cocoon.models import OllamaProvider
+    from ribosome.hive.inference import InferenceService, seal_request
+    from ribosome.models import OllamaProvider
 
     gpu = c["gpu1"]
     service = InferenceService(gpu.state.cert, gpu.kx_key, {
@@ -251,9 +251,9 @@ def test_compute_host_passes_the_payload_tier_to_its_runtime(
 
 @pytest.mark.req("SEE-2", "HIV-6", "SEE-11")
 def test_reader_never_sends_content_above_the_hosts_clearance(
-        hive: tuple[World, dict[str, Cocoon], dict[str, HiveNode]]) -> None:
-    from cocoon.agent.reader import Reader
-    from cocoon.hive.inference import HiveProvider
+        hive: tuple[World, dict[str, Ribosome], dict[str, HiveNode]]) -> None:
+    from ribosome.agent.reader import Reader
+    from ribosome.hive.inference import HiveProvider
     from tests.unit.test_reader_planner import commit_obs
 
     world, c, n = hive
@@ -267,9 +267,9 @@ def test_reader_never_sends_content_above_the_hosts_clearance(
 
 @pytest.mark.req("HIV-4", "HIV-11")
 def test_replay_cache_cannot_be_flushed_and_adverts_bind_to_their_address(
-        hive: tuple[World, dict[str, Cocoon], dict[str, HiveNode]]) -> None:
-    from cocoon.errors import VerificationError
-    from cocoon.hive.protocol import MessageVerifier
+        hive: tuple[World, dict[str, Ribosome], dict[str, HiveNode]]) -> None:
+    from ribosome.errors import VerificationError
+    from ribosome.hive.protocol import MessageVerifier
 
     world, c, n = hive
     ep = c["ep1"]
@@ -277,7 +277,7 @@ def test_replay_cache_cannot_be_flushed_and_adverts_bind_to_their_address(
                          cache_size=3)
     msgs = [build_message("ADVERT", Advert(accepts_inference=False, clearance=None, models=[],
                                            queue_len=0, hive_host="127.0.0.1", hive_port=1),
-                          ep.sign_key, ep.state.cert_obj, ep.cocoon_id, world.clock())
+                          ep.sign_key, ep.state.cert_obj, ep.ribosome_id, world.clock())
             for _ in range(4)]
     frames = [encode_frame(m)[4:] for m in msgs]
     for f in frames[:3]:
@@ -290,16 +290,16 @@ def test_replay_cache_cannot_be_flushed_and_adverts_bind_to_their_address(
     target = n["srv1"]
     redirected = build_message("ADVERT", Advert(
         accepts_inference=False, clearance=None, models=[], queue_len=0,
-        hive_host="10.66.66.66", hive_port=9), ep.sign_key, ep.state.cert_obj, ep.cocoon_id,
+        hive_host="10.66.66.66", hive_port=9), ep.sign_key, ep.state.cert_obj, ep.ribosome_id,
         world.clock())
-    target.addr_of.pop(ep.cocoon_id, None)
+    target.addr_of.pop(ep.ribosome_id, None)
     raw_send(target.address, encode_frame(redirected))
     time.sleep(0.3)
-    assert ep.cocoon_id not in target.addr_of
+    assert ep.ribosome_id not in target.addr_of
 
 
 @pytest.mark.req("HIV-5")
-def test_stop_leaves_no_handler_or_relay_in_flight(hive: tuple[World, dict[str, Cocoon],
+def test_stop_leaves_no_handler_or_relay_in_flight(hive: tuple[World, dict[str, Ribosome],
                                                                dict[str, HiveNode]]) -> None:
     # TR-L2: on Python 3.11 a connection still being handled outlived stop() and was destroyed
     # later with the stopped loop; stop() now waits briefly for such work, then cancels it
@@ -318,12 +318,12 @@ def test_stop_leaves_no_handler_or_relay_in_flight(hive: tuple[World, dict[str, 
 
 
 @pytest.mark.req("HIV-12", "GOV-2")
-def test_a_halted_compute_host_serves_no_inference(hive: tuple[World, dict[str, Cocoon],
+def test_a_halted_compute_host_serves_no_inference(hive: tuple[World, dict[str, Ribosome],
                                                                 dict[str, HiveNode]]) -> None:
     # TR-M1: a compute host kept answering inference requests after its halt
     world, c, n = hive
     assert n["ep1"].infer("qwen-big", "S2", "summarise", "before the halt")
-    halt = sign_halt(make_halt(HaltScope(all=False, cocoon_ids=[c["gpu1"].cocoon_id]), False,
+    halt = sign_halt(make_halt(HaltScope(all=False, ribosome_ids=[c["gpu1"].ribosome_id]), False,
                                "compute host only", world.clock()), world.keys.halt)
     assert c["gpu1"].accept_object(halt)
     with pytest.raises(OSError):
@@ -334,7 +334,7 @@ def test_a_halted_compute_host_serves_no_inference(hive: tuple[World, dict[str, 
 def test_adverts_are_refreshed_before_peers_forget_them(world: World,
                                                          monkeypatch: pytest.MonkeyPatch) -> None:
     # TR-M2: a compute host advertised once at start; peers dropped it after ADVERT_TTL_S
-    import cocoon.hive.node as node_module
+    import ribosome.hive.node as node_module
 
     monkeypatch.setattr(node_module, "ADVERT_REFRESH_S", 0.2, raising=False)
     world.clock.t = int(time.time())

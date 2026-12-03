@@ -1,4 +1,4 @@
-"""POSIX checks beyond the test suite (COC-TR-014): run as a non-root user from the repository
+"""POSIX checks beyond the test suite (RIB-TR-014): run as a non-root user from the repository
 root on the Linux host or container under test, e.g. with ``tools/linux-test.Containerfile``.
 
 Prints one JSON object; every value marked BAD is a failure, and the exit status is 1 if any is.
@@ -24,14 +24,14 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from cocoon.agent import actions
-from cocoon.agent.sensors import PsutilProbe, SystemSensor
-from cocoon.errors import PolicyError, VerificationError
-from cocoon.keys import default_protector, read_secret, write_secret
+from ribosome.agent import actions
+from ribosome.agent.sensors import PsutilProbe, SystemSensor
+from ribosome.errors import PolicyError, VerificationError
+from ribosome.keys import default_protector, read_secret, write_secret
 
 LIMIT_CHILD = (
     "import os, sys; sys.path.insert(0, 'src')\n"
-    "from cocoon.agent.resources import apply_limits\n"
+    "from ribosome.agent.resources import apply_limits\n"
     "r = apply_limits(256)\n"
     "print('applied' if r.memory_limit_applied else 'NOT APPLIED (BAD)')\n"
     "print('nice', os.nice(0))\n"

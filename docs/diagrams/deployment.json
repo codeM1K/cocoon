@@ -7,7 +7,7 @@
   "output": "docs/diagrams/deployment.html",
   "quality_profile": "showcase",
   "repository": {
-   "url": "https://github.com/codeM1K/cocoon.git",
+   "url": "https://github.com/codeM1K/ribosome.git",
    "provider": "github",
    "link_mode": "web",
    "revision": "31c21905c70cc89a3541e035337a6c6f67d4d290"
@@ -32,23 +32,23 @@
   {
    "id": "govapi",
    "type": "backend",
-   "label": "cocoon gov serve",
+   "label": "ribosome gov serve",
    "sublabel": "HTTPS :8740, pinned cert",
    "sources": [
     {
-     "path": "src/cocoon/cli.py",
+     "path": "src/ribosome/cli.py",
      "line": 149,
      "end_line": 182,
      "label": "gov serve"
     },
     {
-     "path": "src/cocoon/governance/tls.py",
+     "path": "src/ribosome/governance/tls.py",
      "line": 25,
      "end_line": 59,
      "label": "self-signed certificate"
     },
     {
-     "path": "examples/systemd/cocoon-gov.service",
+     "path": "examples/systemd/ribosome-gov.service",
      "line": 19,
      "end_line": 19,
      "label": "systemd unit"
@@ -70,7 +70,7 @@
    "sublabel": "ledger, facts, orders",
    "sources": [
     {
-     "path": "src/cocoon/governance/store.py",
+     "path": "src/ribosome/governance/store.py",
      "line": 48,
      "end_line": 101,
      "label": "GovStore"
@@ -88,17 +88,17 @@
   {
    "id": "server",
    "type": "backend",
-   "label": "cocoon run: server",
+   "label": "ribosome run: server",
    "sublabel": "systemd, Mirror 127.0.0.1",
    "sources": [
     {
-     "path": "src/cocoon/cli.py",
+     "path": "src/ribosome/cli.py",
      "line": 323,
      "end_line": 373,
-     "label": "cocoon run"
+     "label": "ribosome run"
     },
     {
-     "path": "examples/systemd/cocoon.service",
+     "path": "examples/systemd/ribosome.service",
      "line": 17,
      "end_line": 52,
      "label": "hardened unit"
@@ -116,14 +116,14 @@
   {
    "id": "endpoint",
    "type": "backend",
-   "label": "cocoon run: endpoint",
+   "label": "ribosome run: endpoint",
    "sublabel": "workstation, Mirror",
    "sources": [
     {
-     "path": "src/cocoon/cli.py",
+     "path": "src/ribosome/cli.py",
      "line": 323,
      "end_line": 373,
-     "label": "cocoon run"
+     "label": "ribosome run"
     }
    ],
    "pos": [
@@ -138,17 +138,17 @@
   {
    "id": "compute",
    "type": "backend",
-   "label": "cocoon run: compute",
+   "label": "ribosome run: compute",
    "sublabel": "serves inference",
    "sources": [
     {
-     "path": "src/cocoon/cli.py",
+     "path": "src/ribosome/cli.py",
      "line": 296,
      "end_line": 320,
      "label": "hive and served models"
     },
     {
-     "path": "src/cocoon/hive/inference.py",
+     "path": "src/ribosome/hive/inference.py",
      "line": 65,
      "end_line": 123,
      "label": "InferenceService"
@@ -296,7 +296,7 @@
    "dot": "rose",
    "title": "Crossings",
    "items": [
-    "Every cocoon pins the plane's TLS certificate",
+    "Every ribosome pins the plane's TLS certificate",
     "Content above S0 crosses hosts only end-to-end encrypted",
     "Genome and halt keys never touch a networked host"
    ]

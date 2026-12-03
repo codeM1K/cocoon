@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from cocoon.clock import ManualClock
-from cocoon.crypto import (
+from ribosome.clock import ManualClock
+from ribosome.crypto import (
     KxKey,
     SigningKey,
     aead_decrypt,
@@ -20,8 +20,8 @@ from cocoon.crypto import (
     signature_input,
     unb64u,
 )
-from cocoon.errors import VerificationError
-from cocoon.governance.authority import (
+from ribosome.errors import VerificationError
+from ribosome.governance.authority import (
     AnchorKeys,
     CertificateAuthority,
     anchor_from_keys,
@@ -30,17 +30,17 @@ from cocoon.governance.authority import (
     sign_halt,
     sign_resume,
 )
-from cocoon.governance.defaults import default_genome
-from cocoon.keys import (
+from ribosome.governance.defaults import default_genome
+from ribosome.keys import (
     PRINCIPAL_LABEL,
     load_sealed_key,
     read_secret,
     save_sealed_key,
     write_secret,
 )
-from cocoon.schemas.common import PublicKey, Signature, SignedObject
-from cocoon.schemas.governance import HaltScope
-from cocoon.signing import Verifier, combine, sign_object, verify_threshold
+from ribosome.schemas.common import PublicKey, Signature, SignedObject
+from ribosome.schemas.governance import HaltScope
+from ribosome.signing import Verifier, combine, sign_object, verify_threshold
 
 
 @pytest.mark.req("CRY-1")
@@ -182,7 +182,7 @@ def test_resume_needs_genome_threshold_halt_needs_halt_keys(keys: AnchorKeys) ->
 
 
 @pytest.mark.req("GOV-9", "GOV-7", "HIV-3")
-def test_certificate_lifetime_revocation_and_cocoon_signatures(keys: AnchorKeys) -> None:
+def test_certificate_lifetime_revocation_and_ribosome_signatures(keys: AnchorKeys) -> None:
     anchor = anchor_from_keys(keys, "ACME", 2, "http://x")
     v = Verifier(anchor)
     clock = ManualClock()
@@ -192,7 +192,7 @@ def test_certificate_lifetime_revocation_and_cocoon_signatures(keys: AnchorKeys)
                                 sign_key=PublicKey.ed25519(sk.public_raw()),
                                 kx_key=PublicKey.x25519(kx.public_raw()), lifetime_s=3600)
     c = v.certificate(cert, clock())
-    assert c.cocoon_id == "c-" + sk.kid
+    assert c.ribosome_id == "r-" + sk.kid
     with pytest.raises(VerificationError):
         v.certificate(cert, clock(), max_lifetime_s=60)
     with pytest.raises(VerificationError):
@@ -200,12 +200,12 @@ def test_certificate_lifetime_revocation_and_cocoon_signatures(keys: AnchorKeys)
     with pytest.raises(VerificationError):
         v.certificate(cert, clock() + 3600)
     msg = sign_object("fact", {"x": 1}, [sk], cert=cert)
-    body, signer = v.cocoon_signed(msg, "fact", clock())
-    assert body == {"x": 1} and signer.cocoon_id == c.cocoon_id
+    body, signer = v.ribosome_signed(msg, "fact", clock())
+    assert body == {"x": 1} and signer.ribosome_id == c.ribosome_id
     impostor = SigningKey.generate()
     forged = sign_object("fact", {"x": 1}, [impostor], cert=cert)
     with pytest.raises(VerificationError):
-        v.cocoon_signed(forged, "fact", clock())
+        v.ribosome_signed(forged, "fact", clock())
     # a certificate signed by a non-CA key is rejected
     rogue = CertificateAuthority(SigningKey.generate(), clock).issue_certificate(
         host_id="h", host_kind="server", role="r", principal_id="p",

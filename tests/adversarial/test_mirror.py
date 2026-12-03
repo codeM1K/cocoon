@@ -9,15 +9,15 @@ from urllib.parse import urlencode
 
 import pytest
 
-from cocoon.agent.intents import ActionRequest
-from cocoon.agent.mirror import MirrorServer
-from cocoon.agent.runtime import Cocoon
-from cocoon.provenance import PV, Provenance
+from ribosome.agent.intents import ActionRequest
+from ribosome.agent.mirror import MirrorServer
+from ribosome.agent.runtime import Ribosome
+from ribosome.provenance import PV, Provenance
 from tests.conftest import PASSPHRASE, World, make_old_logs
 
 
 @pytest.fixture
-def mirror(world: World) -> Iterator[tuple[World, Cocoon, MirrorServer, Path]]:
+def mirror(world: World) -> Iterator[tuple[World, Ribosome, MirrorServer, Path]]:
     logs = world.tmp / "logs"
     make_old_logs(logs, world.clock)
     c = world.enrol("srv1", managed_dirs=[str(logs)])
@@ -35,7 +35,7 @@ def request(m: MirrorServer, method: str, path: str, form: dict[str, str] | None
     conn = http.client.HTTPConnection("127.0.0.1", m.port, timeout=10)
     headers = {"Host": host or f"127.0.0.1:{m.port}"}
     if signed_in:
-        headers["Cookie"] = f"cocoon_session={m.session}"
+        headers["Cookie"] = f"ribosome_session={m.session}"
     body = None
     if form is not None:
         body = urlencode(form)
@@ -49,7 +49,7 @@ def request(m: MirrorServer, method: str, path: str, form: dict[str, str] | None
 
 
 @pytest.mark.req("MIR-1", "MIR-2", "QR-05")
-def test_loopback_host_check_csrf_and_csp(mirror: tuple[World, Cocoon, MirrorServer,
+def test_loopback_host_check_csrf_and_csp(mirror: tuple[World, Ribosome, MirrorServer,
                                                         Path]) -> None:
     world, c, m, logs = mirror
     assert m.httpd.server_address[0] == "127.0.0.1"
@@ -71,7 +71,7 @@ def test_loopback_host_check_csrf_and_csp(mirror: tuple[World, Cocoon, MirrorSer
 
 @pytest.mark.req("SEE-3", "SEE-7")
 def test_principal_deletes_and_lowers_from_the_mirror(
-        mirror: tuple[World, Cocoon, MirrorServer, Path]) -> None:
+        mirror: tuple[World, Ribosome, MirrorServer, Path]) -> None:
     world, c, m, logs = mirror
     rid = c.store.put("fact", {"fact_id": "f", "kind": "commit", "source_id": "app", "tier": "S2",
                                "observed_at": 1, "fields": {}}, tier="S2")
@@ -82,7 +82,7 @@ def test_principal_deletes_and_lowers_from_the_mirror(
 
 
 @pytest.mark.req("ACT-3", "ACT-6", "CRY-4", "QR-05")
-def test_approve_and_undo_from_the_mirror(mirror: tuple[World, Cocoon, MirrorServer,
+def test_approve_and_undo_from_the_mirror(mirror: tuple[World, Ribosome, MirrorServer,
                                                         Path]) -> None:
     world, c, m, logs = mirror
     world.promote_to(c, "logs.compress_old", 3)
@@ -104,7 +104,7 @@ def test_approve_and_undo_from_the_mirror(mirror: tuple[World, Cocoon, MirrorSer
 
 
 @pytest.mark.req("MIR-2", "MIR-3")
-def test_mirror_requires_the_login_link(mirror: tuple[World, Cocoon, MirrorServer,
+def test_mirror_requires_the_login_link(mirror: tuple[World, Ribosome, MirrorServer,
                                                       Path]) -> None:
     world, c, m, logs = mirror
     assert request(m, "GET", "/", signed_in=False).status == 401
@@ -119,7 +119,7 @@ def test_mirror_requires_the_login_link(mirror: tuple[World, Cocoon, MirrorServe
 
 @pytest.mark.req("SEE-7")
 def test_invalid_tier_is_refused_and_never_crashes_the_cycle(
-        mirror: tuple[World, Cocoon, MirrorServer, Path]) -> None:
+        mirror: tuple[World, Ribosome, MirrorServer, Path]) -> None:
     world, c, m, logs = mirror
     request(m, "POST", "/sight/lower", form={"csrf": m.csrf, "source_id": "app", "tier": "S9"})
     assert c.sight.effective_sources()[0].tier == "S2"

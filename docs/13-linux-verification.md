@@ -1,17 +1,18 @@
-# COC-TR-014 — Linux Verification Report
+# RIB-TR-014 — Linux Verification Report
 
 | Field | Value |
 | --- | --- |
-| Document ID | COC-TR-014 |
+| Document ID | RIB-TR-014 |
 | Structured after | ISO/IEC/IEEE 29119-3:2021 (test completion report) |
 | Baseline | Product 0.1.0 |
 | Date | 2026-12-02 |
+| Product name | Recorded when the product was called **Cocoon**; it was renamed **Ribosome** on 2026-12-03. The text uses the new name; the commands, paths and identifiers of the runs, and the evidence files, used the old one (`cocoon`, `COCOON/1`, `c-` identifiers) |
 | Evidence | [evidence/linux-verification-2026-12-02.json](evidence/linux-verification-2026-12-02.json); `tools/posix_checks.py`; `tools/linux-test.Containerfile` |
 
 ## 1 Scope and objective
 
 Until this report the product had run only on Windows, so its POSIX code paths were listed as
-not verified (COC-VVP-010 §10): the `RLIMIT_AS` memory limit and lowered priority (HOST-1),
+not verified (RIB-VVP-010 §10): the `RLIMIT_AS` memory limit and lowered priority (HOST-1),
 service discovery through systemd (system sensor), descriptor-relative file operations that
 confine an action to its managed directory (T17; ACT-4, ACT-9) and owner-only key files (PRV-1).
 This report records the whole test suite and those paths on Linux.
@@ -62,13 +63,13 @@ host is part of the pilot.
 
 | Ref | Finding | Disposition |
 | --- | --- | --- |
-| TR-L1 | Descriptor-relative file operations were never used on Linux. Their switch tested `os.replace in os.supports_dir_fd`, which is false on every platform: Python lists `os.rename`, which uses the same system call. The fallback compared resolved paths, so a local user who could replace a managed directory with a link (write access to its parent) could make `logs.compress_old` and its undo act on another directory, such as `/etc`, with the cocoon's privileges. The same held on Windows with a junction, which needs no privilege. | Fixed: the switch tests `os.rename` and the other capabilities used. A managed directory that is a link or junction is refused on every platform. On Linux operations are relative to a descriptor opened with `O_NOFOLLOW` and checked against the inspected directory; on Windows the directory is held open without delete sharing, so neither it nor any directory above it can be renamed or deleted during the action. Three regression tests (`test_review_regressions.py`) run on Windows (with junctions) and Linux. T17 updated in COC-SEC-007. |
+| TR-L1 | Descriptor-relative file operations were never used on Linux. Their switch tested `os.replace in os.supports_dir_fd`, which is false on every platform: Python lists `os.rename`, which uses the same system call. The fallback compared resolved paths, so a local user who could replace a managed directory with a link (write access to its parent) could make `logs.compress_old` and its undo act on another directory, such as `/etc`, with the ribosome's privileges. The same held on Windows with a junction, which needs no privilege. | Fixed: the switch tests `os.rename` and the other capabilities used. A managed directory that is a link or junction is refused on every platform. On Linux operations are relative to a descriptor opened with `O_NOFOLLOW` and checked against the inspected directory; on Windows the directory is held open without delete sharing, so neither it nor any directory above it can be renamed or deleted during the action. Three regression tests (`test_review_regressions.py`) run on Windows (with junctions) and Linux. T17 updated in RIB-SEC-007. |
 | TR-L2 | Stopping a hive node did not wait for connections being handled. On Python 3.11 the handler outlived `stop()` and was destroyed later with the stopped loop, abandoning a message in progress; on 3.12 and later `stop()` failed with a timeout after 5 s whenever a peer held a connection open without sending, and in the demo a failure there left the remaining nodes running. | Fixed: `stop()` gives handlers and relays in flight 2 s, then cancels them, on every version. Regression test `test_stop_leaves_no_handler_or_relay_in_flight`. |
-| TR-L3 | Resources left to the garbage collector: the hive node's event loop was never closed; the governance client did not close error responses (each refused request held a connection); `cocoon status` did not close the store; and the tests left servers, responses and databases open. | Fixed, and warnings are now errors in the test configuration so that a new leak fails the build. |
+| TR-L3 | Resources left to the garbage collector: the hive node's event loop was never closed; the governance client did not close error responses (each refused request held a connection); `ribosome status` did not close the store; and the tests left servers, responses and databases open. | Fixed, and warnings are now errors in the test configuration so that a new leak fails the build. |
 
 ## 6 Conclusion
 
 The POSIX code paths work on Linux after the fixes above, with Python 3.11 and 3.14, as a
 non-root user. TR-L1 was a real defect in a security control that only a run on Linux could
 show: the Windows tests passed because Windows uses the other code path. Installation and
-operation as a service on a dedicated Linux host followed in COC-TR-015.
+operation as a service on a dedicated Linux host followed in RIB-TR-015.

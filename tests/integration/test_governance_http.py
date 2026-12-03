@@ -6,11 +6,11 @@ from collections.abc import Iterator
 
 import pytest
 
-from cocoon.agent.govclient import HttpTransport
-from cocoon.agent.runtime import Cocoon
-from cocoon.clock import DAY
-from cocoon.errors import VerificationError
-from cocoon.governance.server import serve
+from ribosome.agent.govclient import HttpTransport
+from ribosome.agent.runtime import Ribosome
+from ribosome.clock import DAY
+from ribosome.errors import VerificationError
+from ribosome.governance.server import serve
 from tests.conftest import OPERATOR_TOKEN, PASSPHRASE, FakeProbe, World
 
 
@@ -39,11 +39,11 @@ def test_enrolment_over_http_and_single_use_tokens(http_world: tuple[World, Http
     assert status == 200
     token = str(out["token"])
     home = world.tmp / "srv9"
-    cid = Cocoon.enrol(home, t, token=token, host_id="srv9", anchor=world.anchor,
+    cid = Ribosome.enrol(home, t, token=token, host_id="srv9", anchor=world.anchor,
                        principal_passphrase=PASSPHRASE, clock=world.clock)
-    assert cid.startswith("c-")
+    assert cid.startswith("r-")
     with pytest.raises(VerificationError):
-        Cocoon.enrol(world.tmp / "again", t, token=token, host_id="srv9", anchor=world.anchor,
+        Ribosome.enrol(world.tmp / "again", t, token=token, host_id="srv9", anchor=world.anchor,
                      principal_passphrase=PASSPHRASE, clock=world.clock)
     status, out = operator(t, "enrol_token", {
         "host_id": "srv10", "host_kind": "server", "role": "Ops", "principal_id": "p",
@@ -51,7 +51,7 @@ def test_enrolment_over_http_and_single_use_tokens(http_world: tuple[World, Http
     world.clock.advance(DAY + 1)
     world.publish_genome()
     with pytest.raises(VerificationError):  # expired token
-        Cocoon.enrol(world.tmp / "late", t, token=str(out["token"]), host_id="srv10",
+        Ribosome.enrol(world.tmp / "late", t, token=str(out["token"]), host_id="srv10",
                      anchor=world.anchor, principal_passphrase=PASSPHRASE, clock=world.clock)
 
 
@@ -72,14 +72,14 @@ def test_operator_auth_and_public_endpoints(http_world: tuple[World, HttpTranspo
 
 
 @pytest.mark.req("GOV-7")
-def test_cocoon_requests_replay_and_revocation(http_world: tuple[World, HttpTransport]) -> None:
+def test_ribosome_requests_replay_and_revocation(http_world: tuple[World, HttpTransport]) -> None:
     world, t = http_world
     c = world.enrol("srv1")
     c.gov.transport = t
     assert c.sync()
-    from cocoon.crypto import random_id
-    from cocoon.schemas.governance import GovRequest
-    from cocoon.signing import sign_object
+    from ribosome.crypto import random_id
+    from ribosome.schemas.governance import GovRequest
+    from ribosome.signing import sign_object
 
     body = GovRequest.model_validate({"op": "fetch_grants", "request_id": random_id(16),
                                       "sent_at": world.clock(), "args": {}})
@@ -103,10 +103,10 @@ def test_expired_certificate_may_only_renew(world: World) -> None:
     assert c.state.cert.serial != old_serial
     assert c.state.cert.expires_at > world.clock()
     # renewal accepts the latest certificate and the one before it (crash recovery), no older
-    from cocoon.crypto import random_id
-    from cocoon.schemas.common import SignedObject
-    from cocoon.schemas.governance import GovRequest
-    from cocoon.signing import sign_object
+    from ribosome.crypto import random_id
+    from ribosome.schemas.common import SignedObject
+    from ribosome.schemas.governance import GovRequest
+    from ribosome.signing import sign_object
 
     old_cert = SignedObject.parse(json.loads((c.home / "certificate.json").read_text()))
     assert old_cert.body["serial"] != old_serial

@@ -7,8 +7,8 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from cocoon.governance.diagram import Edge, View, ViewConnection, ViewNode, layered, ranks
-from cocoon.governance.repository import ARCHIMATE_NS, XSI_NS, ArchModel
+from ribosome.governance.diagram import Edge, View, ViewConnection, ViewNode, layered, ranks
+from ribosome.governance.repository import ARCHIMATE_NS, XSI_NS, ArchModel
 from tests.conftest import sample_arch_model
 
 NS = {"a": ARCHIMATE_NS}

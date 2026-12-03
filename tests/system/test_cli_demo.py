@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from cocoon.cli import declaration, main
-from cocoon.clock import DAY
+from ribosome.cli import declaration, main
+from ribosome.clock import DAY
 from tests.conftest import World
 
 
@@ -14,7 +14,7 @@ from tests.conftest import World
 def test_declaration_manifest(world: World) -> None:
     c = world.enrol("srv1")
     d = declaration(c.home)
-    assert d["cocoon_id"] == c.cocoon_id
+    assert d["ribosome_id"] == c.ribosome_id
     assert d["code_sha256"] and all(len(h) == 64 for h in d["code_sha256"].values())
     assert {"purpose": "mirror", "address": "127.0.0.1", "port": 8742} in d["listening"]
     assert d["outbound"]["governance"] == world.anchor.governance_url
@@ -24,25 +24,25 @@ def test_declaration_manifest(world: World) -> None:
 def test_cli_status_and_audit(world: World, capsys: pytest.CaptureFixture[str]) -> None:
     c = world.enrol("srv1")
     c.store.close()
-    import cocoon.cli as cli
+    import ribosome.cli as cli
 
-    original = cli._cocoon
+    original = cli._ribosome
 
     def local(home: str) -> object:
-        from cocoon.agent.runtime import Cocoon
+        from ribosome.agent.runtime import Ribosome
 
-        return Cocoon(Path(home), clock=world.clock, transport=world.transport,
+        return Ribosome(Path(home), clock=world.clock, transport=world.transport,
                       check_host_busy=False)
 
-    cli._cocoon = local  # type: ignore[assignment]
+    cli._ribosome = local  # type: ignore[assignment]
     try:
         assert main(["status", "--home", str(c.home)]) == 0
         status = json.loads(capsys.readouterr().out)
-        assert status["stage"] == "INJECTED" and status["cocoon_id"] == c.cocoon_id
+        assert status["stage"] == "INJECTED" and status["ribosome_id"] == c.ribosome_id
         assert main(["audit", "verify", "--home", str(c.home)]) == 0
         assert "intact" in capsys.readouterr().out
     finally:
-        cli._cocoon = original  # type: ignore[assignment]
+        cli._ribosome = original  # type: ignore[assignment]
 
 
 def test_facts_survive_certificate_renewal(world: World) -> None:

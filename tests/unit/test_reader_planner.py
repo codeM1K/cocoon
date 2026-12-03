@@ -7,14 +7,14 @@ from pathlib import Path
 
 import pytest
 
-from cocoon.agent.audit import AuditLog
-from cocoon.agent.planner import project_for_model
-from cocoon.agent.reader import LocalFact, Reader, classify
-from cocoon.agent.sensors import RawObservation
-from cocoon.clock import DAY, ManualClock
-from cocoon.errors import InjectionGuardError
-from cocoon.models import StubProvider
-from cocoon.provenance import PV, Provenance, UntrustedContent, assert_no_untrusted
+from ribosome.agent.audit import AuditLog
+from ribosome.agent.planner import project_for_model
+from ribosome.agent.reader import LocalFact, Reader, classify
+from ribosome.agent.sensors import RawObservation
+from ribosome.clock import DAY, ManualClock
+from ribosome.errors import InjectionGuardError
+from ribosome.models import StubProvider
+from ribosome.provenance import PV, Provenance, UntrustedContent, assert_no_untrusted
 from tests.conftest import World
 
 
@@ -125,7 +125,7 @@ def test_planner_guard_catches_a_leak(world: World) -> None:
     leaky = LocalFact("f1", "commit", "repo", "S1", world.clock(), {
         "category": PV("deploy", Provenance.DERIVED, "f1/category"),
         "secret": PV("tainted-value-123", Provenance.TAINTED, None)})
-    import cocoon.agent.planner as planner_mod
+    import ribosome.agent.planner as planner_mod
 
     original = planner_mod.project_for_model
     planner_mod.project_for_model = lambda facts: [{"leak": "tainted-value-123"}]  # type: ignore
@@ -162,7 +162,7 @@ def test_noise_budget_and_halving(world: World) -> None:
 
 @pytest.mark.req("MEA-4")
 def test_outcome_recorded_after_review(world: World) -> None:
-    from cocoon.agent.metrics import evaluate_outcomes
+    from ribosome.agent.metrics import evaluate_outcomes
 
     c = world.enrol("ep1", host_kind="endpoint", role="Developer")
     rid = c.store.put("proposal", {"status": "accepted", "decided_at": world.clock(), "request": {
@@ -180,7 +180,7 @@ def test_outcome_recorded_after_review(world: World) -> None:
 
 @pytest.mark.req("HOST-2")
 def test_cycle_skipped_when_host_busy(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
-    import cocoon.agent.runtime as rt
+    import ribosome.agent.runtime as rt
 
     c = world.enrol("srv1")
     world.grant(c, {"source_id": "sys", "kind": "system", "location": "h", "tier": "S0"})
@@ -195,11 +195,11 @@ def test_cycle_skipped_when_host_busy(world: World, monkeypatch: pytest.MonkeyPa
 def test_os_memory_limit_applied_in_child_process() -> None:
     code = (
         "import sys; sys.path.insert(0, 'src')\n"
-        "from cocoon.agent.resources import apply_limits\n"
+        "from ribosome.agent.resources import apply_limits\n"
         "r = apply_limits(256)\n"
         "assert r.memory_limit_applied and r.priority_lowered, r\n"
         "if sys.platform == 'win32':\n"
-        "    from cocoon.agent.resources import windows_job_memory_limit\n"
+        "    from ribosome.agent.resources import windows_job_memory_limit\n"
         "    assert windows_job_memory_limit() == 256 * 1024 * 1024\n"
         "    try:\n"
         "        b = bytearray(400 * 1024 * 1024)\n"
