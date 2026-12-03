@@ -45,6 +45,14 @@ CONNECT_TIMEOUT_S = 5.0
 STOP_GRACE_S = 2.0  # how long stop() lets inbound handlers and relays in flight finish
 
 
+async def _close_writer(writer: asyncio.StreamWriter) -> None:
+    """Close a connection and wait until its transport is gone, so that none outlives the loop
+    (asyncio on Windows with Python 3.11 reports such transports as unclosed; COC-TR-016)."""
+    writer.close()
+    with contextlib.suppress(Exception):
+        await asyncio.wait_for(writer.wait_closed(), 5)
+
+
 def _split(addr: str) -> tuple[str, int]:
     host, _, port = addr.rpartition(":")
     return host.strip("[]"), int(port)
@@ -127,6 +135,7 @@ class HiveNode:
                 await asyncio.gather(*pending, return_exceptions=True)
             if self._server is not None:
                 await self._server.wait_closed()
+            await asyncio.sleep(0)  # let the transports' own close callbacks run
 
         try:
             self._run(_close(), 5)
@@ -180,7 +189,7 @@ class HiveNode:
                     replies.append(f)
             return replies
         finally:
-            writer.close()
+            await _close_writer(writer)
 
     async def _broadcast(self, obj: SignedObject, exclude: set[str]) -> int:
         sent = 0
@@ -288,7 +297,7 @@ class HiveNode:
     async def _handle_one(self, reader: asyncio.StreamReader,
                           writer: asyncio.StreamWriter) -> None:
         if self.cocoon.wiped:
-            writer.close()
+            await _close_writer(writer)
             return
         try:
             frame = await asyncio.wait_for(read_frame(reader, self.mv.max_frame()), 30)
@@ -306,7 +315,7 @@ class HiveNode:
             with contextlib.suppress(Exception):  # audit failure must not stop the node
                 self.cocoon.audit.append("hive_frame_rejected")
         finally:
-            writer.close()
+            await _close_writer(writer)
 
     async def _dispatch(self, msg: HiveBody, payload: Model, cert: Certificate,
                         peer_host: str) -> list[SignedObject]:
