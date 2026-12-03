@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/ruff%20%2B%20mypy%20strict-clean-0d9488?style=flat-square" alt="ruff and mypy strict clean">
   <a href="docs/diagrams/README.md"><img src="https://img.shields.io/badge/diagrams-Archify-0d9488?style=flat-square" alt="Diagrams made with Archify"></a>
   <a href="#-license"><img src="https://img.shields.io/badge/license-AGPL--3.0%20%2B%20CC%20BY--SA-0d9488?style=flat-square" alt="AGPL-3.0 for code, CC BY-SA 4.0 for documentation"></a>
-  <img src="https://img.shields.io/badge/stage-pilot%20phase%203%20done-f59e0b?style=flat-square" alt="Pilot phase 3 done">
+  <img src="https://img.shields.io/badge/stage-pilot%20phase%204%20running-f59e0b?style=flat-square" alt="Pilot phase 4 running">
 </p>
 
 <p align="center">
@@ -95,6 +95,7 @@ Everything below was run, not assumed. Each report records what failed first and
 | POSIX code paths ([RIB-TR-014](docs/13-linux-verification.md)) | Fedora 44 + systemd, Debian, CPython 3.11 and 3.14 | 3 defects found and fixed, incl. a link-swap escape |
 | Hardened systemd services ([RIB-TR-015](docs/14-service-deployment.md)) | dedicated Ubuntu 26.04 VM | 8 defects found and fixed; `systemd-analyze security` 1.7 OK |
 | Multi-host pilot ([RIB-TR-016](docs/15-multi-host-pilot.md)) | VM + shared GPU server | encrypted brokered inference, no content on the wire, nothing kept on the compute host; halts across hosts in 25 s through the hive; 2 more defects found and fixed |
+| First graduation ([RIB-TR-018](docs/16-first-graduation.md)) | VM | **in progress** since 2026-12-03: `logs.compress_old` earning rung 4 from the principal's own decisions, about a month |
 | Independent security review | [RIB-AD-005 §8.1](docs/04-architecture-description.md) | 11 findings, all fixed with regression tests |
 | ArchiMate export | Archi 5.12 command line | validated against the Open Group schemas, views rendered |
 
@@ -236,11 +237,12 @@ python tools/posix_checks.py   # inside it, as a non-root user
 
 ## 🧪 Status
 
-Baseline **0.1.0**, **pilot phase 3** (multi-host) done. Done: the specification set, the
-reference implementation, verification on Windows and Linux, service deployment, reader-model
-evaluation, brokered inference across hosts, and halt and resume drills across hosts
-([RIB-TR-016](docs/15-multi-host-pilot.md)). Next: phase 4 (first graduation on a real host) and the
-governance plane on a host of its own.
+Baseline **0.1.0**, **pilot phase 4** running. Done: the specification set, the reference
+implementation, verification on Windows and Linux, service deployment, reader-model evaluation,
+brokered inference across hosts, and halt and resume drills across hosts
+([RIB-TR-016](docs/15-multi-host-pilot.md)). Running since 2026-12-03: phase 4, the first
+graduation on a real host, which takes about a month ([RIB-TR-018](docs/16-first-graduation.md)).
+Next: the governance plane on a host of its own.
 
 ## 📜 License
 

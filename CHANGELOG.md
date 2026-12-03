@@ -4,6 +4,16 @@ How Ribosome went from a concept to a pilot spread over two hosts. Each mileston
 that records what was tested, what failed first, and how it was fixed. Baseline **0.1.0**
 throughout; dates are when the work landed.
 
+## 2026-12-03 — First graduation started ([RIB-TR-018](docs/16-first-graduation.md), in progress)
+
+- **Pilot phase 4 on the VM:** `logs.compress_old` is to earn rung 4 from the principal's own
+  decisions, then lose it again to a flagged incident. It starts at rung 2 with the first
+  proposal open. A daily synthetic log feeds the managed directory, and Genome v2 extends the
+  Genome's validity past the pilot's end.
+- **Expected to take about a month:** the weekly noise budget allows three proposals a week, so
+  the ten decisions for rung 3 take at least three weeks, and the ten approvals for rung 4 take
+  ten more days (TR-G1).
+
 ## 2026-12-03 — Halts across hosts ([RIB-TR-016](docs/15-multi-host-pilot.md) complete)
 
 - **Halt and resume drills** between the VM and the shared GPU server, on the renamed build:
