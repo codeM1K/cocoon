@@ -12,7 +12,7 @@ import pytest
 
 from ribosome.agent.runtime import Ribosome
 from ribosome.crypto import SigningKey
-from ribosome.governance.authority import make_halt, sign_genome, sign_halt
+from ribosome.governance.authority import make_halt, sign_genome, sign_halt, sign_resume
 from ribosome.governance.defaults import default_genome
 from ribosome.hive.node import HiveNode
 from ribosome.hive.protocol import build_message, encode_frame
@@ -330,6 +330,28 @@ def test_a_halted_compute_host_serves_no_inference(hive: tuple[World, dict[str, 
         n["ep1"].infer("qwen-big", "S2", "summarise", "after the halt")
 
 
+@pytest.mark.req("HIV-5", "GOV-2")
+def test_a_halt_naming_one_host_floods_through_hosts_it_does_not_name(
+        hive: tuple[World, dict[str, Ribosome], dict[str, HiveNode]]) -> None:
+    # TR-M5: a host forwarded only the halts it accepted itself, so a halt naming one host
+    # reached it only through its own sync, never through its peers
+    world, c, n = hive
+    gpu = c["gpu1"]
+    halt = sign_halt(make_halt(HaltScope(all=False, ribosome_ids=[gpu.ribosome_id]), False,
+                               "compute host only", world.clock()), world.keys.halt)
+    assert c["ep1"].accept_object(halt)  # new here, though it does not name this host ...
+    assert not c["ep1"].state.halted
+    assert not c["ep1"].accept_object(halt)  # ... and forwarded once only
+    n["ep1"].relay(halt)  # what the sync does with an object that was new (runtime._relay)
+    assert wait_until(lambda: gpu.state.halted, 5)
+    assert not c["srv1"].state.halted and not c["ep1"].state.halted
+    resume = sign_resume(gpu.state.verifier.halt(halt).halt_id, world.keys.genome[:2],
+                         world.clock())
+    assert c["srv1"].accept_object(resume)
+    n["srv1"].relay(resume)
+    assert wait_until(lambda: not gpu.state.halted, 5)
+
+
 @pytest.mark.req("HIV-6")
 def test_adverts_are_refreshed_before_peers_forget_them(world: World,
                                                          monkeypatch: pytest.MonkeyPatch) -> None:
@@ -337,6 +359,7 @@ def test_adverts_are_refreshed_before_peers_forget_them(world: World,
     import ribosome.hive.node as node_module
 
     monkeypatch.setattr(node_module, "ADVERT_REFRESH_S", 0.2, raising=False)
+    monkeypatch.setattr(node_module, "ADVERT_CHECK_S", 0.05, raising=False)
     world.clock.t = int(time.time())
     world.publish_genome()
     gpu = world.enrol("gpu1", host_kind="compute", role="Platform", clearance="S2",
@@ -351,6 +374,40 @@ def test_adverts_are_refreshed_before_peers_forget_them(world: World,
         assert wait_until(lambda: bool(nodes["ep1"].compute_hosts("S2", "m")))
         nodes["ep1"].adverts.clear()  # as after a restart of the peer
         assert wait_until(lambda: bool(nodes["ep1"].compute_hosts("S2", "m")))
+    finally:
+        for n in nodes.values():
+            n.stop()
+
+
+@pytest.mark.req("HIV-12", "HIV-6")
+def test_peers_learn_of_a_halt_and_a_resume_without_waiting_for_the_refresh(
+        world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    # TR-M4: a resumed compute host was offered to peers again only at its next advert refresh,
+    # up to ADVERT_REFRESH_S later; content read in between was filed without a summary
+    import ribosome.hive.node as node_module
+
+    monkeypatch.setattr(node_module, "ADVERT_REFRESH_S", 3600, raising=False)  # never, here
+    monkeypatch.setattr(node_module, "ADVERT_CHECK_S", 0.05, raising=False)
+    world.clock.t = int(time.time())
+    world.publish_genome()
+    gpu = world.enrol("gpu1", host_kind="compute", role="Platform", clearance="S2",
+                      serves_inference=True)
+    ep = world.enrol("ep1", host_kind="endpoint", role="Developer")
+    nodes = {"gpu1": HiveNode(gpu, providers={"m": EchoProvider()}), "ep1": HiveNode(ep)}
+    try:
+        for n in nodes.values():
+            n.start()
+        nodes["gpu1"].peers = [nodes["ep1"].address]
+        nodes["gpu1"].advertise()
+        assert nodes["ep1"].compute_hosts("S2", "m")
+        halt = sign_halt(make_halt(HaltScope(all=False, ribosome_ids=[gpu.ribosome_id]), False,
+                                   "compute host only", world.clock()), world.keys.halt)
+        assert gpu.accept_object(halt)
+        assert wait_until(lambda: not nodes["ep1"].compute_hosts("S2", "m"))
+        halt_id = gpu.state.verifier.halt(halt).halt_id
+        assert gpu.accept_object(sign_resume(halt_id, world.keys.genome[:2], world.clock()))
+        assert wait_until(lambda: bool(nodes["ep1"].compute_hosts("S2", "m")))
+        assert nodes["ep1"].infer("m", "S2", "summarise", "after the resume")
     finally:
         for n in nodes.values():
             n.stop()

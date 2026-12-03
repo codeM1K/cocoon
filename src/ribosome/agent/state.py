@@ -147,6 +147,16 @@ class AuthorityState:
         self.audit.append("halted", halt_id=order.halt_id, wipe=order.wipe)
         return order
 
+    def first_sight(self, kind: str, order_id: str) -> bool:
+        """True the first time this ribosome sees a verified order, whether or not it applies
+        here, so that each order is forwarded once (HIV-5, TR-M5)."""
+        tag = f"{kind}:{order_id}"
+        seen: list[str] = self.store.kv_get("orders_seen", [])
+        if tag in seen:
+            return False
+        self.store.kv_set("orders_seen", [*seen, tag][-self.HALT_MEMORY:])
+        return True
+
     def accept_resume(self, obj: SignedObject) -> bool:
         """Lifts only the halt the resume names. Returns True if a halt was lifted."""
         order = self.verifier.resume(obj)

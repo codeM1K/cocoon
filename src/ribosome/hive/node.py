@@ -41,6 +41,7 @@ if TYPE_CHECKING:
 T = TypeVar("T")
 ADVERT_TTL_S = 600
 ADVERT_REFRESH_S = ADVERT_TTL_S // 3  # peers keep an advert ADVERT_TTL_S (RIB-TR-016 TR-M2)
+ADVERT_CHECK_S = 2.0  # how often a change in what this host offers is looked for (TR-M4)
 CONNECT_TIMEOUT_S = 5.0
 STOP_GRACE_S = 2.0  # how long stop() lets inbound handlers and relays in flight finish
 
@@ -103,11 +104,18 @@ class HiveNode:
 
     async def _refresh_adverts(self) -> None:
         """Advertise again before peers forget the last advert, so that a peer that restarted,
-        or one that holds this host's previous certificate, learns of it again."""
+        or one that holds this host's previous certificate, learns of it again. Advertise at
+        once when what this host offers changes (a halt, a resume, a pause), so that peers do
+        not wait a refresh interval to stop or resume asking it (TR-M4)."""
+        offered, sent_at = self._serving(), self.loop.time()
         while True:
-            await asyncio.sleep(ADVERT_REFRESH_S)
+            await asyncio.sleep(ADVERT_CHECK_S)
+            serving = self._serving()
+            if serving == offered and self.loop.time() - sent_at < ADVERT_REFRESH_S:
+                continue
             with contextlib.suppress(Exception):  # a peer that is down must not end the loop
                 await self._broadcast(self._msg("ADVERT", self._advert()), set())
+            offered, sent_at = serving, self.loop.time()
 
     async def _start_server(self) -> None:
         self._server = await asyncio.start_server(self._handle, self._bind[0], self._bind[1])
@@ -203,9 +211,13 @@ class HiveNode:
                 continue
         return sent
 
+    def _serving(self) -> bool:
+        s = self.service
+        return s is not None and not s.stopped()  # a halted host offers nothing (HIV-12)
+
     def _advert(self) -> Advert:
         s = self.service
-        serving = s is not None and not s.stopped()  # a halted host offers nothing (HIV-12)
+        serving = self._serving()
         return Advert(accepts_inference=serving,
                       clearance=self.ribosome.state.cert.clearance if serving else None,
                       models=sorted(self.providers) if serving else [],

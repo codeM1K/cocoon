@@ -223,18 +223,25 @@ class Ribosome:
     # governance objects from any channel (API or hive) ---------------------------------
 
     def accept_object(self, obj: SignedObject) -> bool:
-        """Apply a relayed or fetched governance object. Returns True if it was new."""
+        """Apply a relayed or fetched governance object. Returns True if it was new here, and so
+        is to be forwarded to peers (HIV-5). Halt and resume orders are new the first time this
+        ribosome sees them, whether or not they name it: they flood to every reachable ribosome,
+        so that one cut off from the plane still learns of a halt meant for it (RIB-TR-016
+        TR-M5)."""
         if obj.kind == "genome":
             return self.state.accept_genome(obj)
         if obj.kind == "revocation_list":
             return self.state.accept_revocations(obj)
         if obj.kind == "halt_order":
             order = self.state.accept_halt(obj)
+            first = self.state.first_sight("halt", self.state.verifier.halt(obj).halt_id)
             if order is not None and order.wipe:
-                self.wipe()
-            return order is not None
+                self.wipe()  # after first_sight: the wipe takes the store with it
+            return first or order is not None
         if obj.kind == "resume_order":
-            return self.state.accept_resume(obj)
+            lifted = self.state.accept_resume(obj)
+            first = self.state.first_sight("resume", self.state.verifier.resume(obj).halt_id)
+            return first or lifted
         raise VerificationError(f"not a governance object: {obj.kind}")
 
     def _relay(self, obj: SignedObject) -> None:

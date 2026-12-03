@@ -152,7 +152,7 @@ the lowest level among them.
 | HIV-2 | A ribosome SHALL load or serve a model or binary only if its SHA-256 matches an entry in the Genome's artifact allowlist. | T | STK-13 |
 | HIV-3 | A hive message SHALL be accepted only if it is signed by the key in the sender's certificate, that certificate is valid under a CA key of the anchor, and the sender id matches the certificate. | T | STK-14 |
 | HIV-4 | A ribosome SHALL reject hive messages whose id it has already processed or whose timestamp differs from `now` by more than the Genome's `clock_skew_s`. | T | STK-14 |
-| HIV-5 | A ribosome SHALL forward each newly accepted Genome, halt, resume or revocation list once to every peer except the one it came from. | T | STK-02 |
+| HIV-5 | A ribosome SHALL forward each Genome, halt, resume or revocation list it receives for the first time once to every peer except the one it came from, including halt and resume orders whose scope does not include it. | T | STK-02 |
 | HIV-6 | Inference requests SHALL be encrypted end to end to the chosen compute host and SHALL be sent only to a host whose certificate clearance covers the payload classification. | T | STK-05 |
 | HIV-7 | A compute host SHALL NOT persist inference payloads or results. | T, I | STK-05 |
 | HIV-8 | A ribosome whose certificate does not authorise serving inference SHALL refuse inference requests. | T | STK-05 |
